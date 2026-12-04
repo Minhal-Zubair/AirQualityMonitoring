@@ -1,0 +1,50 @@
+# M7 — Spark Batch Verification
+
+Date: 2026-12-04
+Status: USER-VERIFIED
+
+## Environment
+- Python: 3.11.18
+- Java: 17
+- PySpark: 3.5.8
+- Spark master: local[2]
+- Default parallelism: 2
+- SQL shuffle partitions: 2
+
+## Implementation
+- Job: `spark/jobs/m7_batch.py`
+- Tests: `spark/tests/test_m7_batch.py`
+- Input: saved Open-Meteo response wrappers in `data/samples/`
+- Parsing and validation: existing `OpenMeteoCollector.parse_response()`
+
+## Observed result
+- 36 canonical records loaded.
+- Six cities represented: Faisalabad, Islamabad, Karachi, Lahore, Multan and Peshawar.
+- Six pollutant records per city in this saved sample set.
+- All records originate from Open-Meteo and remain classified as MODELLED.
+
+## Verified Spark operations
+- DataFrame creation with explicit schema
+- DataFrame count and PM2.5 filter
+- Grouped average, maximum and count aggregation
+- Spark SQL city-level aggregation
+- RDD map and reduceByKey
+- Two RDD partitions
+- DataFrame repartition to two partitions
+- Formatted physical execution plan
+
+## Automated tests
+Command:
+`python -m unittest discover -s spark/tests -p 'test_*.py' -v`
+
+User-observed result: 7 tests passed; 72.690 seconds; OK.
+
+## Limitations
+- Inputs are saved provider captures, not live readings.
+- Each city/pollutant has one observation in this sample set; average and maximum therefore match.
+- No throughput, speedup, efficiency or resource benchmark was performed.
+- Kafka Structured Streaming is not part of M7.
+- Non-fatal hostname loopback and native Hadoop library warnings appeared.
+
+## Next module
+M8 — Spark Structured Streaming with Kafka.

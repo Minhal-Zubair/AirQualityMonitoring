@@ -1,12 +1,12 @@
 # Handoff
 
-**Current delivery:** Phase 2 — M3 (canonical schema/validation) and M4 (Open-Meteo + OpenAQ collectors) added on top of the Phase 1 M0–M2 package. M5 and later are NOT started. Nothing was committed or pushed.
+**Current delivery:** M0–M7 implementation is present in the working repository. M5 Kafka runtime, M6 live producer and M7 Spark batch have been user-verified. M2 remains PARTIAL; M4 has documented live-access limitations. M7 changes are not yet committed/pushed.
 
 ## Verify on your machine
 ```bash
 cd ~/airpulse-pakistan
 python3 scripts/verify_module0.py
-python3 -m unittest discover -s backend/tests -v     # expect 110 tests, OK, 2 skipped (no real fixtures yet)
+python3 -m unittest discover -s backend/tests -v     # latest recorded package verification: 114 tests, OK
 ```
 
 ## What was added
@@ -54,7 +54,17 @@ python3 -m unittest discover -s backend/tests -v     # expect 110 tests, OK, 2 s
 - Added `scripts/produce_air_quality.py` for current Open-Meteo city records -> `air-quality-raw`.
 - Open-Meteo output remains explicitly MODELLED. No ground-sensor claim and no AQI formula introduced.
 - Added `requirements-m6.txt`, four mocked producer tests, and `docs/m6-producer.md`.
-- Local producer tests do not require a running Kafka broker. The live producer command still needs to be run on the user's machine.
+- Local producer tests do not require a running Kafka broker. User also verified the live producer: six canonical Open-Meteo MODELLED records were published to `air-quality-raw`.
 
 ## Next module
-M7 — Spark foundation: install/use the pinned PySpark 3.5.8 in the existing Python 3.11 + Java 17 environment; build a minimal local[2] Spark DataFrame/RDD processing job. Do not start Kafka while doing standalone M7 batch tests unless needed.
+M8 — Spark Structured Streaming with Kafka: integrate the existing Kafka raw topic with PySpark Structured Streaming, use the pinned Spark Kafka connector, and add bounded, offline/mock-backed tests where possible. Preserve the verified M7 standalone batch job.
+
+
+## M7 delivery — Spark batch foundation (verified 2026-12-04)
+- Added `spark/jobs/m7_batch.py`. It loads saved Open-Meteo response wrappers from `data/samples/` and reuses `OpenMeteoCollector.parse_response()` to produce validated canonical records.
+- The job creates a Spark DataFrame with an explicit analytical schema and runs filtering, city/pollutant aggregation, Spark SQL, RDD `map`/`reduceByKey`, partition inspection and physical-plan inspection.
+- Environment: Python 3.11.18, Java 17, PySpark 3.5.8; Spark master `local[2]`.
+- User run produced 36 canonical MODELLED records from six cities. These are saved sample captures, not live readings.
+- Added `spark/tests/test_m7_batch.py`; user ran the suite: 7 tests, OK.
+- Verification report: `reports/m7-verification.txt`.
+- Next: M8 — Spark Structured Streaming with Kafka. Kafka integration was not part of M7.
