@@ -1,0 +1,78 @@
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api/v1').replace(/\/$/, '')
+
+export type OverviewResponse = {
+  database: string
+  record_count: number
+  cities: string[]
+  pollutants: string[]
+  data_source?: string
+  note?: string | null
+}
+
+export type HealthResponse = {
+  status: string
+  database: string
+  timestamp_utc?: string
+}
+
+export type MapPoint = {
+  city?: string | null
+  latitude: number
+  longitude: number
+  record_id?: string | null
+  timestamp?: string | null
+}
+
+export type ApiRecord = Record<string, unknown> & {
+  city?: string
+  pollutant?: string
+  value?: number | string
+  unit?: string
+  event_time?: string
+  timestamp?: string
+  record_id?: string
+}
+
+export type ListResponse<T> = {
+  items: T[]
+  count?: number
+  pagination?: { limit: number; offset: number; returned: number; total: number }
+  note?: string
+}
+
+async function get<T>(path: string, signal?: AbortSignal): Promise<T> {
+  const response = await fetch(`${API_BASE}${path}`, {
+    method: 'GET',
+    headers: { Accept: 'application/json' },
+    signal,
+  })
+  if (!response.ok) {
+    let detail = `${response.status} ${response.statusText}`
+    try {
+      const body = await response.json()
+      if (typeof body.detail === 'string') detail = body.detail
+      else if (body.detail?.message) detail = body.detail.message
+    } catch {
+      // Keep the HTTP status message when the response is not JSON.
+    }
+    throw new Error(detail)
+  }
+  return response.json() as Promise<T>
+}
+
+export const api = {
+  health: (signal?: AbortSignal) => get<HealthResponse>('/health', signal),
+  overview: (signal?: AbortSignal) => get<OverviewResponse>('/overview', signal),
+  cities: (signal?: AbortSignal) => get<{ items: { name: string }[]; count: number }>('/cities', signal),
+  latest: (city: string, pollutant: string, signal?: AbortSignal) => {
+    const params = new URLSearchParams({ limit: '12', offset: '0' })
+    if (city) params.set('city', city)
+    if (pollutant) params.set('pollutant', pollutant)
+    return get<ListResponse<ApiRecord>>(`/latest?${params.toString()}`, signal)
+  },
+  map: (signal?: AbortSignal) => get<ListResponse<MapPoint>>('/map?limit=500', signal),
+}
+
+export function getApiBase() {
+  return API_BASE
+}
