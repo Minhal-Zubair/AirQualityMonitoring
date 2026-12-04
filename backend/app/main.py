@@ -5,6 +5,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from backend.app.api.routes import router
+from backend.app.api.websocket import router as websocket_router
 from backend.app.core.config import Settings
 from backend.app.repositories.sqlite import SQLiteRepository
 from backend.app.services.dashboard import DashboardService
@@ -27,6 +28,7 @@ def create_app(settings: Settings | None = None, repository: SQLiteRepository | 
         return JSONResponse(status_code=500, content={"error": {"code": "INTERNAL_SERVER_ERROR", "message": "An unexpected server error occurred."}})
 
     app.include_router(router, prefix=settings.api_prefix)
+    app.include_router(websocket_router)
     return app
 
 
