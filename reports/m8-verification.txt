@@ -1,0 +1,46 @@
+AirPulse Pakistan — M8 Verification
+Date: 2026-12-04
+
+Module: Spark Structured Streaming with Kafka
+
+Environment:
+- Python: 3.11.18
+- PySpark: 3.5.8
+- Java: 17
+- Spark master: local[2]
+- Kafka: Apache Kafka 3.9.2
+- Kafka connector: spark-sql-kafka-0-10_2.12:3.5.8
+
+Implementation:
+- spark/jobs/m8_streaming.py
+- spark/tests/test_m8_streaming.py
+- Source topic: air-quality-raw
+- Valid output: air-quality-processed
+- Invalid output: air-quality-dead-letter
+- Checkpoint: data/checkpoints/m8_kafka_stream
+
+Verification:
+- Kafka connector dependency resolution: PASS
+- Python syntax compilation: PASS
+- Unit tests: 4 passed
+- Kafka broker health: PASS
+- Four required Kafka topics: VERIFIED
+- Six Open-Meteo MODELLED records published to raw topic.
+- Spark micro-batches 0 and 1 completed.
+- Six valid records verified in processed topic.
+- Invalid JSON routed to dead-letter topic.
+- DLQ error and source metadata verified.
+
+Limitations:
+- Open-Meteo records are MODELLED, not ground-sensor measurements.
+- Processing-time trigger was 5 seconds; observed batches took longer.
+- Kafka sink delivery is at-least-once; duplicates are possible.
+- Ctrl+C shutdown produced a Py4J exception during awaitTermination
+  and SparkSession.stop(). Processing and output verification had
+  already succeeded. Clean shutdown is not yet verified.
+- Checkpoint restart/recovery is not yet tested.
+- Invalid JSON DLQ was verified; other invalid canonical-record
+  cases were covered by unit tests, not live Kafka integration.
+
+M8 core Kafka integration: VERIFIED.
+Shutdown/recovery behavior: FOLLOW-UP REQUIRED.

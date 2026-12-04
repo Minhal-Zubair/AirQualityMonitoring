@@ -1,6 +1,6 @@
 # Handoff
 
-**Current delivery:** M0–M7 implementation is present in the working repository. M5 Kafka runtime, M6 live producer and M7 Spark batch have been user-verified. M2 remains PARTIAL; M4 has documented live-access limitations. M7 changes are not yet committed/pushed.
+**Current delivery:** M0–M8 core implementation is present. M5 Kafka runtime, M6 live producer, M7 Spark batch and M8 Kafka streaming integration have been user-verified. M2 remains PARTIAL; M4 has documented live-access limitations. M8 shutdown/recovery follow-up remains.
 
 ## Verify on your machine
 ```bash
@@ -56,8 +56,22 @@ python3 -m unittest discover -s backend/tests -v     # latest recorded package v
 - Added `requirements-m6.txt`, four mocked producer tests, and `docs/m6-producer.md`.
 - Local producer tests do not require a running Kafka broker. User also verified the live producer: six canonical Open-Meteo MODELLED records were published to `air-quality-raw`.
 
+## M8 delivery — Spark Structured Streaming with Kafka (core integration verified 2026-12-04)
+
+- Added `spark/jobs/m8_streaming.py` and `spark/tests/test_m8_streaming.py`.
+- Uses PySpark 3.5.8 with connector `spark-sql-kafka-0-10_2.12:3.5.8`.
+- Reads `air-quality-raw`, validates canonical JSON records, and routes valid records to `air-quality-processed`.
+- Invalid JSON and invalid records are routed to `air-quality-dead-letter`, including source metadata.
+- Checkpoint path: `data/checkpoints/m8_kafka_stream`.
+- User verified connector resolution, Python compilation, and 4 unit tests.
+- Live test: six Open-Meteo MODELLED records were published and verified in the processed topic. Invalid JSON was verified in the dead-letter topic.
+- Spark micro-batches 0 and 1 completed. The configured 5-second trigger fell behind under local execution.
+- Kafka sink delivery is at-least-once; duplicates are possible.
+- Ctrl+C produced a Py4J exception during shutdown. Processing had already succeeded, but clean shutdown and checkpoint restart/recovery are not verified.
+- Verification report: `reports/m8-verification.txt`.
+
 ## Next module
-M8 — Spark Structured Streaming with Kafka: integrate the existing Kafka raw topic with PySpark Structured Streaming, use the pinned Spark Kafka connector, and add bounded, offline/mock-backed tests where possible. Preserve the verified M7 standalone batch job.
+M9 — AQI analytics foundation. Preserve the existing M7 batch job and M8 streaming job. First inspect the roadmap and existing AQI-related schema/provider logic before implementing anything.
 
 
 ## M7 delivery — Spark batch foundation (verified 2026-12-04)
@@ -68,3 +82,10 @@ M8 — Spark Structured Streaming with Kafka: integrate the existing Kafka raw t
 - Added `spark/tests/test_m7_batch.py`; user ran the suite: 7 tests, OK.
 - Verification report: `reports/m7-verification.txt`.
 - Next: M8 — Spark Structured Streaming with Kafka. Kafka integration was not part of M7.
+
+
+## M8 verification summary
+- Unit tests: 4 passed.
+- Live Kafka processing: 6 valid MODELLED records verified.
+- Invalid JSON: dead-letter routing verified.
+- Clean shutdown and checkpoint recovery: pending.
