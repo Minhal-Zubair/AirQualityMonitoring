@@ -1,0 +1,50 @@
+{
+  "provider": "open-meteo",
+  "city": "Lahore",
+  "retrieved_at_utc": "2026-12-04T09:54:19.865232+00:00",
+  "http_status": 200,
+  "request_url_without_secrets": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=31.5204&longitude=74.3587&current=pm2_5%2Cpm10%2Cnitrogen_dioxide%2Cozone%2Ccarbon_monoxide%2Csulphur_dioxide%2Cus_aqi&timezone=UTC",
+  "response_headers": {
+    "Date": "Fri, 04 Dec 2026 09:54:19 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "close",
+    "X-RateLimit-Cost": "1.0",
+    "X-RateLimit-Limit": "600.0",
+    "X-RateLimit-Remaining": "599.0",
+    "X-RateLimit-Reset": "1796378119",
+    "X-RateLimit-Window": "60"
+  },
+  "data_type": "MODELLED",
+  "response": {
+    "latitude": 31.5,
+    "longitude": 74.40001,
+    "generationtime_ms": 0.24700164794921875,
+    "utc_offset_seconds": 0,
+    "timezone": "GMT",
+    "timezone_abbreviation": "GMT",
+    "elevation": 220.0,
+    "current_units": {
+      "time": "iso8601",
+      "interval": "seconds",
+      "pm2_5": "μg/m³",
+      "pm10": "μg/m³",
+      "nitrogen_dioxide": "μg/m³",
+      "ozone": "μg/m³",
+      "carbon_monoxide": "μg/m³",
+      "sulphur_dioxide": "μg/m³",
+      "us_aqi": "USAQI"
+    },
+    "current": {
+      "time": "2026-12-04T09:00",
+      "interval": 3600,
+      "pm2_5": 103.6,
+      "pm10": 104.5,
+      "nitrogen_dioxide": 29.0,
+      "ozone": 134.0,
+      "carbon_monoxide": 1887.0,
+      "sulphur_dioxide": 52.5,
+      "us_aqi": 259
+    }
+  }
+}

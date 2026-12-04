@@ -1,0 +1,50 @@
+{
+  "provider": "open-meteo",
+  "city": "Peshawar",
+  "retrieved_at_utc": "2026-12-04T09:54:25.793914+00:00",
+  "http_status": 200,
+  "request_url_without_secrets": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=34.0151&longitude=71.5249&current=pm2_5%2Cpm10%2Cnitrogen_dioxide%2Cozone%2Ccarbon_monoxide%2Csulphur_dioxide%2Cus_aqi&timezone=UTC",
+  "response_headers": {
+    "Date": "Fri, 04 Dec 2026 09:54:25 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "close",
+    "X-RateLimit-Cost": "1.0",
+    "X-RateLimit-Limit": "600.0",
+    "X-RateLimit-Remaining": "594.0",
+    "X-RateLimit-Reset": "1796378119",
+    "X-RateLimit-Window": "60"
+  },
+  "data_type": "MODELLED",
+  "response": {
+    "latitude": 34.0,
+    "longitude": 71.5,
+    "generationtime_ms": 0.32770633697509766,
+    "utc_offset_seconds": 0,
+    "timezone": "GMT",
+    "timezone_abbreviation": "GMT",
+    "elevation": 349.0,
+    "current_units": {
+      "time": "iso8601",
+      "interval": "seconds",
+      "pm2_5": "μg/m³",
+      "pm10": "μg/m³",
+      "nitrogen_dioxide": "μg/m³",
+      "ozone": "μg/m³",
+      "carbon_monoxide": "μg/m³",
+      "sulphur_dioxide": "μg/m³",
+      "us_aqi": "USAQI"
+    },
+    "current": {
+      "time": "2026-12-04T09:00",
+      "interval": 3600,
+      "pm2_5": 32.2,
+      "pm10": 37.1,
+      "nitrogen_dioxide": 32.7,
+      "ozone": 46.0,
+      "carbon_monoxide": 2354.0,
+      "sulphur_dioxide": 6.2,
+      "us_aqi": 163
+    }
+  }
+}

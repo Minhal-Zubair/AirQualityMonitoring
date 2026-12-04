@@ -1,0 +1,24 @@
+M6 implementation verification
+Date: 2026-12-04
+
+Passed in packaging environment:
+- M0 verification script: PASS.
+- Full backend test suite: 114 tests, OK.
+- M6 producer unit tests: 4 tests, PASS.
+- Producer CLI --help/import smoke test: PASS.
+- No live API or Kafka broker calls made during these local tests.
+
+Implemented:
+- Synchronous Kafka producer accepts only validated CanonicalRecord instances.
+- Kafka key is record_id; value is canonical JSON; acks=all.
+- CLI collects current Open-Meteo records and publishes to air-quality-raw.
+- Open-Meteo records remain MODELLED; no sensor claim or derived AQI formula.
+
+Pending on user's machine:
+- Install kafka-python from requirements-m6.txt in the project venv.
+- Run scripts/produce_air_quality.py while Docker Kafka is healthy and internet is available.
+- Verify resulting canonical JSON messages in air-quality-raw.
+
+M5 user evidence:
+- Broker healthy, four topics present, direct and scripted produce/consume smoke tests passed.
+- Persistence across stop/start not separately verified.

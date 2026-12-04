@@ -1,0 +1,60 @@
+{
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "processor": "x86_64",
+  "python_executable": "/mnt/c/Users/minha/Downloads/AirPulse_Pakistan_Phase1_M0-M2/airpulse-pakistan/.venv/bin/python",
+  "java_home": "/usr/lib/jvm/java-17-openjdk-amd64",
+  "checks": {
+    "python": {
+      "available": true,
+      "path": "/mnt/c/Users/minha/Downloads/AirPulse_Pakistan_Phase1_M0-M2/airpulse-pakistan/.venv/bin/python",
+      "version": "3.11.18"
+    },
+    "java": {
+      "available": true,
+      "path": "/usr/lib/jvm/java-17-openjdk-amd64/bin/java",
+      "version": "openjdk version \"17.0.21.1\" 2026-11-17"
+    },
+    "git": {
+      "available": true,
+      "path": "/usr/bin/git",
+      "version": "git version 2.43.0"
+    },
+    "docker": {
+      "available": true,
+      "path": "/usr/bin/docker",
+      "version": "Docker version 29.7.2, build a7dcaa6"
+    },
+    "docker_compose": {
+      "available": true,
+      "path": "/usr/bin/docker",
+      "version": "Docker Compose version v5.3.1"
+    },
+    "node": {
+      "available": true,
+      "path": "/home/minha/.nvm/versions/node/v26.14.0/bin/node",
+      "version": "v26.14.0"
+    },
+    "npm": {
+      "available": true,
+      "path": "/home/minha/.nvm/versions/node/v26.14.0/bin/npm",
+      "version": "11.21.3"
+    },
+    "wsl": {
+      "available": true,
+      "path": "/mnt/c/WINDOWS/system32/wsl.exe",
+      "version": "W\u0000S\u0000L\u0000 \u0000v\u0000e\u0000r\u0000s\u0000i\u0000o\u0000n\u0000:\u0000 \u00003\u0000.\u00000\u0000.\u00005\u0000.\u00000\u0000"
+    },
+    "pyspark": {
+      "available": false,
+      "version": null,
+      "detail": "No module named 'pyspark'"
+    },
+    "py4j": {
+      "available": false,
+      "version": null,
+      "detail": "No module named 'py4j'"
+    }
+  }
+}
+ENVIRONMENT CHECK: BASELINE TOOLS AVAILABLE. Review Docker/PySpark/Node separately for the module that needs them.

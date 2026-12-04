@@ -1,0 +1,32 @@
+{
+  "_fixture_notice": "SYNTHETIC TEST FIXTURE: hand-written to match the documented response shape. All values, IDs and names are fictional. This is NOT real provider data and must not be treated as evidence of coverage. Real captured responses belong in data/samples/ (see scripts/validate_sources.py).",
+  "latitude": 31.5,
+  "longitude": 74.25,
+  "generationtime_ms": 0.5,
+  "utc_offset_seconds": 0,
+  "timezone": "GMT",
+  "timezone_abbreviation": "GMT",
+  "elevation": 210.0,
+  "current_units": {
+    "time": "iso8601",
+    "interval": "seconds",
+    "pm10": "μg/m³",
+    "pm2_5": "μg/m³",
+    "nitrogen_dioxide": "μg/m³",
+    "ozone": "μg/m³",
+    "carbon_monoxide": "μg/m³",
+    "sulphur_dioxide": "μg/m³",
+    "us_aqi": "USAQI"
+  },
+  "current": {
+    "time": "2026-12-04T10:00",
+    "interval": 3600,
+    "pm10": 100.0,
+    "pm2_5": 60.0,
+    "nitrogen_dioxide": 30.0,
+    "ozone": 20.0,
+    "carbon_monoxide": 500.0,
+    "sulphur_dioxide": null,
+    "us_aqi": 150
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "provider": "open-meteo",
+  "city": "Multan",
+  "retrieved_at_utc": "2026-12-04T09:54:23.719777+00:00",
+  "http_status": 200,
+  "request_url_without_secrets": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=30.1575&longitude=71.5249&current=pm2_5%2Cpm10%2Cnitrogen_dioxide%2Cozone%2Ccarbon_monoxide%2Csulphur_dioxide%2Cus_aqi&timezone=UTC",
+  "response_headers": {
+    "Date": "Fri, 04 Dec 2026 09:54:23 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "close",
+    "X-RateLimit-Cost": "1.0",
+    "X-RateLimit-Limit": "600.0",
+    "X-RateLimit-Remaining": "595.0",
+    "X-RateLimit-Reset": "1796378119",
+    "X-RateLimit-Window": "60"
+  },
+  "data_type": "MODELLED",
+  "response": {
+    "latitude": 30.200005,
+    "longitude": 71.5,
+    "generationtime_ms": 0.3377199172973633,
+    "utc_offset_seconds": 0,
+    "timezone": "GMT",
+    "timezone_abbreviation": "GMT",
+    "elevation": 125.0,
+    "current_units": {
+      "time": "iso8601",
+      "interval": "seconds",
+      "pm2_5": "μg/m³",
+      "pm10": "μg/m³",
+      "nitrogen_dioxide": "μg/m³",
+      "ozone": "μg/m³",
+      "carbon_monoxide": "μg/m³",
+      "sulphur_dioxide": "μg/m³",
+      "us_aqi": "USAQI"
+    },
+    "current": {
+      "time": "2026-12-04T09:00",
+      "interval": 3600,
+      "pm2_5": 109.4,
+      "pm10": 111.5,
+      "nitrogen_dioxide": 3.2,
+      "ozone": 158.0,
+      "carbon_monoxide": 721.0,
+      "sulphur_dioxide": 17.9,
+      "us_aqi": 228
+    }
+  }
+}

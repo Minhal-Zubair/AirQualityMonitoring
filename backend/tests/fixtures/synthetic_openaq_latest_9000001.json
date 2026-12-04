@@ -1,0 +1,74 @@
+{
+  "_fixture_notice": "SYNTHETIC TEST FIXTURE: hand-written to match the documented response shape. All values, IDs and names are fictional. This is NOT real provider data and must not be treated as evidence of coverage. Real captured responses belong in data/samples/ (see scripts/validate_sources.py).",
+  "meta": {
+    "name": "synthetic",
+    "found": 5
+  },
+  "results": [
+    {
+      "datetime": {
+        "utc": "2026-12-04T09:00:00Z",
+        "local": "2026-12-04T14:00:00+05:00"
+      },
+      "value": 55.0,
+      "sensorsId": 90000011,
+      "locationsId": 9000001,
+      "coordinates": {
+        "latitude": 31.55,
+        "longitude": 74.34
+      }
+    },
+    {
+      "datetime": {
+        "utc": "2026-12-04T09:00:00Z",
+        "local": "2026-12-04T14:00:00+05:00"
+      },
+      "value": null,
+      "sensorsId": 90000012,
+      "locationsId": 9000001,
+      "coordinates": {
+        "latitude": 31.55,
+        "longitude": 74.34
+      }
+    },
+    {
+      "datetime": {
+        "utc": "2026-12-04T09:00:00Z",
+        "local": "2026-12-04T14:00:00+05:00"
+      },
+      "value": 0.03,
+      "sensorsId": 90000013,
+      "locationsId": 9000001,
+      "coordinates": {
+        "latitude": 31.55,
+        "longitude": 74.34
+      }
+    },
+    {
+      "datetime": {
+        "utc": "2026-12-04T09:00:00Z",
+        "local": "2026-12-04T14:00:00+05:00"
+      },
+      "value": 20.0,
+      "sensorsId": 90000014,
+      "locationsId": 9000001,
+      "coordinates": {
+        "latitude": 31.55,
+        "longitude": 74.34
+      }
+    },
+    {
+      "datetime": {
+        "utc": "2026-12-04T09:00:00Z",
+        "local": "2026-12-04T14:00:00+05:00"
+      },
+      "value": 7.0,
+      "sensorsId": 99999999,
+      "locationsId": 9000001,
+      "coordinates": {
+        "latitude": 31.55,
+        "longitude": 74.34
+      }
+    }
+  ]
+}

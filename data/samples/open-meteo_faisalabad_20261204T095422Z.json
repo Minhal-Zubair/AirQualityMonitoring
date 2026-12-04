@@ -1,0 +1,50 @@
+{
+  "provider": "open-meteo",
+  "city": "Faisalabad",
+  "retrieved_at_utc": "2026-12-04T09:54:22.838693+00:00",
+  "http_status": 200,
+  "request_url_without_secrets": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=31.4504&longitude=73.135&current=pm2_5%2Cpm10%2Cnitrogen_dioxide%2Cozone%2Ccarbon_monoxide%2Csulphur_dioxide%2Cus_aqi&timezone=UTC",
+  "response_headers": {
+    "Date": "Fri, 04 Dec 2026 09:54:22 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "close",
+    "X-RateLimit-Cost": "1.0",
+    "X-RateLimit-Limit": "600.0",
+    "X-RateLimit-Remaining": "596.0",
+    "X-RateLimit-Reset": "1796378119",
+    "X-RateLimit-Window": "60"
+  },
+  "data_type": "MODELLED",
+  "response": {
+    "latitude": 31.5,
+    "longitude": 73.100006,
+    "generationtime_ms": 0.3616809844970703,
+    "utc_offset_seconds": 0,
+    "timezone": "GMT",
+    "timezone_abbreviation": "GMT",
+    "elevation": 188.0,
+    "current_units": {
+      "time": "iso8601",
+      "interval": "seconds",
+      "pm2_5": "μg/m³",
+      "pm10": "μg/m³",
+      "nitrogen_dioxide": "μg/m³",
+      "ozone": "μg/m³",
+      "carbon_monoxide": "μg/m³",
+      "sulphur_dioxide": "μg/m³",
+      "us_aqi": "USAQI"
+    },
+    "current": {
+      "time": "2026-12-04T09:00",
+      "interval": 3600,
+      "pm2_5": 102.2,
+      "pm10": 102.7,
+      "nitrogen_dioxide": 20.0,
+      "ozone": 130.0,
+      "carbon_monoxide": 1292.0,
+      "sulphur_dioxide": 28.2,
+      "us_aqi": 333
+    }
+  }
+}

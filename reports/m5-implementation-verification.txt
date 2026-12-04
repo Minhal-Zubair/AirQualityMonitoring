@@ -1,0 +1,13 @@
+M5 implementation verification
+Date: 2026-12-04
+
+Passed:
+- M0 verification: PASS (16 files, 20 directories; secret hygiene baseline PASS).
+- Existing backend unit tests: 110 tests, OK.
+- Kafka Compose YAML syntax: PASS (YAML parsed; service keys: kafka)
+
+Not run in this packaging environment:
+- Docker Compose config validation (Docker CLI unavailable here).
+- Kafka image pull, broker health, topic creation, produce/consume and persistence restart test.
+These runtime checks must be completed on the user's WSL2 + Docker Desktop as described in docs/kafka-design.md.
+M5 status remains IMPLEMENTED — RUNTIME VERIFICATION PENDING; do not mark COMPLETE until runtime checks pass.

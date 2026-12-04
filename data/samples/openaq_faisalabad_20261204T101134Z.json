@@ -1,0 +1,5881 @@
+{
+  "provider": "openaq",
+  "city": "Faisalabad",
+  "retrieved_at_utc": "2026-12-04T10:11:34.182470+00:00",
+  "http_status": 200,
+  "request_url_without_secrets": "https://api.openaq.org/v3/locations?coordinates=31.4504%2C73.135&radius=25000&iso=PK&limit=100&page=1",
+  "response_headers": {
+    "Content-Type": "application/json",
+    "Content-Length": "74141",
+    "Connection": "close",
+    "Date": "Fri, 04 Dec 2026 10:11:33 GMT",
+    "Apigw-Requestid": "H2u5Vg2XoAMEPUA=",
+    "X-Ratelimit-Reset": "55",
+    "cache-control": "public, max-age=900",
+    "vary": "Accept-Encoding",
+    "X-Ratelimit-Limit": "60",
+    "X-Ratelimit-Used": "4",
+    "X-Ratelimit-Remaining": "56",
+    "X-Cache": "Miss from cloudfront",
+    "Via": "1.1 36a3b8ae32a5c493658f593d352a69ea.cloudfront.net (CloudFront)",
+    "X-Amz-Cf-Pop": "MCT50-P1",
+    "Alt-Svc": "h3=\":443\"; ma=86400",
+    "X-Amz-Cf-Id": "3E3JvCicE9PrrrSqCX-yE106wza1jYWdhgQM7wN8qAdecMZTHP5SpA=="
+  },
+  "data_type": "UNCLASSIFIED_PENDING_STATION_METADATA",
+  "response": {
+    "meta": {
+      "name": "openaq-api",
+      "website": "/",
+      "page": 1,
+      "limit": 100,
+      "found": 58
+    },
+    "results": [
+      {
+        "id": 4834565,
+        "name": "Naimat colony",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 16818,
+          "name": "The Urban Unit"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 13404305,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 13404306,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 13404307,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 13404308,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 13404309,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.41069,
+          "longitude": 73.12276
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "The Urban Unit",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.12276,
+          31.41069,
+          73.12276,
+          31.41069
+        ],
+        "distance": 4554.10638533,
+        "datetimeFirst": {
+          "utc": "2025-06-23T06:00:00Z",
+          "local": "2025-06-23T11:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2026-11-28T19:00:00Z",
+          "local": "2026-11-29T00:00:00+05:00"
+        }
+      },
+      {
+        "id": 4834608,
+        "name": "GC Women University ",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 12,
+          "name": "AirGradient"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 7,
+            "name": "Unknown AirGradient Sensor"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 13404615,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 13404616,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 13404617,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 13404618,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 13404619,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.41805,
+          "longitude": 73.1205
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "AirGradient",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.1205,
+          31.41805,
+          73.1205,
+          31.41805
+        ],
+        "distance": 3842.64069547,
+        "datetimeFirst": {
+          "utc": "2025-06-23T07:00:00Z",
+          "local": "2025-06-23T12:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2025-06-23T07:00:00Z",
+          "local": "2025-06-23T12:00:00+05:00"
+        }
+      },
+      {
+        "id": 4837114,
+        "name": "FDA-01",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 16818,
+          "name": "The Urban Unit"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 13406423,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 13406424,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 13406425,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 13406426,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 13406427,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.41949,
+          "longitude": 73.09359
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "The Urban Unit",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.09359,
+          31.41949,
+          73.09359,
+          31.41949
+        ],
+        "distance": 5219.56763611,
+        "datetimeFirst": {
+          "utc": "2025-06-23T09:00:00Z",
+          "local": "2025-06-23T14:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2026-11-30T12:00:00Z",
+          "local": "2026-11-30T17:00:00+05:00"
+        }
+      },
+      {
+        "id": 4837116,
+        "name": "PHA Office",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 16818,
+          "name": "The Urban Unit"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 14152944,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 14152945,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 14152946,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 14152947,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 14152948,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.42893,
+          "longitude": 73.08995
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "The Urban Unit",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.08995,
+          31.42893,
+          73.08995,
+          31.42893
+        ],
+        "distance": 4899.75421943,
+        "datetimeFirst": {
+          "utc": "2025-09-19T00:00:00Z",
+          "local": "2025-09-19T05:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2026-12-04T09:00:00Z",
+          "local": "2026-12-04T14:00:00+05:00"
+        }
+      },
+      {
+        "id": 4837166,
+        "name": "Amin town",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 16818,
+          "name": "The Urban Unit"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 13406748,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 13406749,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 13406750,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 13406751,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 13406752,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.44492,
+          "longitude": 73.12673
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "The Urban Unit",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.12673,
+          31.44492,
+          73.12673,
+          31.44492
+        ],
+        "distance": 993.55410745,
+        "datetimeFirst": {
+          "utc": "2025-06-23T12:00:00Z",
+          "local": "2025-06-23T17:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2026-07-11T11:00:00Z",
+          "local": "2026-07-11T16:00:00+05:00"
+        }
+      },
+      {
+        "id": 4838124,
+        "name": "Faisalabad Chamber of commerce",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 12,
+          "name": "AirGradient"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 7,
+            "name": "Unknown AirGradient Sensor"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 13407063,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 13407064,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 13407065,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 13407066,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 13407067,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.44577,
+          "longitude": 73.14266
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "AirGradient",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.14266,
+          31.44577,
+          73.14266,
+          31.44577
+        ],
+        "distance": 890.89734302,
+        "datetimeFirst": {
+          "utc": "2025-06-23T13:00:00Z",
+          "local": "2025-06-23T18:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2025-06-23T18:00:00Z",
+          "local": "2025-06-23T23:00:00+05:00"
+        }
+      },
+      {
+        "id": 4845647,
+        "name": "K-Block Gulistan colony",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 16818,
+          "name": "The Urban Unit"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 13413539,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 13413540,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 13413541,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 13413542,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 13413543,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.43736,
+          "longitude": 73.10685
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "The Urban Unit",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.10685,
+          31.43736,
+          73.10685,
+          31.43736
+        ],
+        "distance": 3041.53720678,
+        "datetimeFirst": {
+          "utc": "2025-06-24T05:00:00Z",
+          "local": "2025-06-24T10:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2026-12-04T09:00:00Z",
+          "local": "2026-12-04T14:00:00+05:00"
+        }
+      },
+      {
+        "id": 4846143,
+        "name": "WASA OFFICE ",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 16818,
+          "name": "The Urban Unit"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 7,
+            "name": "Unknown AirGradient Sensor"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 13414775,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 13414776,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 13414777,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 13414778,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 13414779,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.44949,
+          "longitude": 73.08397
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "The Urban Unit",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.08397,
+          31.44949,
+          73.08397,
+          31.44949
+        ],
+        "distance": 4851.598621,
+        "datetimeFirst": {
+          "utc": "2025-06-24T07:00:00Z",
+          "local": "2025-06-24T12:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2026-09-14T10:00:00Z",
+          "local": "2026-09-14T15:00:00+05:00"
+        }
+      },
+      {
+        "id": 4847174,
+        "name": "University Town",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 16818,
+          "name": "The Urban Unit"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 13414785,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 13414786,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 13414787,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 13414788,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 13414789,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.49787,
+          "longitude": 73.08318
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "The Urban Unit",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.08318,
+          31.49787,
+          73.08318,
+          31.49787
+        ],
+        "distance": 7207.80451037,
+        "datetimeFirst": {
+          "utc": "2025-06-24T07:00:00Z",
+          "local": "2025-06-24T12:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2026-12-04T09:00:00Z",
+          "local": "2026-12-04T14:00:00+05:00"
+        }
+      },
+      {
+        "id": 4847175,
+        "name": "FDA-02",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 16818,
+          "name": "The Urban Unit"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 13414790,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 13414791,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 13414792,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 13414793,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 13414794,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.50891,
+          "longitude": 73.07458
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "The Urban Unit",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.07458,
+          31.50891,
+          73.07458,
+          31.50891
+        ],
+        "distance": 8663.10672794,
+        "datetimeFirst": {
+          "utc": "2025-06-24T08:00:00Z",
+          "local": "2025-06-24T13:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2026-12-01T10:00:00Z",
+          "local": "2026-12-01T15:00:00+05:00"
+        }
+      },
+      {
+        "id": 4848174,
+        "name": "GC university",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 16818,
+          "name": "The Urban Unit"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 13415383,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 13415384,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 13415385,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 13415386,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 13415387,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.41622,
+          "longitude": 73.06798
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "The Urban Unit",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.06798,
+          31.41622,
+          73.06798,
+          31.41622
+        ],
+        "distance": 7413.45358571,
+        "datetimeFirst": {
+          "utc": "2025-06-24T10:00:00Z",
+          "local": "2025-06-24T15:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2026-11-28T19:00:00Z",
+          "local": "2026-11-29T00:00:00+05:00"
+        }
+      },
+      {
+        "id": 4852891,
+        "name": "University of Education ",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 16818,
+          "name": "The Urban Unit"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 13423774,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 13423775,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 13423776,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 13423777,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 13423778,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.39636,
+          "longitude": 73.06871
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "The Urban Unit",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.06871,
+          31.39636,
+          73.06871,
+          31.39636
+        ],
+        "distance": 8696.38680566,
+        "datetimeFirst": {
+          "utc": "2025-06-25T07:00:00Z",
+          "local": "2025-06-25T12:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2026-12-04T09:00:00Z",
+          "local": "2026-12-04T14:00:00+05:00"
+        }
+      },
+      {
+        "id": 4854007,
+        "name": "Ayub Agriculture Research Institute",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 16818,
+          "name": "The Urban Unit"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 13425261,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 13425262,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 13425263,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 13425264,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 13425265,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.40698,
+          "longitude": 73.05388
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "The Urban Unit",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.05388,
+          31.40698,
+          73.05388,
+          31.40698
+        ],
+        "distance": 9091.68947059,
+        "datetimeFirst": {
+          "utc": "2025-06-25T09:00:00Z",
+          "local": "2025-06-25T14:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2026-12-04T09:00:00Z",
+          "local": "2026-12-04T14:00:00+05:00"
+        }
+      },
+      {
+        "id": 4854008,
+        "name": "Punjab Food Authority",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 16818,
+          "name": "The Urban Unit"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 13425266,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 13425267,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 13425268,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 13425269,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 13425270,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.4367245,
+          "longitude": 73.0355178
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "The Urban Unit",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.0355178,
+          31.4367245,
+          73.0355178,
+          31.4367245
+        ],
+        "distance": 9577.50326514,
+        "datetimeFirst": {
+          "utc": "2025-06-25T09:00:00Z",
+          "local": "2025-06-25T14:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2026-11-28T19:00:00Z",
+          "local": "2026-11-29T00:00:00+05:00"
+        }
+      },
+      {
+        "id": 4854514,
+        "name": "Riphah International University",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 16818,
+          "name": "The Urban Unit"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 13426456,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 13426457,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 13426458,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 13426459,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 13426460,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.38127,
+          "longitude": 73.12783
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "The Urban Unit",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.12783,
+          31.38127,
+          73.12783,
+          31.38127
+        ],
+        "distance": 7695.1635439,
+        "datetimeFirst": {
+          "utc": "2025-06-25T13:00:00Z",
+          "local": "2025-06-25T18:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2026-11-28T12:00:00Z",
+          "local": "2026-11-28T17:00:00+05:00"
+        }
+      },
+      {
+        "id": 4865063,
+        "name": "University of Agriculture ",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 16818,
+          "name": "The Urban Unit"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 13434403,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 13434404,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 13434405,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 13434406,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 13434407,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.43452,
+          "longitude": 73.07072
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "The Urban Unit",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.07072,
+          31.43452,
+          73.07072,
+          31.43452
+        ],
+        "distance": 6359.10386098,
+        "datetimeFirst": {
+          "utc": "2025-06-26T09:00:00Z",
+          "local": "2025-06-26T14:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2026-11-28T19:00:00Z",
+          "local": "2026-11-29T00:00:00+05:00"
+        }
+      },
+      {
+        "id": 4866055,
+        "name": "Faisalabad Chamber of Commerce ",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 16818,
+          "name": "The Urban Unit"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 13435005,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 13435006,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 13435007,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 13435008,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 13435009,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.44599,
+          "longitude": 73.14291
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "The Urban Unit",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.14291,
+          31.44599,
+          73.14291,
+          31.44599
+        ],
+        "distance": 896.89312737,
+        "datetimeFirst": {
+          "utc": "2025-06-26T12:00:00Z",
+          "local": "2025-06-26T17:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2026-09-18T10:00:00Z",
+          "local": "2026-09-18T15:00:00+05:00"
+        }
+      },
+      {
+        "id": 4867094,
+        "name": "NFC Institute of Engineering ",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 16818,
+          "name": "The Urban Unit"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 13435867,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 13435868,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 13435869,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 13435870,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 13435871,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.40823,
+          "longitude": 73.1205
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "The Urban Unit",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.1205,
+          31.40823,
+          73.1205,
+          31.40823
+        ],
+        "distance": 4874.67067902,
+        "datetimeFirst": {
+          "utc": "2025-06-26T13:00:00Z",
+          "local": "2025-06-26T18:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2026-10-19T09:00:00Z",
+          "local": "2026-10-19T14:00:00+05:00"
+        }
+      },
+      {
+        "id": 4875553,
+        "name": "Imdad Town, Manawala",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 16818,
+          "name": "The Urban Unit"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 14153009,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 14153010,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 14153011,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 14153012,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 14153013,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.46174,
+          "longitude": 73.1286
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "The Urban Unit",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.1286,
+          31.46174,
+          73.1286,
+          31.46174
+        ],
+        "distance": 1396.76558782,
+        "datetimeFirst": {
+          "utc": "2025-09-19T00:00:00Z",
+          "local": "2025-09-19T05:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2026-08-06T07:00:00Z",
+          "local": "2026-08-06T12:00:00+05:00"
+        }
+      },
+      {
+        "id": 4876581,
+        "name": "GC Women University ",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 16818,
+          "name": "The Urban Unit"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 13443446,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 13443447,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 13443448,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 13443449,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 13443450,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.41808,
+          "longitude": 73.12049
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "The Urban Unit",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.12049,
+          31.41808,
+          73.12049,
+          31.41808
+        ],
+        "distance": 3839.87732957,
+        "datetimeFirst": {
+          "utc": "2025-06-27T09:00:00Z",
+          "local": "2025-06-27T14:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2026-08-08T03:00:00Z",
+          "local": "2026-08-08T08:00:00+05:00"
+        }
+      },
+      {
+        "id": 4877120,
+        "name": "people Colony, Small d Ground",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 16818,
+          "name": "The Urban Unit"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 13444327,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 13444328,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 13444329,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 13444330,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 13444331,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.41484,
+          "longitude": 73.10411
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "The Urban Unit",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.10411,
+          31.41484,
+          73.10411,
+          31.41484
+        ],
+        "distance": 4916.28835488,
+        "datetimeFirst": {
+          "utc": "2025-06-27T11:00:00Z",
+          "local": "2025-06-27T16:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2026-12-04T09:00:00Z",
+          "local": "2026-12-04T14:00:00+05:00"
+        }
+      },
+      {
+        "id": 6098269,
+        "name": "WWF-03 PU EpicAir",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 11509,
+          "name": "Unknown Person"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 14398128,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 14398129,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 14398130,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 14398131,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 14398132,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.402589724356766,
+          "longitude": 73.08485474417827
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "Unknown Person",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.08485474417827,
+          31.402589724356766,
+          73.08485474417827,
+          31.402589724356766
+        ],
+        "distance": 7129.6229351,
+        "datetimeFirst": {
+          "utc": "2025-10-17T06:00:00Z",
+          "local": "2025-10-17T11:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2026-11-11T12:00:00Z",
+          "local": "2026-11-11T17:00:00+05:00"
+        }
+      },
+      {
+        "id": 6098490,
+        "name": "WWF-04 PU EpicAir",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 11509,
+          "name": "Unknown Person"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 14400321,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 14400322,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 14400323,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 14400324,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 14400325,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.49561494306249,
+          "longitude": 73.0738203
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "Unknown Person",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.0738203,
+          31.49561494306249,
+          73.0738203,
+          31.49561494306249
+        ],
+        "distance": 7676.89141456,
+        "datetimeFirst": {
+          "utc": "2025-10-17T13:00:00Z",
+          "local": "2025-10-17T18:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2026-11-10T04:00:00Z",
+          "local": "2026-11-10T09:00:00+05:00"
+        }
+      },
+      {
+        "id": 6098527,
+        "name": "WWF-01 PU EpicAir",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 11509,
+          "name": "Unknown Person"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 14400043,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 14400044,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 14400045,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 14400046,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 14400047,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.4431323,
+          "longitude": 73.1281507
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "Unknown Person",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.1281507,
+          31.4431323,
+          73.1281507,
+          31.4431323
+        ],
+        "distance": 1035.97221795,
+        "datetimeFirst": {
+          "utc": "2025-10-17T10:00:00Z",
+          "local": "2025-10-17T15:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2026-12-04T09:00:00Z",
+          "local": "2026-12-04T14:00:00+05:00"
+        }
+      },
+      {
+        "id": 6101815,
+        "name": "WWF-02 PU EpicAir",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 11509,
+          "name": "Unknown Person"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 14424341,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 14424342,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 14424343,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 14424344,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 14424345,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.50108058091762,
+          "longitude": 73.21786779575491
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "Unknown Person",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.21786779575491,
+          31.50108058091762,
+          73.21786779575491,
+          31.50108058091762
+        ],
+        "distance": 9674.056885,
+        "datetimeFirst": {
+          "utc": "2025-10-20T11:00:00Z",
+          "local": "2025-10-20T16:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2026-11-04T06:00:00Z",
+          "local": "2026-11-04T11:00:00+05:00"
+        }
+      },
+      {
+        "id": 6101816,
+        "name": "WWF-05 PU EpicAir",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 11509,
+          "name": "Unknown Person"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 14424346,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 14424347,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 14424348,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 14424349,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 14424350,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.447314465409107,
+          "longitude": 73.09399532328688
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "Unknown Person",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.09399532328688,
+          31.447314465409107,
+          73.09399532328688,
+          31.447314465409107
+        ],
+        "distance": 3912.64406678,
+        "datetimeFirst": {
+          "utc": "2025-10-20T09:00:00Z",
+          "local": "2025-10-20T14:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2026-11-11T06:00:00Z",
+          "local": "2026-11-11T11:00:00+05:00"
+        }
+      },
+      {
+        "id": 6106468,
+        "name": "WWF-06 PU EpicAir",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 11509,
+          "name": "Unknown Person"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 14458705,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 14458706,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 14458707,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 14458708,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 14458709,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.416074095194894,
+          "longitude": 73.09168107453422
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "Unknown Person",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.09168107453422,
+          31.416074095194894,
+          73.09168107453422,
+          31.416074095194894
+        ],
+        "distance": 5607.65758066,
+        "datetimeFirst": {
+          "utc": "2025-10-24T07:00:00Z",
+          "local": "2025-10-24T12:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2026-11-05T04:00:00Z",
+          "local": "2026-11-05T09:00:00+05:00"
+        }
+      },
+      {
+        "id": 6114241,
+        "name": "WWF-10 PU EpicAir",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 11509,
+          "name": "Unknown Person"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 14514738,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 14514739,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 14514740,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 14514741,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 14514742,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.418678993750948,
+          "longitude": 73.08426867116434
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "Unknown Person",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.08426867116434,
+          31.418678993750948,
+          73.08426867116434,
+          31.418678993750948
+        ],
+        "distance": 5969.17315112,
+        "datetimeFirst": {
+          "utc": "2025-10-31T11:00:00Z",
+          "local": "2025-10-31T16:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2026-12-04T09:00:00Z",
+          "local": "2026-12-04T14:00:00+05:00"
+        }
+      },
+      {
+        "id": 6122104,
+        "name": "WWF-07 PU EpicAir",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 11509,
+          "name": "Unknown Person"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 14573150,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 14573151,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 14573152,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 14573153,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 14573154,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.590673998023338,
+          "longitude": 73.1725861767131
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "Unknown Person",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.1725861767131,
+          31.590673998023338,
+          73.1725861767131,
+          31.590673998023338
+        ],
+        "distance": 15957.81854287,
+        "datetimeFirst": {
+          "utc": "2025-11-07T04:00:00Z",
+          "local": "2025-11-07T09:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2026-11-09T18:00:00Z",
+          "local": "2026-11-09T23:00:00+05:00"
+        }
+      },
+      {
+        "id": 6122105,
+        "name": "WWF-08 PU EpicAir",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 11509,
+          "name": "Unknown Person"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 14573155,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 14573156,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 14573157,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 14573158,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 14573159,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.49718608460766,
+          "longitude": 73.27105128650696
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "Unknown Person",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.27105128650696,
+          31.49718608460766,
+          73.27105128650696,
+          31.49718608460766
+        ],
+        "distance": 13930.68896029,
+        "datetimeFirst": {
+          "utc": "2025-11-07T04:00:00Z",
+          "local": "2025-11-07T09:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2026-11-10T12:00:00Z",
+          "local": "2026-11-10T17:00:00+05:00"
+        }
+      },
+      {
+        "id": 6122106,
+        "name": "WWF-09 PU EpicAir",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 11509,
+          "name": "Unknown Person"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 14573160,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 14573161,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 14573162,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 14573163,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 14573164,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.38939081099395,
+          "longitude": 73.02624342698606
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "Unknown Person",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.02624342698606,
+          31.38939081099395,
+          73.02624342698606,
+          31.38939081099395
+        ],
+        "distance": 12356.90694089,
+        "datetimeFirst": {
+          "utc": "2025-11-07T04:00:00Z",
+          "local": "2025-11-07T09:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2026-11-11T07:00:00Z",
+          "local": "2026-11-11T12:00:00+05:00"
+        }
+      },
+      {
+        "id": 6135429,
+        "name": "WWF-05 PU EpicAir",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 23829,
+          "name": "Pakistan Air Quality Initiative (PAQI پاکی)"
+        },
+        "provider": {
+          "id": 440,
+          "name": "Hawanama"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 17,
+            "name": "AirVisual"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 14681897,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.447314,
+          "longitude": 73.093995
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "Pakistan Air Quality Initiative (PAQI پاکی)",
+              "url": null
+            },
+            "dateFrom": "2025-11-18",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.093995,
+          31.447314,
+          73.093995,
+          31.447314
+        ],
+        "distance": 3912.67920079,
+        "datetimeFirst": {
+          "utc": "2025-11-20T00:00:00Z",
+          "local": "2025-11-20T05:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2026-11-11T05:00:00Z",
+          "local": "2026-11-11T10:00:00+05:00"
+        }
+      },
+      {
+        "id": 6135456,
+        "name": "Riphah International University",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 23829,
+          "name": "Pakistan Air Quality Initiative (PAQI پاکی)"
+        },
+        "provider": {
+          "id": 440,
+          "name": "Hawanama"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 17,
+            "name": "AirVisual"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 14719907,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.38127,
+          "longitude": 73.12783
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "Pakistan Air Quality Initiative (PAQI پاکی)",
+              "url": null
+            },
+            "dateFrom": "2025-11-18",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.12783,
+          31.38127,
+          73.12783,
+          31.38127
+        ],
+        "distance": 7695.1635439,
+        "datetimeFirst": {
+          "utc": "2025-11-25T06:00:00Z",
+          "local": "2025-11-25T11:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2026-11-07T00:00:00Z",
+          "local": "2026-11-07T05:00:00+05:00"
+        }
+      },
+      {
+        "id": 6135465,
+        "name": "Wwf",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 23829,
+          "name": "Pakistan Air Quality Initiative (PAQI پاکی)"
+        },
+        "provider": {
+          "id": 440,
+          "name": "Hawanama"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 17,
+            "name": "AirVisual"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 14673712,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.443132,
+          "longitude": 73.128151
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "Pakistan Air Quality Initiative (PAQI پاکی)",
+              "url": null
+            },
+            "dateFrom": "2025-11-18",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.128151,
+          31.443132,
+          73.128151,
+          31.443132
+        ],
+        "distance": 1035.98017123,
+        "datetimeFirst": {
+          "utc": "2025-11-18T23:00:00Z",
+          "local": "2025-11-19T04:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2025-11-25T01:00:00Z",
+          "local": "2025-11-25T06:00:00+05:00"
+        }
+      },
+      {
+        "id": 6135492,
+        "name": "WWF-04 IQ Air",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 23829,
+          "name": "Pakistan Air Quality Initiative (PAQI پاکی)"
+        },
+        "provider": {
+          "id": 440,
+          "name": "Hawanama"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 17,
+            "name": "AirVisual"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 14673715,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.495615,
+          "longitude": 73.07382
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "Pakistan Air Quality Initiative (PAQI پاکی)",
+              "url": null
+            },
+            "dateFrom": "2025-11-18",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.07382,
+          31.495615,
+          73.07382,
+          31.495615
+        ],
+        "distance": 7676.91712638,
+        "datetimeFirst": {
+          "utc": "2025-11-18T22:00:00Z",
+          "local": "2025-11-19T03:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2025-11-25T01:00:00Z",
+          "local": "2025-11-25T06:00:00+05:00"
+        }
+      },
+      {
+        "id": 6135501,
+        "name": "WWF-03 IQ Air",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 23829,
+          "name": "Pakistan Air Quality Initiative (PAQI پاکی)"
+        },
+        "provider": {
+          "id": 440,
+          "name": "Hawanama"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 17,
+            "name": "AirVisual"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 14673716,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.40259,
+          "longitude": 73.084855
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "Pakistan Air Quality Initiative (PAQI پاکی)",
+              "url": null
+            },
+            "dateFrom": "2025-11-18",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.084855,
+          31.40259,
+          73.084855,
+          31.40259
+        ],
+        "distance": 7129.58394183,
+        "datetimeFirst": {
+          "utc": "2025-11-18T22:00:00Z",
+          "local": "2025-11-19T03:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2025-11-20T01:00:00Z",
+          "local": "2025-11-20T06:00:00+05:00"
+        }
+      },
+      {
+        "id": 6135511,
+        "name": "University of Education",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 23829,
+          "name": "Pakistan Air Quality Initiative (PAQI پاکی)"
+        },
+        "provider": {
+          "id": 440,
+          "name": "Hawanama"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 17,
+            "name": "AirVisual"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 14738103,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.39636,
+          "longitude": 73.06871
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "Pakistan Air Quality Initiative (PAQI پاکی)",
+              "url": null
+            },
+            "dateFrom": "2025-11-18",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.06871,
+          31.39636,
+          73.06871,
+          31.39636
+        ],
+        "distance": 8696.38680566,
+        "datetimeFirst": {
+          "utc": "2025-11-27T09:00:00Z",
+          "local": "2025-11-27T14:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2026-12-04T06:00:00Z",
+          "local": "2026-12-04T11:00:00+05:00"
+        }
+      },
+      {
+        "id": 6135530,
+        "name": "WWF-06 PU EpicAir",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 23829,
+          "name": "Pakistan Air Quality Initiative (PAQI پاکی)"
+        },
+        "provider": {
+          "id": 440,
+          "name": "Hawanama"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 17,
+            "name": "AirVisual"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 14815358,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.49714,
+          "longitude": 73.271212
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "Pakistan Air Quality Initiative (PAQI پاکی)",
+              "url": null
+            },
+            "dateFrom": "2025-11-18",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.271212,
+          31.49714,
+          73.271212,
+          31.49714
+        ],
+        "distance": 13942.96703483,
+        "datetimeFirst": {
+          "utc": "2025-12-06T08:00:00Z",
+          "local": "2025-12-06T13:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2025-12-09T20:00:00Z",
+          "local": "2025-12-10T01:00:00+05:00"
+        }
+      },
+      {
+        "id": 6318819,
+        "name": "Faisalabad People’s Colony B",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 1,
+          "name": "OpenAQ admin"
+        },
+        "provider": {
+          "id": 440,
+          "name": "Hawanama"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 17,
+            "name": "AirVisual"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 16034751,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.4109,
+          "longitude": 73.1039
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "OpenAQ admin",
+              "url": null
+            },
+            "dateFrom": "2025-11-18",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.1039,
+          31.4109,
+          73.1039,
+          31.4109
+        ],
+        "distance": 5284.27840101,
+        "datetimeFirst": {
+          "utc": "2026-04-23T05:00:00Z",
+          "local": "2026-04-23T10:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2026-06-12T06:00:00Z",
+          "local": "2026-06-12T11:00:00+05:00"
+        }
+      },
+      {
+        "id": 6318823,
+        "name": "Faisalabad Gatwala Canal Rd A",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 1,
+          "name": "OpenAQ admin"
+        },
+        "provider": {
+          "id": 440,
+          "name": "Hawanama"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 17,
+            "name": "AirVisual"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 16034755,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.4624,
+          "longitude": 73.1797
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "OpenAQ admin",
+              "url": null
+            },
+            "dateFrom": "2025-11-18",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.1797,
+          31.4624,
+          73.1797,
+          31.4624
+        ],
+        "distance": 4452.04206668,
+        "datetimeFirst": {
+          "utc": "2026-04-23T05:00:00Z",
+          "local": "2026-04-23T10:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2026-11-10T11:00:00Z",
+          "local": "2026-11-10T16:00:00+05:00"
+        }
+      },
+      {
+        "id": 6318850,
+        "name": "Faisalabad Raza Garden B",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 1,
+          "name": "OpenAQ admin"
+        },
+        "provider": {
+          "id": 440,
+          "name": "Hawanama"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 17,
+            "name": "AirVisual"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 16034782,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.4539,
+          "longitude": 73.1599
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "OpenAQ admin",
+              "url": null
+            },
+            "dateFrom": "2025-11-18",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.1599,
+          31.4539,
+          73.1599,
+          31.4539
+        ],
+        "distance": 2398.36603567,
+        "datetimeFirst": {
+          "utc": "2026-04-23T06:00:00Z",
+          "local": "2026-04-23T11:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2026-11-10T11:00:00Z",
+          "local": "2026-11-10T16:00:00+05:00"
+        }
+      },
+      {
+        "id": 6346777,
+        "name": "Faisalabad Civil Lines B",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 1,
+          "name": "OpenAQ admin"
+        },
+        "provider": {
+          "id": 440,
+          "name": "Hawanama"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 17,
+            "name": "AirVisual"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 16242906,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.4324,
+          "longitude": 73.0811
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "OpenAQ admin",
+              "url": null
+            },
+            "dateFrom": "2025-11-18",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.0811,
+          31.4324,
+          73.0811,
+          31.4324
+        ],
+        "distance": 5498.78701916,
+        "datetimeFirst": {
+          "utc": "2026-05-12T22:00:00Z",
+          "local": "2026-05-13T03:00:00+05:00"
+        },
+        "datetimeLast": {
+          "utc": "2026-11-10T08:00:00Z",
+          "local": "2026-11-10T13:00:00+05:00"
+        }
+      },
+      {
+        "id": 6551966,
+        "name": "WWF-10 PU EpicAir",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 11509,
+          "name": "Unknown Person"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 17769247,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 17769248,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 17769249,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 17769250,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 17769251,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.43053,
+          "longitude": 73.08845
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "Unknown Person",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.08845,
+          31.43053,
+          73.08845,
+          31.43053
+        ],
+        "distance": 4943.25717634,
+        "datetimeFirst": null,
+        "datetimeLast": null
+      },
+      {
+        "id": 6552090,
+        "name": "FDA-01",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 16818,
+          "name": "The Urban Unit"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 17769781,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 17769782,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 17769783,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 17769784,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 17769785,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.419079007634096,
+          "longitude": 73.09348553198879
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "The Urban Unit",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.09348553198879,
+          31.419079007634096,
+          73.09348553198879,
+          31.419079007634096
+        ],
+        "distance": 5257.05983266,
+        "datetimeFirst": null,
+        "datetimeLast": null
+      },
+      {
+        "id": 6552091,
+        "name": "Ayub Agriculture Research Institute",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 16818,
+          "name": "The Urban Unit"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 17769786,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 17769787,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 17769788,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 17769789,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 17769790,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.406467185045287,
+          "longitude": 73.05460955684185
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "The Urban Unit",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.05460955684185,
+          31.406467185045287,
+          73.05460955684185,
+          31.406467185045287
+        ],
+        "distance": 9063.37401936,
+        "datetimeFirst": null,
+        "datetimeLast": null
+      },
+      {
+        "id": 6552093,
+        "name": "Small D-Ground",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 16818,
+          "name": "The Urban Unit"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 17769791,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 17769792,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 17769793,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 17769794,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 17769795,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.415343561616098,
+          "longitude": 73.10376667325806
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "The Urban Unit",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.10376667325806,
+          31.415343561616098,
+          73.10376667325806,
+          31.415343561616098
+        ],
+        "distance": 4891.36594429,
+        "datetimeFirst": null,
+        "datetimeLast": null
+      },
+      {
+        "id": 6552131,
+        "name": "Gulistan colony",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 16818,
+          "name": "The Urban Unit"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 17769971,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 17769972,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 17769973,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 17769974,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 17769975,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.436436493143663,
+          "longitude": 73.10699283322191
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "The Urban Unit",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.10699283322191,
+          31.436436493143663,
+          73.10699283322191,
+          31.436436493143663
+        ],
+        "distance": 3079.79179916,
+        "datetimeFirst": null,
+        "datetimeLast": null
+      },
+      {
+        "id": 6552170,
+        "name": "Race Course Road",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 16818,
+          "name": "The Urban Unit"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 17770159,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 17770160,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 17770161,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 17770162,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 17770163,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.431755985489854,
+          "longitude": 73.08547039578717
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "The Urban Unit",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.08547039578717,
+          31.431755985489854,
+          73.08547039578717,
+          31.431755985489854
+        ],
+        "distance": 5142.18746358,
+        "datetimeFirst": null,
+        "datetimeLast": null
+      },
+      {
+        "id": 6552171,
+        "name": "University Town",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 16818,
+          "name": "The Urban Unit"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 17770164,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 17770165,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 17770166,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 17770167,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 17770168,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.496974497631133,
+          "longitude": 73.08280538735242
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "The Urban Unit",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.08280538735242,
+          31.496974497631133,
+          73.08280538735242,
+          31.496974497631133
+        ],
+        "distance": 7160.25109406,
+        "datetimeFirst": null,
+        "datetimeLast": null
+      },
+      {
+        "id": 6552172,
+        "name": "Samanabad",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 16818,
+          "name": "The Urban Unit"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 17770169,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 17770170,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 17770171,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 17770172,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 17770173,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.3955604392098,
+          "longitude": 73.06410836369402
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "The Urban Unit",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.06410836369402,
+          31.3955604392098,
+          73.06410836369402,
+          31.3955604392098
+        ],
+        "distance": 9077.68931119,
+        "datetimeFirst": null,
+        "datetimeLast": null
+      },
+      {
+        "id": 6552230,
+        "name": "Naimat colony",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 16818,
+          "name": "The Urban Unit"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 17770419,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 17770420,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 17770421,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 17770422,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 17770423,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.408710275922374,
+          "longitude": 73.1274965649645
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "The Urban Unit",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.1274965649645,
+          31.408710275922374,
+          73.1274965649645,
+          31.408710275922374
+        ],
+        "distance": 4677.15013588,
+        "datetimeFirst": null,
+        "datetimeLast": null
+      },
+      {
+        "id": 6552231,
+        "name": "Jinnah Colony",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 16818,
+          "name": "The Urban Unit"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 17770424,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 17770425,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 17770426,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 17770427,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 17770428,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.42026128815494,
+          "longitude": 73.06903217734249
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "The Urban Unit",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.06903217734249,
+          31.42026128815494,
+          73.06903217734249,
+          31.42026128815494
+        ],
+        "distance": 7106.15338285,
+        "datetimeFirst": null,
+        "datetimeLast": null
+      },
+      {
+        "id": 6552232,
+        "name": "Narwala Rd",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 16818,
+          "name": "The Urban Unit"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 17770605,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 17770606,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 17770607,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 17770608,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 17770609,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.435734724171365,
+          "longitude": 73.03346753659812
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "The Urban Unit",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.03346753659812,
+          31.435734724171365,
+          73.03346753659812,
+          31.435734724171365
+        ],
+        "distance": 9787.67322655,
+        "datetimeFirst": null,
+        "datetimeLast": null
+      },
+      {
+        "id": 6552233,
+        "name": "Chak 225 RB Road",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 16818,
+          "name": "The Urban Unit"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 17770610,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 17770611,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 17770612,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 17770613,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 17770614,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.38140479980112,
+          "longitude": 73.12459726765445
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "The Urban Unit",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.12459726765445,
+          31.38140479980112,
+          73.12459726765445,
+          31.38140479980112
+        ],
+        "distance": 7713.64233782,
+        "datetimeFirst": null,
+        "datetimeLast": null
+      },
+      {
+        "id": 6552234,
+        "name": "Madanpura",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 16818,
+          "name": "The Urban Unit"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 17770615,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 17770616,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 17770617,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 17770618,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 17770619,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.437693902363506,
+          "longitude": 73.06170698299285
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "The Urban Unit",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.06170698299285,
+          31.437693902363506,
+          73.06170698299285,
+          31.437693902363506
+        ],
+        "distance": 7108.16005542,
+        "datetimeFirst": null,
+        "datetimeLast": null
+      },
+      {
+        "id": 6552273,
+        "name": "FDA City Road",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 16818,
+          "name": "The Urban Unit"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 17770631,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 17770632,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 17770633,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 17770634,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 17770635,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.51105324107606,
+          "longitude": 73.07813028935927
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "The Urban Unit",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.07813028935927,
+          31.51105324107606,
+          73.07813028935927,
+          31.51105324107606
+        ],
+        "distance": 8627.20325514,
+        "datetimeFirst": null,
+        "datetimeLast": null
+      },
+      {
+        "id": 6552279,
+        "name": "Railway Colony",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 16818,
+          "name": "The Urban Unit"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 17770677,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 17770678,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 17770679,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 17770680,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 17770681,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.41984506483065,
+          "longitude": 73.09591748618928
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "The Urban Unit",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.09591748618928,
+          31.41984506483065,
+          73.09591748618928,
+          31.41984506483065
+        ],
+        "distance": 5028.15309029,
+        "datetimeFirst": null,
+        "datetimeLast": null
+      },
+      {
+        "id": 6552280,
+        "name": "Lakard Mandi",
+        "locality": null,
+        "timezone": "Asia/Karachi",
+        "country": {
+          "id": 109,
+          "code": "PK",
+          "name": "Pakistan"
+        },
+        "owner": {
+          "id": 16818,
+          "name": "The Urban Unit"
+        },
+        "provider": {
+          "id": 66,
+          "name": "AirGradient"
+        },
+        "isMobile": false,
+        "isMonitor": false,
+        "instruments": [
+          {
+            "id": 24,
+            "name": "AirGradient Open Air Generation 1 (O-1PST)"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 17770672,
+            "name": "pm1 µg/m³",
+            "parameter": {
+              "id": 19,
+              "name": "pm1",
+              "units": "µg/m³",
+              "displayName": "PM1"
+            }
+          },
+          {
+            "id": 17770673,
+            "name": "pm25 µg/m³",
+            "parameter": {
+              "id": 2,
+              "name": "pm25",
+              "units": "µg/m³",
+              "displayName": "PM2.5"
+            }
+          },
+          {
+            "id": 17770674,
+            "name": "relativehumidity %",
+            "parameter": {
+              "id": 98,
+              "name": "relativehumidity",
+              "units": "%",
+              "displayName": "RH"
+            }
+          },
+          {
+            "id": 17770675,
+            "name": "temperature c",
+            "parameter": {
+              "id": 100,
+              "name": "temperature",
+              "units": "c",
+              "displayName": "Temperature (C)"
+            }
+          },
+          {
+            "id": 17770676,
+            "name": "um003 particles/cm³",
+            "parameter": {
+              "id": 125,
+              "name": "um003",
+              "units": "particles/cm³",
+              "displayName": "PM0.3 count"
+            }
+          }
+        ],
+        "coordinates": {
+          "latitude": 31.40928729857023,
+          "longitude": 73.05375946350193
+        },
+        "licenses": [
+          {
+            "id": 41,
+            "name": "CC BY 4.0",
+            "attribution": {
+              "name": "The Urban Unit",
+              "url": null
+            },
+            "dateFrom": "2023-07-15",
+            "dateTo": null
+          }
+        ],
+        "bounds": [
+          73.05375946350193,
+          31.40928729857023,
+          73.05375946350193,
+          31.40928729857023
+        ],
+        "distance": 8968.63857386,
+        "datetimeFirst": null,
+        "datetimeLast": null
+      }
+    ]
+  }
+}

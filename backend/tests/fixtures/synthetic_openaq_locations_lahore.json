@@ -1,0 +1,390 @@
+{
+  "_fixture_notice": "SYNTHETIC TEST FIXTURE: hand-written to match the documented response shape. All values, IDs and names are fictional. This is NOT real provider data and must not be treated as evidence of coverage. Real captured responses belong in data/samples/ (see scripts/validate_sources.py).",
+  "meta": {
+    "name": "synthetic",
+    "page": 1,
+    "limit": 100,
+    "found": 8
+  },
+  "results": [
+    {
+      "id": 9000001,
+      "name": "FICTIONAL Lahore Test Station",
+      "locality": "Lahore",
+      "timezone": "Asia/Karachi",
+      "country": {
+        "id": 1,
+        "code": "PK",
+        "name": "Pakistan"
+      },
+      "isMobile": false,
+      "isMonitor": true,
+      "sensors": [
+        {
+          "id": 90000011,
+          "name": "pm25 µg/m³",
+          "parameter": {
+            "id": 90000011,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": "pm25"
+          }
+        },
+        {
+          "id": 90000012,
+          "name": "pm10 µg/m³",
+          "parameter": {
+            "id": 90000012,
+            "name": "pm10",
+            "units": "µg/m³",
+            "displayName": "pm10"
+          }
+        },
+        {
+          "id": 90000013,
+          "name": "o3 ppm",
+          "parameter": {
+            "id": 90000013,
+            "name": "o3",
+            "units": "ppm",
+            "displayName": "o3"
+          }
+        },
+        {
+          "id": 90000014,
+          "name": "temperature c",
+          "parameter": {
+            "id": 90000014,
+            "name": "temperature",
+            "units": "c",
+            "displayName": "temperature"
+          }
+        }
+      ],
+      "coordinates": {
+        "latitude": 31.55,
+        "longitude": 74.34
+      },
+      "licenses": [
+        {
+          "id": 0,
+          "name": "FICTIONAL-LICENCE",
+          "attribution": {
+            "name": "Fictional Provider"
+          }
+        }
+      ],
+      "owner": {
+        "id": 1,
+        "name": "Fictional Owner Org"
+      },
+      "provider": {
+        "id": 1,
+        "name": "Fictional Provider"
+      }
+    },
+    {
+      "id": 9000002,
+      "name": "FICTIONAL Accra Test Station",
+      "locality": "Accra",
+      "timezone": "Asia/Karachi",
+      "country": {
+        "id": 1,
+        "code": "GH",
+        "name": "Ghana"
+      },
+      "isMobile": false,
+      "isMonitor": true,
+      "sensors": [
+        {
+          "id": 90000021,
+          "name": "pm25 µg/m³",
+          "parameter": {
+            "id": 90000021,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": "pm25"
+          }
+        }
+      ],
+      "coordinates": {
+        "latitude": 5.6037,
+        "longitude": -0.187
+      },
+      "licenses": [
+        {
+          "id": 0,
+          "name": "FICTIONAL-LICENCE",
+          "attribution": {
+            "name": "Fictional Provider"
+          }
+        }
+      ],
+      "owner": {
+        "id": 1,
+        "name": "Fictional Owner Org"
+      },
+      "provider": {
+        "id": 1,
+        "name": "Fictional Provider"
+      }
+    },
+    {
+      "id": 9000003,
+      "name": "FICTIONAL mislabelled station",
+      "locality": "Lahore",
+      "timezone": "Asia/Karachi",
+      "country": {
+        "id": 1,
+        "code": "PK",
+        "name": "Pakistan"
+      },
+      "isMobile": false,
+      "isMonitor": true,
+      "sensors": [
+        {
+          "id": 90000031,
+          "name": "pm25 µg/m³",
+          "parameter": {
+            "id": 90000031,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": "pm25"
+          }
+        }
+      ],
+      "coordinates": {
+        "latitude": 5.6037,
+        "longitude": -0.187
+      },
+      "licenses": [
+        {
+          "id": 0,
+          "name": "FICTIONAL-LICENCE",
+          "attribution": {
+            "name": "Fictional Provider"
+          }
+        }
+      ],
+      "owner": {
+        "id": 1,
+        "name": "Fictional Owner Org"
+      },
+      "provider": {
+        "id": 1,
+        "name": "Fictional Provider"
+      }
+    },
+    {
+      "id": 9000004,
+      "name": "FICTIONAL mobile unit",
+      "locality": "Lahore",
+      "timezone": "Asia/Karachi",
+      "country": {
+        "id": 1,
+        "code": "PK",
+        "name": "Pakistan"
+      },
+      "isMobile": true,
+      "isMonitor": true,
+      "sensors": [
+        {
+          "id": 90000041,
+          "name": "pm25 µg/m³",
+          "parameter": {
+            "id": 90000041,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": "pm25"
+          }
+        }
+      ],
+      "coordinates": {
+        "latitude": 31.52,
+        "longitude": 74.35
+      },
+      "licenses": [
+        {
+          "id": 0,
+          "name": "FICTIONAL-LICENCE",
+          "attribution": {
+            "name": "Fictional Provider"
+          }
+        }
+      ],
+      "owner": {
+        "id": 1,
+        "name": "Fictional Owner Org"
+      },
+      "provider": {
+        "id": 1,
+        "name": "Fictional Provider"
+      }
+    },
+    {
+      "id": 9000005,
+      "name": "FICTIONAL no-sensor entry",
+      "locality": "Lahore",
+      "timezone": "Asia/Karachi",
+      "country": {
+        "id": 1,
+        "code": "PK",
+        "name": "Pakistan"
+      },
+      "isMobile": false,
+      "isMonitor": true,
+      "sensors": [],
+      "coordinates": {
+        "latitude": 31.5,
+        "longitude": 74.3
+      },
+      "licenses": [
+        {
+          "id": 0,
+          "name": "FICTIONAL-LICENCE",
+          "attribution": {
+            "name": "Fictional Provider"
+          }
+        }
+      ],
+      "owner": {
+        "id": 1,
+        "name": "Fictional Owner Org"
+      },
+      "provider": {
+        "id": 1,
+        "name": "Fictional Provider"
+      }
+    },
+    {
+      "id": 9000006,
+      "name": "FICTIONAL no-source entry",
+      "locality": "Lahore",
+      "timezone": "Asia/Karachi",
+      "country": {
+        "id": 1,
+        "code": "PK",
+        "name": "Pakistan"
+      },
+      "isMobile": false,
+      "isMonitor": true,
+      "sensors": [
+        {
+          "id": 90000061,
+          "name": "pm25 µg/m³",
+          "parameter": {
+            "id": 90000061,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": "pm25"
+          }
+        }
+      ],
+      "coordinates": {
+        "latitude": 31.51,
+        "longitude": 74.31
+      },
+      "licenses": [
+        {
+          "id": 0,
+          "name": "FICTIONAL-LICENCE",
+          "attribution": {
+            "name": "Fictional Provider"
+          }
+        }
+      ]
+    },
+    {
+      "id": 9000007,
+      "name": "FICTIONAL Karachi-coordinates entry",
+      "locality": "Lahore",
+      "timezone": "Asia/Karachi",
+      "country": {
+        "id": 1,
+        "code": "PK",
+        "name": "Pakistan"
+      },
+      "isMobile": false,
+      "isMonitor": true,
+      "sensors": [
+        {
+          "id": 90000071,
+          "name": "pm25 µg/m³",
+          "parameter": {
+            "id": 90000071,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": "pm25"
+          }
+        }
+      ],
+      "coordinates": {
+        "latitude": 24.86,
+        "longitude": 67.0
+      },
+      "licenses": [
+        {
+          "id": 0,
+          "name": "FICTIONAL-LICENCE",
+          "attribution": {
+            "name": "Fictional Provider"
+          }
+        }
+      ],
+      "owner": {
+        "id": 1,
+        "name": "Fictional Owner Org"
+      },
+      "provider": {
+        "id": 1,
+        "name": "Fictional Provider"
+      }
+    },
+    {
+      "id": 9000008,
+      "name": "FICTIONAL second Lahore station",
+      "locality": "Lahore",
+      "timezone": "Asia/Karachi",
+      "country": {
+        "id": 1,
+        "code": "PK",
+        "name": "Pakistan"
+      },
+      "isMobile": false,
+      "isMonitor": false,
+      "sensors": [
+        {
+          "id": 90000081,
+          "name": "pm25 µg/m³",
+          "parameter": {
+            "id": 90000081,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": "pm25"
+          }
+        }
+      ],
+      "coordinates": {
+        "latitude": 31.6,
+        "longitude": 74.4
+      },
+      "licenses": [
+        {
+          "id": 0,
+          "name": "FICTIONAL-LICENCE",
+          "attribution": {
+            "name": "Fictional Provider"
+          }
+        }
+      ],
+      "owner": {
+        "id": 1,
+        "name": "Fictional Owner Org"
+      },
+      "provider": {
+        "id": 1,
+        "name": "Fictional Provider"
+      }
+    }
+  ]
+}
