@@ -32,3 +32,10 @@ reports/*.tmp
 *.sqlite
 *.sqlite3
 .DS_Store
+
+# Node.js / Frontend
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+*.tsbuildinfo
