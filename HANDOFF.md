@@ -1,6 +1,6 @@
 # Handoff
 
-**Current delivery:** M0–M8 core implementation is present. M5 Kafka runtime, M6 live producer, M7 Spark batch and M8 Kafka streaming integration have been user-verified. M2 remains PARTIAL; M4 has documented live-access limitations. M8 shutdown/recovery follow-up remains.
+**Current delivery:** M0–M9 implementation is present. M5 Kafka runtime, M6 producer, M7 Spark batch, M8 Kafka streaming core integration, and M9 AQI/cleaning tests and runtime have been user-verified. M2 remains PARTIAL; M4 has documented live-access limitations. M8 shutdown/recovery follow-up remains. M9 used 36 saved MODELLED sample records, not live ground-sensor readings.
 
 ## Verify on your machine
 ```bash
@@ -71,7 +71,7 @@ python3 -m unittest discover -s backend/tests -v     # latest recorded package v
 - Verification report: `reports/m8-verification.txt`.
 
 ## Next module
-M9 — AQI analytics foundation. Preserve the existing M7 batch job and M8 streaming job. First inspect the roadmap and existing AQI-related schema/provider logic before implementing anything.
+M10 — Spark windows, watermarks and analytical outputs. Preserve existing M7–M9 jobs. Check the roadmap and current schemas before implementation.
 
 
 ## M7 delivery — Spark batch foundation (verified 2026-12-04)
@@ -89,3 +89,16 @@ M9 — AQI analytics foundation. Preserve the existing M7 batch job and M8 strea
 - Live Kafka processing: 6 valid MODELLED records verified.
 - Invalid JSON: dead-letter routing verified.
 - Clean shutdown and checkpoint recovery: pending.
+
+
+## M9 delivery — AQI analytics and cleaning (verified 2026-12-04)
+
+- Added `spark/jobs/m9_aqi.py` and `spark/jobs/m9_cleaning.py`.
+- Added `spark/tests/test_m9_aqi.py` and `spark/tests/test_m9_cleaning.py`.
+- User verified 26 unit tests passed.
+- Spark cleaning runtime completed successfully with 36 saved MODELLED records: six cities and six pollutants.
+- All 36 concentrations were valid; no missing/invalid concentrations in this sample.
+- Provider-reported US AQI remains separate from internally calculated AQI.
+- Internal AQI is UNAVAILABLE for current-only sample records because required averaging periods are not present.
+- This is a limited US EPA-based AQI implementation, not Pakistan AQI. Ozone 1-hour and SO2 24-hour special pathways are not implemented.
+- Verification report: `reports/m9-verification.txt`.

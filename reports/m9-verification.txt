@@ -1,0 +1,53 @@
+AIRPULSE PAKISTAN — M9 VERIFICATION REPORT
+Date: 2026-12-04
+
+1. IMPLEMENTED FILES
+- spark/jobs/m9_aqi.py
+- spark/jobs/m9_cleaning.py
+- spark/tests/test_m9_aqi.py
+- spark/tests/test_m9_cleaning.py
+
+2. UNIT TESTS
+Command:
+python -m unittest spark.tests.test_m9_aqi spark.tests.test_m9_cleaning -v
+
+Result:
+26 tests passed
+0 failures
+
+3. SPARK RUNTIME
+Command:
+python spark/jobs/m9_cleaning.py
+
+Result:
+- Spark job completed successfully.
+- Input records: 36
+- Data classification: 36 MODELLED
+- Quality status: 36 OK
+- Valid concentrations: 36
+- Invalid/missing concentrations: 0
+- Cities: 6
+- Pollutants per city: 6
+
+4. AQI HANDLING
+- Provider-reported US AQI is kept separate.
+- Internal AQI requires valid pollutant units and averaging periods.
+- Current-only sample records do not provide the required averaging periods.
+- Internal calculated AQI correctly reports UNAVAILABLE.
+- Ozone 1-hour special pathway is not implemented.
+- SO2 24-hour special pathway is not implemented.
+- AQI methodology is a limited US EPA-based implementation, not Pakistan AQI.
+
+5. DATA LIMITATIONS
+- The 36 records are saved MODELLED samples, not live ground-sensor readings.
+- Each city/pollutant combination has one sample.
+- TIMESTAMP_TZ_ASSUMED_UTC flag is present on the records.
+- No performance benchmark is claimed.
+
+6. NON-FATAL SPARK WARNINGS
+- Hostname resolves to loopback address.
+- Native Hadoop library is unavailable.
+- Neither warning prevented successful execution.
+
+OVERALL STATUS
+M9 AQI unit tests and Spark cleaning runtime verification passed.

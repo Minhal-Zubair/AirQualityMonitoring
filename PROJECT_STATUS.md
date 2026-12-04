@@ -13,7 +13,7 @@ Last updated: 2026-12-04 (M7 batch verified; M6 live producer verified)
 | M6 — Kafka producer | COMPLETE — LOCAL TESTS AND LIVE PRODUCER VERIFIED | Producer tests passed; user successfully published six canonical Open-Meteo MODELLED records to `air-quality-raw` (2026-12-04). |
 | M7 — Spark batch foundation | COMPLETE — USER ENVIRONMENT VERIFIED | PySpark 3.5.8, local[2], DataFrame, SQL, RDD, partitions and execution plan verified; 7 automated tests passed. See `reports/m7-verification.txt`. |
 | M8 — Spark Structured Streaming with Kafka | COMPLETE — CORE INTEGRATION VERIFIED | 4 unit tests passed; six valid Kafka records processed; invalid JSON routed to DLQ. Shutdown/recovery follow-up remains. See reports/m8-verification.txt. |
-| M9–M22 | NOT STARTED | M9 — AQI analytics. |
+| M9 — AQI analytics and cleaning | COMPLETE — UNIT TESTS AND RUNTIME VERIFIED | 26 tests passed; Spark cleaning processed 36 saved MODELLED records across six cities and six pollutants. Internal AQI unavailable because current-only samples lack required averaging periods. See `reports/m9-verification.txt`. |
 
 ## M0 verification
 - Run: `python3 scripts/verify_module0.py`
