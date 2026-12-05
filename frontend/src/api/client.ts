@@ -84,6 +84,14 @@ export const api = {
   },
   map: (signal?: AbortSignal) => get<ListResponse<MapPoint>>('/map?limit=500', signal),
   analytics: (signal?: AbortSignal) => get<AnalyticsResponse>('/analytics', signal),
+  history: (filters: { city?: string; pollutant?: string; start?: string; end?: string }, offset = 0, limit = 25, signal?: AbortSignal) => {
+    const params = new URLSearchParams({ limit: String(limit), offset: String(offset) })
+    if (filters.city) params.set('city', filters.city)
+    if (filters.pollutant) params.set('pollutant', filters.pollutant)
+    if (filters.start) params.set('start', `${filters.start}T00:00:00`)
+    if (filters.end) params.set('end', `${filters.end}T23:59:59`)
+    return get<ListResponse<ApiRecord>>(`/history?${params.toString()}`, signal)
+  },
 }
 
 export function getApiBase() {
