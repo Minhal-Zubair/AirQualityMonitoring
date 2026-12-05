@@ -33,6 +33,7 @@ export type ApiRecord = Record<string, unknown> & {
   record_id?: string
   source_type?: string
   data_type?: string
+  payload?: Record<string, unknown> | string
 }
 
 export type ListResponse<T> = {
@@ -46,6 +47,12 @@ export type AnalyticsResponse = {
   records_sampled: number
   records_by_pollutant: Record<string, number>
   note?: string
+}
+
+export type SourcesResponse = {
+  available: boolean
+  items: Record<string, unknown>[]
+  note?: string | null
 }
 
 async function get<T>(path: string, signal?: AbortSignal): Promise<T> {
@@ -92,6 +99,11 @@ export const api = {
     if (filters.end) params.set('end', `${filters.end}T23:59:59`)
     return get<ListResponse<ApiRecord>>(`/history?${params.toString()}`, signal)
   },
+  alerts: (offset = 0, limit = 25, signal?: AbortSignal) => {
+    const params = new URLSearchParams({ limit: String(limit), offset: String(offset) })
+    return get<ListResponse<ApiRecord>>(`/alerts?${params.toString()}`, signal)
+  },
+  sources: (signal?: AbortSignal) => get<SourcesResponse>('/sources', signal),
 }
 
 export function getApiBase() {

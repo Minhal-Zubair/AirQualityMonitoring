@@ -1,4 +1,4 @@
-import { Activity, Bell, ChartNoAxesCombined, CircleHelp, LayoutDashboard, MapPinned, Settings, Wind, History } from 'lucide-react'
+import { Activity, Bell, ChartNoAxesCombined, CircleHelp, Database, History, LayoutDashboard, MapPinned, Settings, Wind } from 'lucide-react'
 import type { ReactNode } from 'react'
 import type { DashboardPage } from '../App'
 import Brand from '../components/Brand'
@@ -15,6 +15,8 @@ const navItems = [
   { label: 'City Monitoring', page: 'cities' as const, icon: MapPinned },
   { label: 'Air Quality Analytics', page: 'analytics' as const, icon: ChartNoAxesCombined },
   { label: 'Historical Trends', page: 'history' as const, icon: History },
+  { label: 'Alerts', page: 'alerts' as const, icon: Bell },
+  { label: 'Data Sources', page: 'sources' as const, icon: Database },
 ]
 
 const pageTitles: Record<DashboardPage, string> = {
@@ -22,6 +24,8 @@ const pageTitles: Record<DashboardPage, string> = {
   cities: 'City Monitoring',
   analytics: 'Air Quality Analytics',
   history: 'Historical Trends',
+  alerts: 'Alerts',
+  sources: 'Data Sources',
 }
 
 export default function DashboardLayout({ children, activePage, onNavigate }: Props) {
@@ -44,7 +48,6 @@ export default function DashboardLayout({ children, activePage, onNavigate }: Pr
           ))}
         </nav>
         <div className="sidebar-bottom">
-          <div className="nav-link nav-link-muted"><Bell size={18} /><span>Alerts · M18</span></div>
           <div className="nav-link nav-link-muted"><Settings size={18} /><span>Settings</span></div>
           <div className="nav-link nav-link-muted"><CircleHelp size={18} /><span>Help &amp; support</span></div>
           <div className="sidebar-footnote"><Activity size={14} /> Air quality intelligence</div>
