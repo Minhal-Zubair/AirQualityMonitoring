@@ -1,13 +1,16 @@
-# M20 status — implementation package prepared; local verification pending
+﻿# M20 status — automated verification passed
 
 | Item | Status |
 |---|---|
-| PDC page backed by saved M19 summaries | Implemented in package; verify after merge |
-| System Health page | Implemented in package; verify after merge |
-| `/api/v1/pdc` reads measured artifact summaries | Implemented in package; verify after merge |
-| `/api/v1/system` reports live API/database and unknown unprobed services | Implemented in package; verify after merge |
-| Backend tests | Added; run after merge |
-| Frontend typecheck/build | Pending user environment verification |
-| Manual page verification | Pending user environment verification |
+| PDC page backed by saved M19 summaries | Implemented |
+| System Health page | Implemented |
+| `/api/v1/pdc` measured artifact summaries | Implemented |
+| `/api/v1/system` live API/database and unknown unprobed services | Implemented |
+| Full backend test suite | PASS — 131 passed |
+| Frontend TypeScript typecheck | PASS |
+| Frontend production build | PASS — Vite 6.4.6 |
+| npm audit | PASS — 0 vulnerabilities |
+| Manual browser/API verification | Not performed |
 
-M20 must remain IN PROGRESS until all checks above pass in the merged repository.
+Automated verification was run in the merged repository on 2026-12-05.
+Manual browser/API verification remains a separate pending check.

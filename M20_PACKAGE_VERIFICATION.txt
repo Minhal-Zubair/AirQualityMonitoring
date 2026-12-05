@@ -1,12 +1,22 @@
-M20 package-level verification (2026-12-05)
+﻿M20 verification report — 2026-12-05
 
-- Python compileall: passed for backend package files.
-- pytest backend/tests/test_observability.py: 4 passed.
-- TypeScript/TSX transpile syntax check: passed for all 5 new/updated frontend TS/TSX files.
+Automated checks performed in the merged repository:
 
-Not run in this isolated package workspace:
-- Full frontend `npm run typecheck` and `npm run build` against the user's existing node_modules and complete repository.
-- Full backend test suite against the user's merged repository.
-- Manual browser/API integration against the user's running application.
+- Full backend suite: 131 passed, 1 Starlette/AnyIO deprecation warning.
+- Frontend dependencies installed using npm ci under WSL Node.js v26.14.0.
+- Frontend typecheck: passed.
+- Frontend production build: passed.
+- Vite 6.4.6 transformed 1642 modules and generated production assets.
+- npm audit: 0 vulnerabilities.
 
-M20 remains IN PROGRESS until those integration checks pass after merge.
+Environment note:
+- Initial Windows Node.js build attempt was blocked by Windows Application Control
+  for the Rollup native module.
+- Re-running dependency installation and build under WSL Node.js succeeded.
+- npm displayed an esbuild install-script approval warning; build nevertheless passed.
+
+Not performed:
+- Manual browser verification of PDC and System Health pages.
+- Manual live API integration verification against a running application.
+
+No benchmark speedup, Kafka exactly-once guarantee, or unprobed service health is claimed.
