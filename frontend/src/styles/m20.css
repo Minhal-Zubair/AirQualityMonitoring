@@ -1,3 +1,168 @@
-.m20-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin:0 0 17px}.m20-toolbar>div{display:grid;gap:4px}.m20-toolbar strong{font-size:12px;color:#31445a}.m20-toolbar span{font-size:10px;color:#8794a5}.refresh-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #dfe8ee;background:#fff;color:#40556b;border-radius:8px;padding:9px 12px;font-size:11px;font-weight:600;cursor:pointer}.refresh-button:disabled{opacity:.55;cursor:not-allowed}.m20-provenance-note{background:#eff7fb;border:1px solid #dcecf4;border-radius:11px;padding:15px 17px;margin:0 0 17px}.m20-provenance-note strong{font-size:12px;color:#315f78}.m20-provenance-note p{font-size:11px;line-height:1.6;color:#607c8b;margin-top:5px}.m20-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:17px}.m20-chart-panel{min-width:0}.m20-bars{display:grid;gap:17px;margin-top:22px}.m20-bar-row{display:grid;grid-template-columns:112px minmax(45px,1fr) 80px;gap:10px;align-items:center}.m20-bar-row>span{font-size:10px;color:#64758a}.m20-bar-row>b{font-size:10px;color:#354b62;text-align:right;font-variant-numeric:tabular-nums}.m20-track{height:10px;border-radius:20px;background:#edf2f5;overflow:hidden}.m20-track i{height:100%;display:block;min-width:2px;border-radius:20px;background:linear-gradient(90deg,#18a58c,#68c9ae)}.m20-chart-foot,.m20-muted{font-size:10px;color:#8996a6;line-height:1.6;margin-top:17px}.m20-table-panel,.m20-live-note,.m20-run-meta{margin-top:17px}.m20-table-panel .table-scroll{margin-top:15px}.m20-telemetry-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:17px}.m20-telemetry-grid>div{display:grid;gap:6px;padding:13px;border:1px solid #edf1f5;border-radius:9px;background:#fafcfd}.m20-telemetry-grid span,.m20-meta-grid span{font-size:10px;color:#8492a3}.m20-telemetry-grid strong{font:700 15px Manrope,sans-serif;color:#8a96a5}.m20-telemetry-grid small{font-size:9px;line-height:1.5;color:#9aa5b2}.m20-meta-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:17px}.m20-meta-grid>div{display:grid;gap:5px;min-width:0}.m20-meta-grid strong{font-size:11px;color:#43566b;overflow-wrap:anywhere}.m20-limitations{margin-top:18px;padding-top:15px;border-top:1px solid #edf1f5}.m20-limitations>strong{font-size:11px;color:#4c6075}.m20-limitations ul{margin:8px 0 0;padding-left:18px;color:#7e8c9d;font-size:10px;line-height:1.7}.m20-empty{display:grid;justify-items:center;text-align:center;gap:10px;padding:35px 20px;color:#8492a3}.m20-empty h2{font:700 15px Manrope,sans-serif;color:#30445a}.m20-empty p{max-width:540px;font-size:11px;line-height:1.6}.m20-health-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.m20-health-card{min-width:0}.m20-health-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.m20-health-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:#edf7f5;color:#168e79}.m20-health-card h2{font:700 14px Manrope,sans-serif;color:#2b3e54}.m20-health-card>p{font-size:10px;line-height:1.55;color:#8996a6;margin-top:6px;min-height:32px}.m20-health-evidence{display:grid;gap:5px;border-top:1px solid #edf1f5;margin-top:14px;padding-top:12px}.m20-health-evidence strong{font-size:9px;letter-spacing:.6px;text-transform:uppercase;color:#8391a2}.m20-health-evidence span{font-size:10px;line-height:1.55;color:#66798e}.m20-unknown-note{margin-top:17px;background:#f6f8fa;border-color:#e7edf2}.m20-unknown-note strong{color:#596c80}.m20-unknown-note p{color:#78889a}.notice-error{background:#fff4f1;border-color:#f3ded7}.notice-error strong{color:#a14c39}.notice-error p{color:#8c6a62}
-@media(max-width:1050px){.m20-health-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.m20-chart-grid{grid-template-columns:1fr}.m20-telemetry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:650px){.m20-toolbar{align-items:flex-start;flex-direction:column}.m20-health-grid{grid-template-columns:1fr}.m20-telemetry-grid,.m20-meta-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.m20-bar-row{grid-template-columns:92px minmax(35px,1fr) 66px;gap:7px}.m20-bar-row>span,.m20-bar-row>b{font-size:9px}}
+.m20-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin:0 0 17px}
+.m20-toolbar>div{display:grid;gap:4px}
+.m20-toolbar strong{font-size:12px;color:#31445a}
+.m20-toolbar span{font-size:10px;color:#8794a5}
+.refresh-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #dfe8ee;background:#fff;color:#40556b;border-radius:8px;padding:9px 12px;font-size:11px;font-weight:600;cursor:pointer}
+.refresh-button:disabled{opacity:.55;cursor:not-allowed}
+.m20-provenance-note{background:#eff7fb;border:1px solid #dcecf4;border-radius:11px;padding:15px 17px;margin:0 0 17px}
+.m20-provenance-note strong{font-size:12px;color:#315f78}
+.m20-provenance-note p{font-size:11px;line-height:1.6;color:#607c8b;margin-top:5px}
+.m20-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:17px}
+.m20-chart-panel{min-width:0}
+.m20-bars{display:grid;gap:17px;margin-top:22px}
+.m20-bar-row{display:grid;grid-template-columns:112px minmax(45px,1fr) 80px;gap:10px;align-items:center}
+.m20-bar-row>span{font-size:10px;color:#64758a}
+.m20-bar-row>b{font-size:10px;color:#354b62;text-align:right;font-variant-numeric:tabular-nums}
+.m20-track{height:10px;border-radius:20px;background:#edf2f5;overflow:hidden}
+.m20-track i{height:100%;display:block;min-width:2px;border-radius:20px;background:linear-gradient(90deg,#18a58c,#68c9ae)}
+.m20-chart-foot,.m20-muted{font-size:10px;color:#8996a6;line-height:1.6;margin-top:17px}
+.m20-table-panel,.m20-live-note,.m20-run-meta{margin-top:17px}
+.m20-table-panel .table-scroll{margin-top:15px}
+.m20-telemetry-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:17px}
+.m20-telemetry-grid>div{display:grid;gap:6px;padding:13px;border:1px solid #edf1f5;border-radius:9px;background:#fafcfd}
+.m20-telemetry-grid span,.m20-meta-grid span{font-size:10px;color:#8492a3}
+.m20-telemetry-grid strong{font:700 15px Manrope,sans-serif;color:#8a96a5}
+.m20-telemetry-grid small{font-size:9px;line-height:1.5;color:#9aa5b2}
+.m20-meta-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:17px}
+.m20-meta-grid>div{display:grid;gap:5px;min-width:0}
+.m20-meta-grid strong{font-size:11px;color:#43566b;overflow-wrap:anywhere}
+.m20-limitations{margin-top:18px;padding-top:15px;border-top:1px solid #edf1f5}
+.m20-limitations>strong{font-size:11px;color:#4c6075}
+.m20-limitations ul{margin:8px 0 0;padding-left:18px;color:#7e8c9d;font-size:10px;line-height:1.7}
+.m20-empty{display:grid;justify-items:center;text-align:center;gap:10px;padding:35px 20px;color:#8492a3}
+.m20-empty h2{font:700 15px Manrope,sans-serif;color:#30445a}
+.m20-empty p{max-width:540px;font-size:11px;line-height:1.6}
+.m20-unknown-note{margin-top:17px;background:#f6f8fa;border-color:#e7edf2}
+.m20-unknown-note strong{color:#596c80}
+.m20-unknown-note p{color:#78889a}
+.notice-error{background:#fff4f1;border-color:#f3ded7}
+.notice-error strong{color:#a14c39}
+.notice-error p{color:#8c6a62}
+@media(max-width:1050px){.m20-chart-grid{grid-template-columns:1fr}.m20-telemetry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.m20-toolbar{align-items:flex-start;flex-direction:column}.m20-telemetry-grid,.m20-meta-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.m20-bar-row{grid-template-columns:92px minmax(35px,1fr) 66px;gap:7px}.m20-bar-row>span,.m20-bar-row>b{font-size:9px}}
+.m20-metric-grid{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  min-width: 0;
+}
+.m20-metric-item{
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+  padding: 8px 9px;
+  border: 1px solid #edf1f5;
+  border-radius: 8px;
+  background: #fafcfd;
+}
+.m20-metric-item > span,.m20-metric-field > span{
+  color: #8492a3;
+  font-size: 9px;
+  line-height: 1.35;
+  font-weight: 600;
+}
+.m20-metric-item > strong{
+  color: #354b62;
+  font-size: 12px;
+  line-height: 1.45;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.m20-metric-wide{ grid-column: 1 / -1; }
+.m20-metric-records,.m20-metric-nested{
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.m20-metric-record{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  padding: 8px;
+  border: 1px solid #e9eff3;
+  border-radius: 7px;
+  background: #fff;
+}
+.m20-metric-field{
+  display: grid;
+  align-content: start;
+  gap: 3px;
+  min-width: 0;
+}
+.m20-metric-field > strong{
+  color: #40556b;
+  font-size: 10px;
+  line-height: 1.45;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.m20-metric-item .m20-metric-item,.m20-metric-field .m20-metric-item{
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+@media(max-width:650px){.m20-metric-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }.m20-metric-record{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
+
+/* ===== System Health page (M20): compact, gap-free service cards ===== */
+.m20-health-toolbar{padding:10px 14px;margin:0 0 12px;flex-direction:row;align-items:center;flex-wrap:wrap}
+.m20-health-toolbar>div{gap:2px}
+
+/* 6-column grid: row 1 = 3 cards, row 2 = 2 cards, Spark (nested data) = full width. No empty cells. */
+.m20-health-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:0 0 12px;align-items:stretch}
+.m20-health-grid>.m20-health-card{grid-column:span 2;display:flex;flex-direction:column;gap:9px;min-width:0;padding:12px 14px;box-shadow:inset 0 3px 0 #cbd5df}
+.m20-health-grid>.m20-health-card-collector,.m20-health-grid>.m20-health-card-websocket{grid-column:span 3}
+.m20-health-grid>.m20-health-card-spark{grid-column:1/-1;order:1}
+.m20-health-card--available{box-shadow:inset 0 3px 0 #18a58c!important}
+.m20-health-card--degraded,.m20-health-card--unavailable{box-shadow:inset 0 3px 0 #e0a33a!important}
+
+.m20-health-card-top{display:flex;align-items:center;gap:9px;margin:0}
+.m20-health-card-top>:last-child{flex:none}
+.m20-health-icon{flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:8px;background:#edf7f5;color:#168e79}
+.m20-health-card h2{flex:1;min-width:0;margin:0;font:700 13px/1.3 Manrope,sans-serif;color:#2b3e54;overflow-wrap:anywhere}
+.m20-health-basis{margin:0;padding-top:8px;border-top:1px solid #edf1f5;font-size:10.5px;line-height:1.5;color:#66798e;overflow-wrap:anywhere}
+
+/* metric tiles */
+.m20-health-card .m20-metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));grid-auto-flow:dense;gap:6px;min-width:0}
+.m20-health-card .m20-metric-item{display:grid;align-content:start;gap:2px;min-width:0;padding:6px 8px;border:1px solid #edf1f5;border-radius:7px;background:#fafcfd}
+.m20-health-card .m20-metric-item>span,.m20-health-card .m20-metric-field>span{font-size:9px;line-height:1.3;font-weight:600;color:#8492a3}
+.m20-health-card .m20-metric-item>strong{font-size:12px;line-height:1.4;font-weight:700;color:#354b62;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.m20-health-card .m20-metric-wide{grid-column:1/-1}
+
+/* nested objects / record lists (Spark applications): wrap into as many columns as fit */
+.m20-health-card .m20-metric-records{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px;min-width:0}
+.m20-health-card .m20-metric-record,.m20-health-card .m20-metric-nested{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:6px 10px;min-width:0}
+.m20-health-card .m20-metric-record{padding:8px 10px;border:1px solid #e3ebf0;border-left:3px solid #18a58c;border-radius:7px;background:#fff}
+.m20-health-card .m20-metric-nested .m20-metric-nested,.m20-health-card .m20-metric-record .m20-metric-nested{padding-left:8px;border-left:2px solid #e3ebf0}
+.m20-health-card .m20-metric-field{display:grid;align-content:start;gap:2px;min-width:0}
+.m20-health-card .m20-metric-field>strong{font-size:11px;line-height:1.4;font-weight:600;color:#40556b;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+
+/* a group tile (list/object value) is just a labelled container: no box-in-box */
+.m20-health-card .m20-metric-group{padding:0;border:0;background:transparent;gap:5px}
+.m20-health-card .m20-metric-group>span{font-size:9px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#7b8a9b}
+/* nested objects inside a record (e.g. executors) take a full row and flow horizontally */
+.m20-health-card .m20-metric-field:has(>strong>.m20-metric-nested),.m20-health-card .m20-metric-field:has(>strong>.m20-metric-records){grid-column:1/-1}
+.m20-health-card .m20-metric-field .m20-metric-nested{grid-template-columns:repeat(auto-fit,minmax(64px,1fr))}
+.m20-health-card .m20-metric-field .m20-metric-records{grid-template-columns:1fr}
+
+/* status legend (replaces the long explanatory paragraph) */
+.m20-legend{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0 0 12px;padding:9px 14px;font-size:10px;line-height:1.5;color:#78889a}
+.m20-legend b{margin-right:5px;font-weight:700;color:#596c80}
+
+/* tablet: 2 columns; WebSocket and Spark span the full row */
+@media(max-width:1050px){
+  .m20-health-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .m20-health-grid>.m20-health-card,.m20-health-grid>.m20-health-card-collector{grid-column:span 1}
+  .m20-health-grid>.m20-health-card-websocket,.m20-health-grid>.m20-health-card-spark{grid-column:1/-1}
+}
+/* mobile: single column */
+@media(max-width:650px){
+  .m20-health-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+  .m20-health-grid>.m20-health-card{grid-column:1/-1;padding:11px 12px}
+  .m20-health-card .m20-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .m20-health-card .m20-metric-records{grid-template-columns:minmax(0,1fr)}
+  .m20-health-card .m20-metric-record,.m20-health-card .m20-metric-nested{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .m20-legend{flex-direction:column;gap:3px}
+}

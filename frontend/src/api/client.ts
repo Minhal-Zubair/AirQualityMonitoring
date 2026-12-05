@@ -9,6 +9,20 @@ export type OverviewResponse = {
   note?: string | null
 }
 
+export type SystemResponse = {
+  components: {
+    api: string
+    database: string
+    kafka: string
+    spark: string
+    collector: string
+    websocket: string
+  }
+  details?: Record<string, { status?: string; basis?: string; metrics?: Record<string, unknown> }>
+  observed_at_utc?: string
+  note?: string
+}
+
 export type HealthResponse = {
   status: string
   database: string
@@ -107,6 +121,7 @@ async function get<T>(path: string, signal?: AbortSignal): Promise<T> {
 
 export const api = {
   health: (signal?: AbortSignal) => get<HealthResponse>('/health', signal),
+  system: (signal?: AbortSignal) => get<SystemResponse>('/system', signal),
   overview: (signal?: AbortSignal) => get<OverviewResponse>('/overview', signal),
   cities: (signal?: AbortSignal) => get<{ items: { name: string }[]; count: number }>('/cities', signal),
   latest: (city: string, pollutant: string, signal?: AbortSignal, limit = 12) => {

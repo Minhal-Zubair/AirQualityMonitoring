@@ -1,10 +1,20 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Activity, Database, RefreshCw, Wind, MapPin, Radio, Layers3, ArrowUpRight, CircleHelp } from 'lucide-react'
+import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip, BarChart, Bar, XAxis, YAxis, CartesianGrid } from 'recharts'
 import MetricCard from '../components/MetricCard'
 import StatusPill from '../components/StatusPill'
 import MapPanel from '../components/MapPanel'
 import { api, getApiBase } from '../api/client'
-import type { ApiRecord, HealthResponse, MapPoint, OverviewResponse } from '../api/client'
+import type { ApiRecord, HealthResponse, MapPoint, OverviewResponse, SystemResponse } from '../api/client'
+
+function serviceLabel(status?: string): string {
+  if (!status) return 'Checking'
+  return status.charAt(0).toUpperCase() + status.slice(1)
+}
+
+function serviceTone(status?: string): 'good' | 'warning' {
+  return status === 'available' ? 'good' : 'warning'
+}
 
 function displayValue(value: unknown): string {
   if (value === null || value === undefined || value === '') return '—'
@@ -23,8 +33,11 @@ function recordTime(record: ApiRecord): string {
 export default function OverviewPage() {
   const [overview, setOverview] = useState<OverviewResponse | null>(null)
   const [health, setHealth] = useState<HealthResponse | null>(null)
+  const [system, setSystem] = useState<SystemResponse | null>(null)
   const [mapPoints, setMapPoints] = useState<MapPoint[]>([])
   const [latest, setLatest] = useState<ApiRecord[]>([])
+  const [pm25Records, setPm25Records] = useState<ApiRecord[]>([])
+const [pm25Loading, setPm25Loading] = useState(true)
   const [latestTotal, setLatestTotal] = useState(0)
   const [city, setCity] = useState('')
   const [pollutant, setPollutant] = useState('')
@@ -37,23 +50,76 @@ export default function OverviewPage() {
   useEffect(() => {
     const controller = new AbortController()
     let active = true
+
     setLoading(true)
     setApiError(null)
-    Promise.all([api.overview(controller.signal), api.health(controller.signal)])
-      .then(([overviewData, healthData]) => {
+
+    Promise.all([
+      api.overview(controller.signal),
+      api.health(controller.signal),
+    ])
+      .then(([overviewResult, healthResult]) => {
         if (!active) return
-        setOverview(overviewData)
-        setHealth(healthData)
+        setOverview(overviewResult)
+        setHealth(healthResult)
         setLastUpdated(new Date())
       })
       .catch((error: unknown) => {
         if (!active || (error instanceof DOMException && error.name === 'AbortError')) return
-        setApiError(error instanceof Error ? error.message : 'Unable to reach the API')
-        setHealth(null)
+        setApiError(error instanceof Error ? error.message : 'Unable to load overview data')
       })
-      .finally(() => { if (active) setLoading(false) })
-    return () => { active = false; controller.abort() }
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+
+    return () => {
+      active = false
+      controller.abort()
+    }
   }, [])
+
+  useEffect(() => {
+    const controller = new AbortController()
+    let active = true
+
+    api.system(controller.signal)
+      .then((result) => {
+        if (active) setSystem(result)
+      })
+      .catch((error: unknown) => {
+        if (!active || (error instanceof DOMException && error.name === 'AbortError')) return
+        setSystem(null)
+      })
+
+    return () => {
+      active = false
+      controller.abort()
+    }
+  }, [])
+
+ useEffect(() => {
+  const controller = new AbortController()
+  let active = true
+
+  setPm25Loading(true)
+
+  api.latest('', 'pm25', controller.signal, 500)
+    .then((result) => {
+      if (active) setPm25Records(result.items || [])
+    })
+    .catch((error: unknown) => {
+      if (!active || (error instanceof DOMException && error.name === 'AbortError')) return
+      setPm25Records([])
+    })
+    .finally(() => {
+      if (active) setPm25Loading(false)
+    })
+
+  return () => {
+    active = false
+    controller.abort()
+  }
+}, [])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -101,7 +167,30 @@ export default function OverviewPage() {
     })
     return [...counts.entries()].sort((a, b) => b[1] - a[1])
   }, [latest])
-  const maxPollutantCount = Math.max(1, ...pollutantSample.map(([, count]) => count))
+
+  const cityPm25Averages = useMemo(() => {
+    const grouped = new Map<string, number[]>()
+
+    pm25Records.forEach((record) => {
+      const name = record.city?.trim()
+      const value = record.value
+
+      if (!name || typeof value !== 'number' || !Number.isFinite(value)) return
+
+      const values = grouped.get(name) || []
+      values.push(value)
+      grouped.set(name, values)
+    })
+
+    return [...grouped.entries()]
+      .map(([city, values]) => ({
+        city,
+        average: values.reduce((sum, value) => sum + value, 0) / values.length,
+        observations: values.length,
+      }))
+      .sort((a, b) => b.average - a.average)
+  }, [pm25Records])
+  const chartColors = ['#13a58b', '#438bd0', '#9b78cf', '#e5a34c', '#45aab2', '#d87587']
 
   return (
     <>
@@ -162,16 +251,96 @@ export default function OverviewPage() {
 
       <section className="overview-visual-grid">
         <div className="panel pollutant-chart-panel">
-          <div className="panel-heading"><div><span className="section-kicker">SAMPLE BREAKDOWN</span><h2>Pollutant records</h2><p>Count of records in the latest API response — not concentration values.</p></div><span className="chart-icon"><Layers3 size={19}/></span></div>
-          {latest.length === 0 ? <div className="chart-empty">Pollutant breakdown will appear when the latest-record API returns data.</div> : <div className="pollutant-chart">{pollutantSample.map(([name, count], index) => <div className="pollutant-chart-row" key={name}><div className="pollutant-chart-label"><strong>{name}</strong><span>{count} records</span></div><div className="pollutant-track"><span className={`pollutant-fill pollutant-fill-${index % 5}`} style={{width: `${(count / maxPollutantCount) * 100}%`}}/></div></div>)}</div>}
-          <div className="chart-footnote"><CircleHelp size={13}/> Based on {latest.length} records returned by the latest endpoint.</div>
+          <div className="panel-heading"><div><span className="section-kicker">SAMPLE BREAKDOWN</span><h2>Air quality data breakdown</h2><p>Count of records in the latest API response — not concentration values.</p></div><span className="chart-icon"><Layers3 size={19}/></span></div>
+          <div className="overview-chart-pair">
+            <div className="overview-chart-card">
+              <div className="mini-chart-title">Pollutant distribution</div>
+              {latest.length === 0 ? (
+                <div className="chart-empty">No latest records available.</div>
+              ) : (
+                <>
+                  <ResponsiveContainer width="100%" height={155}>
+                    <PieChart>
+                      <Pie
+                        data={pollutantSample.map(([name, value]) => ({ name, value }))}
+                        dataKey="value"
+                        nameKey="name"
+                        innerRadius={39}
+                        outerRadius={61}
+                        paddingAngle={3}
+                        stroke="none"
+                      >
+                        {pollutantSample.map(([name], index) => (
+                          <Cell key={name} fill={chartColors[index % chartColors.length]} />
+                        ))}
+                      </Pie>
+                      <Tooltip />
+                    </PieChart>
+                  </ResponsiveContainer>
+                  <div className="mini-chart-legend">
+                    {pollutantSample.map(([name, count], index) => (
+                      <span key={name}>
+                        <i style={{ background: chartColors[index % chartColors.length] }} />
+                        {name} <b>{count}</b>
+                      </span>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+
+            <div className="overview-chart-card">
+    <div className="mini-chart-title">Average PM2.5 by City</div>
+    {pm25Loading ? (
+      <div className="chart-empty">Loading PM2.5 data...</div>
+    ) : cityPm25Averages.length === 0 ? (
+      <div className="chart-empty">No valid PM2.5 values available.</div>
+    ) : (
+      <ResponsiveContainer width="100%" height={190}>
+        <BarChart
+          layout="vertical"
+          data={cityPm25Averages}
+          margin={{ top: 2, right: 16, left: 8, bottom: 2 }}
+        >
+          <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#edf1f4" />
+          <XAxis type="number" domain={[0, 'auto']} tick={{ fontSize: 9, fill: '#77889a' }} />
+          <YAxis type="category" dataKey="city" width={72} tick={{ fontSize: 9, fill: '#77889a' }} />
+          <Tooltip formatter={(value) => [`${Number(value).toFixed(1)} µg/m³`, 'Average PM2.5']} />
+          <Bar dataKey="average" name="Average PM2.5" fill="#438bd0" radius={[0, 5, 5, 0]} maxBarSize={18} />
+        </BarChart>
+      </ResponsiveContainer>
+    )}
+    <div className="chart-footnote">
+      <CircleHelp size={13} />
+      Average of valid stored PM2.5 values. Missing values excluded.
+    </div>
+  </div>
+          </div>
+          
         </div>
         <aside className="panel overview-status-card">
           <div className="panel-heading"><div><span className="section-kicker">SERVICE CHECK</span><h2>System connection</h2><p>What the app has actually verified</p></div><span className="chart-icon"><Activity size={19}/></span></div>
-          <div className="service-check-row"><span><i className={health ? 'service-dot is-up' : 'service-dot'}/> REST API</span><StatusPill label={health ? 'Responding' : apiError ? 'Unavailable' : 'Checking'} tone={health ? 'good' : 'warning'}/></div>
-          <div className="service-check-row"><span><i className={health?.database === 'available' ? 'service-dot is-up' : 'service-dot'}/> Database</span><StatusPill label={health?.database || 'Unknown'} tone={health?.database === 'available' ? 'good' : 'warning'}/></div>
-          <div className="service-check-row"><span><i className="service-dot"/> Kafka / Spark</span><span className="not-checked">Not probed</span></div>
-          <p className="status-explainer">A working API/database response does not confirm Kafka, Spark, collector or WebSocket health.</p>
+          {([
+            ['REST API', system?.components.api],
+            ['Database', system?.components.database],
+            ['Kafka', system?.components.kafka],
+            ['Spark', system?.components.spark],
+            ['Collector', system?.components.collector],
+            ['WebSocket', system?.components.websocket],
+          ] as [string, string | undefined][]).map(([name, status]) => (
+            <div className="service-check-row" key={name}>
+              <span><i className={status === 'available' ? 'service-dot is-up' : 'service-dot'}/> {name}</span>
+              <StatusPill label={serviceLabel(status)} tone={serviceTone(status)} />
+            </div>
+          ))}
+          <p className="status-explainer">
+            {system?.note || 'Waiting for live system-health probe.'}
+          </p>
+          <span className="api-address">
+            {system?.observed_at_utc
+              ? `Last probe: ${new Date(system.observed_at_utc).toLocaleTimeString()}`
+              : 'System probe: waiting'}
+          </span>
           <span className="api-address">API: {getApiBase()}</span>
         </aside>
       </section>

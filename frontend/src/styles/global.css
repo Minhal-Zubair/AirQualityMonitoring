@@ -84,3 +84,28 @@ body{background:#f3f6fa;color:var(--ink)}
 @media(max-width:1100px){.sidebar{width:235px}.main-area{margin-left:235px}.page-content{padding:28px 25px}.overview-hero{grid-template-columns:1fr 150px;padding:27px}.hero-orbit{right:20px;transform:scale(.8)}.overview-visual-grid,.overview-lower-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.sidebar{display:none}.main-area{margin-left:0}.topbar{height:62px;padding:0 16px}.page-content{padding:22px 15px 30px}.overview-heading h1{font-size:25px}.overview-hero{display:block;min-height:0;padding:24px 20px 18px;border-radius:18px}.overview-hero-copy{max-width:100%}.overview-hero h2{font-size:27px;max-width:340px}.overview-hero-copy>p{max-width:100%;font-size:11px}.hero-orbit{right:-25px;top:2px;transform:scale(.65);opacity:.28}.hero-meta-row{gap:10px;flex-direction:column}.hero-stats{margin-top:20px;gap:0;justify-content:space-between}.hero-stats>div{padding:0 11px;display:flex;flex-direction:column;gap:3px}.hero-stats strong{font-size:17px}.hero-stats span{font-size:9px}.overview-section-title{align-items:flex-start;flex-direction:column;margin-top:24px}.overview-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.overview-metrics .metric-card{min-height:120px;padding:13px}.overview-metrics .metric-value{font-size:23px}.overview-visual-grid,.overview-lower-grid{grid-template-columns:1fr;gap:12px}.overview-visual-grid .panel,.overview-lower-grid .panel{padding:16px}.city-chip-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.overview-lower-grid .map-panel{min-height:0}.overview-lower-grid .leaflet-frame{height:245px}.latest-panel{padding:16px}.overview-refresh{align-self:stretch;justify-content:center}}
 @media(max-width:390px){.overview-metrics{grid-template-columns:1fr 1fr}.hero-stats>div{padding:0 7px}.hero-stats strong{font-size:15px}.city-chip-grid{grid-template-columns:1fr}}
+
+
+/* City coverage chart */
+.city-coverage-chart{margin-top:24px;padding-top:18px;border-top:1px solid #edf1f4}
+.city-coverage-chart-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.city-coverage-chart-heading strong{font-size:11px;color:#30465b}
+.city-coverage-chart-heading span{font-size:9px;color:#8996a5}
+.city-coverage-bars{display:grid;gap:12px}
+.city-coverage-row{display:grid;grid-template-columns:minmax(75px,105px) minmax(50px,1fr) 32px;align-items:center;gap:10px}
+.city-coverage-name{font-size:10px;color:#53677b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.city-coverage-track{height:9px;border-radius:20px;background:#edf2f5;overflow:hidden}
+.city-coverage-track span{display:block;height:100%;min-width:3px;border-radius:20px;background:linear-gradient(90deg,#397fc1,#69b9e8);transition:width .35s ease}
+.city-coverage-row strong{font-size:10px;text-align:right;color:#30465b;font-variant-numeric:tabular-nums}
+@media(max-width:420px){.city-coverage-row{grid-template-columns:75px minmax(40px,1fr) 27px;gap:7px}}
+
+
+/* Compact Overview charts */
+.overview-chart-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.overview-chart-card{min-width:0;overflow:hidden;padding:10px 8px 8px;border:1px solid #edf1f4;border-radius:12px;background:#fcfdfd}
+.mini-chart-title{font-size:10px;font-weight:800;color:#40566b;text-align:center;margin-bottom:4px}
+.mini-chart-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 9px}
+.mini-chart-legend span{display:flex;align-items:center;gap:4px;font-size:9px;color:#718195}
+.mini-chart-legend i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.mini-chart-legend b{color:#344b60}
+@media(max-width:560px){.overview-chart-pair{grid-template-columns:1fr;gap:9px}}

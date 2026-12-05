@@ -34,8 +34,54 @@ function metricLabel(key: string) {
 function formatMetric(value: unknown): string {
   if (value === null || value === undefined || value === '') return 'Not reported'
   if (typeof value === 'boolean') return value ? 'Yes' : 'No'
-  if (typeof value === 'object') return JSON.stringify(value)
   return String(value)
+}
+
+function MetricValue({ value }: { value: unknown }) {
+  if (typeof value === 'string' && /^[\\[{]/.test(value.trim())) {
+    try {
+      const parsed: unknown = JSON.parse(value)
+      if (typeof parsed === 'object' && parsed !== null) {
+        return <MetricValue value={parsed} />
+      }
+    } catch {
+      // Keep the original value if it is not valid JSON.
+    }
+  }
+
+  if (Array.isArray(value)) {
+    return (
+      <div className="m20-metric-records">
+        {value.map((item, index) => (
+          <div className="m20-metric-record" key={index}>
+            {typeof item === 'object' && item !== null
+              ? Object.entries(item).map(([name, nestedValue]) => (
+                  <div className="m20-metric-field" key={name}>
+                    <span>{metricLabel(name)}</span>
+                    <strong><MetricValue value={nestedValue} /></strong>
+                  </div>
+                ))
+              : <strong>{formatMetric(item)}</strong>}
+          </div>
+        ))}
+      </div>
+    )
+  }
+
+  if (typeof value === 'object' && value !== null) {
+    return (
+      <div className="m20-metric-nested">
+        {Object.entries(value).map(([name, nestedValue]) => (
+          <div className="m20-metric-field" key={name}>
+            <span>{metricLabel(name)}</span>
+            <strong><MetricValue value={nestedValue} /></strong>
+          </div>
+        ))}
+      </div>
+    )
+  }
+
+  return <>{formatMetric(value)}</>
 }
 
 export default function SystemHealthPage() {
@@ -62,12 +108,12 @@ export default function SystemHealthPage() {
 
   return <>
     <section className="page-heading">
-      <div><div className="eyebrow">PLATFORM OBSERVABILITY</div><h1>System health</h1><p className="page-subtitle">Live service checks with supporting evidence and explicit unknown states.</p></div>
+      <div><div className="eyebrow">PLATFORM OBSERVABILITY</div><h1>System health</h1><p className="page-subtitle">Live service checks with supporting evidence.</p></div>
       <div className="heading-meta"><StatusPill label={error ? 'Health API issue' : loading ? 'Checking services' : 'Health snapshot loaded'} tone={error ? 'warning' : snapshot ? 'good' : 'neutral'} /><span>Module 20 · System Health</span></div>
     </section>
     {error && <section className="notice-panel notice-error" role="alert"><div><strong>System health could not be refreshed</strong><p>{error}</p></div></section>}
-    <section className="m20-toolbar">
-      <div><strong>Last health check</strong><span>{formatTime(snapshot?.observed_at_utc)} · Refresh interval: 15 seconds</span></div>
+    <section className="m20-toolbar m20-health-toolbar">
+      <div><strong>Last check</strong><span>{formatTime(snapshot?.observed_at_utc)} · auto-refresh 15 s</span></div>
       <button className="refresh-button" type="button" onClick={() => void refresh()} disabled={loading}><RefreshCw size={14} /> Refresh now</button>
     </section>
     <section className="m20-health-grid" aria-label="Component health status">
@@ -75,16 +121,34 @@ export default function SystemHealthPage() {
         const status = snapshot?.components?.[key] || 'unknown'
         const detail = snapshot?.details?.[key]
         const metrics = detail?.metrics ? Object.entries(detail.metrics) : []
-        return <article className="panel m20-health-card" key={key}>
-          <div className="m20-health-card-top"><span className="m20-health-icon"><Icon size={19} /></span><StatusPill label={labelFor(status)} tone={toneFor(status)} /></div>
-          <h2>{label}</h2>
-          <p>{description}</p>
-          <div className="m20-health-evidence"><strong>Evidence</strong><span>{detail?.basis || 'No health evidence returned by the API.'}</span></div>
-          {metrics.length > 0 && <div className="m20-health-evidence"><strong>Live metrics</strong><span>{metrics.map(([name, value]) => `${metricLabel(name)}: ${formatMetric(value)}`).join(' · ')}</span></div>}
+        const isGroup = (value: unknown) => typeof value === 'object' && value !== null
+        const isWide = (value: unknown) => isGroup(value) || (typeof value === 'string' && value.length > 16)
+        return <article className={`panel m20-health-card m20-health-card-${key} m20-health-card--${status}`} key={key}>
+          <header className="m20-health-card-top">
+            <span className="m20-health-icon"><Icon size={17} /></span>
+            <h2 title={description}>{label}</h2>
+            <StatusPill label={labelFor(status)} tone={toneFor(status)} />
+          </header>
+          <p className="m20-health-basis">{detail?.basis || 'No health evidence returned by the API.'}</p>
+          {metrics.length > 0 && (
+            <div className="m20-metric-grid" aria-label={`${label} metrics`}>
+              {metrics.map(([name, value]) => (
+                <div className={`m20-metric-item${isWide(value) ? ' m20-metric-wide' : ''}${isGroup(value) ? ' m20-metric-group' : ''}`} key={name}>
+                  <span>{metricLabel(name)}</span>
+                  <strong><MetricValue value={value} /></strong>
+                </div>
+              ))}
+            </div>
+          )}
         </article>
       })}
     </section>
-    <section className="m20-provenance-note m20-unknown-note"><strong>How to read service states</strong><p>Available means the probe succeeded. Degraded means the service responds but has a partial, stale or inactive pipeline state. Unavailable means a configured live probe failed. Unknown means there is not enough evidence; it does not mean the service is down.</p></section>
+    <section className="m20-provenance-note m20-unknown-note m20-legend" aria-label="Status legend">
+      <span><b>Available</b> probe succeeded</span>
+      <span><b>Degraded</b> responding, partial or stale</span>
+      <span><b>Unavailable</b> configured probe failed</span>
+      <span><b>Unknown</b> not enough evidence (not “down”)</span>
+    </section>
     <footer className="page-footer">AirPulse Pakistan <span>·</span> M20 System Health <span>·</span> Live probes and persisted evidence</footer>
   </>
 }
