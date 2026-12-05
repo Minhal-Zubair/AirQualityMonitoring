@@ -107,3 +107,56 @@ class SQLiteRepository:
     @staticmethod
     def now_utc() -> datetime:
         return datetime.now(timezone.utc)
+
+
+    def source_logs(self, *, limit: int = 50) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+        """Return persisted collector-cycle telemetry and aggregate counts."""
+        if not self.database_available():
+            return [], {"table_available": False, "total_cycles": 0, "successful_cycles": 0,
+                        "partial_cycles": 0, "failed_cycles": 0, "records_collected": 0,
+                        "kafka_acknowledged": 0, "last_success_at_utc": None}
+        with self.connect() as conn:
+            exists = conn.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='source_logs'"
+            ).fetchone()
+            if not exists:
+                return [], {"table_available": False, "total_cycles": 0, "successful_cycles": 0,
+                            "partial_cycles": 0, "failed_cycles": 0, "records_collected": 0,
+                            "kafka_acknowledged": 0, "last_success_at_utc": None}
+            columns = {row["name"] for row in conn.execute("PRAGMA table_info(source_logs)")}
+            required = {"id", "provider", "started_at_utc", "completed_at_utc", "status"}
+            if not required.issubset(columns):
+                return [], {"table_available": False, "total_cycles": 0, "successful_cycles": 0,
+                            "partial_cycles": 0, "failed_cycles": 0, "records_collected": 0,
+                            "kafka_acknowledged": 0, "last_success_at_utc": None}
+            rows = conn.execute(
+                "SELECT * FROM source_logs ORDER BY id DESC LIMIT ?", (max(1, min(limit, 200)),)
+            ).fetchall()
+            total = conn.execute("SELECT COUNT(*) FROM source_logs").fetchone()[0]
+            def sum_column(name: str) -> int:
+                return int(conn.execute(f"SELECT COALESCE(SUM({name}),0) FROM source_logs").fetchone()[0]) if name in columns else 0
+            def count_status(status: str) -> int:
+                return int(conn.execute("SELECT COUNT(*) FROM source_logs WHERE status=?", (status,)).fetchone()[0])
+            last_success = conn.execute(
+                "SELECT MAX(completed_at_utc) FROM source_logs WHERE status='success'"
+            ).fetchone()[0]
+            items: list[dict[str, Any]] = []
+            for row in rows:
+                item = dict(row)
+                for field in ("cities_json", "details_json"):
+                    raw = item.pop(field, None)
+                    try:
+                        item["cities" if field == "cities_json" else "details"] = json.loads(raw) if raw else ([] if field == "cities_json" else {})
+                    except (TypeError, json.JSONDecodeError):
+                        item["cities" if field == "cities_json" else "details"] = [] if field == "cities_json" else {}
+                items.append(item)
+            summary = {
+                "table_available": True, "total_cycles": int(total),
+                "successful_cycles": count_status("success"),
+                "partial_cycles": count_status("partial"),
+                "failed_cycles": count_status("failed"),
+                "records_collected": sum_column("records_collected"),
+                "kafka_acknowledged": sum_column("kafka_acknowledged"),
+                "last_success_at_utc": last_success,
+            }
+            return items, summary

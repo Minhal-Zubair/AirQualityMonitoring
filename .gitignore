@@ -39,3 +39,10 @@ node_modules/
 dist/
 **/dist/
 *.tsbuildinfo
+
+# Local runtime and generated output
+.vite/
+data/parquet/
+data/telemetry/
+logs/
+run/

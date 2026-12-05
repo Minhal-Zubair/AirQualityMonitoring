@@ -45,5 +45,17 @@ class DashboardService:
                 "note": "Counts describe stored records only; no AQI or trend values are synthesized."}
 
     def sources(self) -> dict[str, Any]:
-        exists = self.repository.table_exists("source_logs")
-        return {"available": exists, "items": [], "note": "Source log table is not present in the current M11 schema." if not exists else "Source-log rows are not exposed by this M12 contract yet."}
+        items, summary = self.repository.source_logs(limit=50)
+        available = bool(summary.get("table_available"))
+        return {
+            "available": available,
+            "items": items,
+            "summary": summary,
+            "note": None if available else (
+                "Source log table is not present yet. Start the collector or M11 persistence "
+                "service to initialize source logging; no provider activity is inferred."
+            ),
+            "provider": "open-meteo",
+            "provider_label": "Open-Meteo / CAMS (modelled estimates)",
+            "configured_interval_seconds": 300,
+        }

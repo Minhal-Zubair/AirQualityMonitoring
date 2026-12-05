@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from backend.app.services.observability import pdc_snapshot, system_snapshot
+from backend.app.services.spark_telemetry import spark_telemetry_snapshot
 from backend.app.services.dashboard import DashboardService
 
 logger = logging.getLogger("airpulse.api")
@@ -76,6 +77,12 @@ def pdc(request: Request):
     """Return actual saved M19 benchmark summaries, newest first."""
     project_root = getattr(request.app.state, "project_root", None)
     return pdc_snapshot(project_root)
+
+
+@router.get("/spark-telemetry")
+def spark_telemetry():
+    """Return live Spark UI counters and latest Structured Streaming progress."""
+    return spark_telemetry_snapshot()
 
 
 @router.get("/system")

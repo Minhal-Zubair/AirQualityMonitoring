@@ -9,6 +9,10 @@ from pathlib import Path
 from typing import Any
 
 from pyspark.sql import DataFrame, SparkSession
+import sys as _airpulse_sys
+from pathlib import Path as _airpulse_Path
+_airpulse_sys.path.insert(0, str(_airpulse_Path(__file__).resolve().parents[2]))
+from spark.telemetry import start_telemetry_poller
 from pyspark.sql import functions as F
 from pyspark.sql.types import (
     StructType, StructField, StringType, LongType, DoubleType
@@ -108,6 +112,26 @@ def initialize_sqlite(db_path: str | Path) -> None:
                 PRIMARY KEY (query_name, batch_id)
             )
         """)
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS source_logs (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                provider TEXT NOT NULL,
+                started_at_utc TEXT NOT NULL,
+                completed_at_utc TEXT NOT NULL,
+                status TEXT NOT NULL CHECK(status IN ('success','partial','failed')),
+                requests_made INTEGER NOT NULL DEFAULT 0,
+                records_collected INTEGER NOT NULL DEFAULT 0,
+                kafka_acknowledged INTEGER NOT NULL DEFAULT 0,
+                warnings_count INTEGER NOT NULL DEFAULT 0,
+                errors_count INTEGER NOT NULL DEFAULT 0,
+                interval_seconds INTEGER NOT NULL DEFAULT 300,
+                cities_json TEXT NOT NULL DEFAULT '[]',
+                message TEXT,
+                details_json TEXT NOT NULL DEFAULT '{}'
+            )
+        """)
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_source_logs_completed ON source_logs(completed_at_utc)")
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_source_logs_status ON source_logs(status)")
         conn.execute("CREATE INDEX IF NOT EXISTS idx_records_event_time ON records(event_time)")
         conn.execute("CREATE INDEX IF NOT EXISTS idx_records_city ON records(city)")
         conn.execute("CREATE INDEX IF NOT EXISTS idx_records_pollutant ON records(pollutant)")
@@ -201,7 +225,9 @@ def main() -> None:
     spark = (
         SparkSession.builder.master("local[2]")
         .appName("AirPulse-M11-Persistence")
-        .config("spark.ui.enabled", "false")
+        .config("spark.ui.enabled", "true")
+        .config("spark.ui.port", "4042")
+        .config("spark.port.maxRetries", "0")
         .config("spark.driver.memory", "1g")
         .config("spark.sql.shuffle.partitions", "2")
         .config("spark.jars.packages", "org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.8")
@@ -238,6 +264,7 @@ def main() -> None:
              .option("checkpointLocation", args.checkpoint_path)
              .trigger(processingTime="10 seconds").start())
     logger.info("M11 consuming topics: %s", INPUT_TOPICS)
+    start_telemetry_poller(query, "m11")
     try:
         query.awaitTermination()
     except KeyboardInterrupt:

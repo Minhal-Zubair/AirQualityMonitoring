@@ -13,6 +13,10 @@ from pathlib import Path
 from typing import Any
 
 from pyspark.sql import DataFrame, SparkSession
+import sys as _airpulse_sys
+from pathlib import Path as _airpulse_Path
+_airpulse_sys.path.insert(0, str(_airpulse_Path(__file__).resolve().parents[2]))
+from spark.telemetry import start_telemetry_poller
 from pyspark.sql import functions as F
 from pyspark.sql.types import (
     DoubleType,
@@ -307,7 +311,9 @@ def main() -> None:
     spark = (
         SparkSession.builder.master("local[2]")
         .appName("AirPulse-M10-Event-Time-Windows")
-        .config("spark.ui.enabled", "false")
+        .config("spark.ui.enabled", "true")
+        .config("spark.ui.port", "4041")
+        .config("spark.port.maxRetries", "0")
         .config("spark.driver.memory", "1g")
         .config("spark.sql.shuffle.partitions", "2")
         .config(
@@ -362,6 +368,7 @@ def main() -> None:
         .start()
     )
 
+    start_telemetry_poller(query, "m10")
     try:
         query.awaitTermination()
     except KeyboardInterrupt:

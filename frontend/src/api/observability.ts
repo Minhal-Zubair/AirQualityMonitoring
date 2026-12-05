@@ -34,7 +34,6 @@ export type PdcResponse = {
   latest_run_id?: string | null
   note?: string
 }
-
 export type ComponentStatus = 'available' | 'unavailable' | 'unknown' | string
 export type SystemResponse = {
   components: Record<string, ComponentStatus>
@@ -43,21 +42,44 @@ export type SystemResponse = {
   note?: string
 }
 
+export type SparkTelemetryItem = {
+  key: string
+  name: string
+  port: number
+  ui: {
+    available: boolean
+    active?: boolean
+    note?: string
+    application?: { id?: string; name?: string }
+    jobs?: { total?: number; running?: number; succeeded?: number; failed?: number }
+    stages?: { total?: number; active?: number; complete?: number; failed?: number }
+    tasks?: { total?: number; completed?: number; active?: number }
+    executors?: number
+  }
+  streaming: {
+    available: boolean
+    note?: string
+    batch_id?: number
+    timestamp?: string
+    num_input_rows?: number
+    input_rows_per_second?: number
+    processed_rows_per_second?: number
+    trigger_execution_ms?: number
+    add_batch_ms?: number
+  }
+  query_status?: string
+}
+export type SparkTelemetryResponse = { observed_at_utc: string; items: SparkTelemetryItem[]; note?: string }
+
 async function request<T>(path: string, signal?: AbortSignal): Promise<T> {
-  const response = await fetch(`${getApiBase()}${path}`, {
-    method: 'GET',
-    headers: { Accept: 'application/json' },
-    signal,
-  })
+  const response = await fetch(`${getApiBase()}${path}`, { method: 'GET', headers: { Accept: 'application/json' }, signal })
   if (!response.ok) {
     let message = `${response.status} ${response.statusText}`
     try {
       const body = await response.json()
       if (typeof body.detail === 'string') message = body.detail
       else if (body.detail?.message) message = body.detail.message
-    } catch {
-      // Retain the HTTP status when the response is not JSON.
-    }
+    } catch { /* Keep HTTP status. */ }
     throw new Error(message)
   }
   return response.json() as Promise<T>
@@ -66,4 +88,5 @@ async function request<T>(path: string, signal?: AbortSignal): Promise<T> {
 export const observabilityApi = {
   pdc: (signal?: AbortSignal) => request<PdcResponse>('/pdc', signal),
   system: (signal?: AbortSignal) => request<SystemResponse>('/system', signal),
+  sparkTelemetry: (signal?: AbortSignal) => request<SparkTelemetryResponse>('/spark-telemetry', signal),
 }

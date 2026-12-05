@@ -49,9 +49,39 @@ export type AnalyticsResponse = {
   note?: string
 }
 
+export type SourceLogItem = {
+  id: number
+  provider: string
+  started_at_utc: string
+  completed_at_utc: string
+  status: 'success' | 'partial' | 'failed'
+  requests_made: number
+  records_collected: number
+  kafka_acknowledged: number
+  warnings_count: number
+  errors_count: number
+  interval_seconds: number
+  cities: string[]
+  message?: string | null
+  details?: { warnings?: string[]; errors?: string[] }
+}
+
 export type SourcesResponse = {
   available: boolean
-  items: Record<string, unknown>[]
+  items: SourceLogItem[]
+  summary?: {
+    table_available: boolean
+    total_cycles: number
+    successful_cycles: number
+    partial_cycles: number
+    failed_cycles: number
+    records_collected: number
+    kafka_acknowledged: number
+    last_success_at_utc?: string | null
+  }
+  provider?: string
+  provider_label?: string
+  configured_interval_seconds?: number
   note?: string | null
 }
 
