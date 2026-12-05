@@ -1,0 +1,13 @@
+{
+  "classification": "TEST_FIXTURE_NOT_REAL_AIR_QUALITY_OBSERVATIONS",
+  "generator": "spark.benchmarks.benchmark_utils.make_test_fixture",
+  "seed": 20261205,
+  "rows": 50000,
+  "fields": [
+    "city",
+    "pollutant",
+    "value",
+    "day"
+  ],
+  "note": "Synthetic deterministic benchmark input only; never display as live dashboard readings."
+}

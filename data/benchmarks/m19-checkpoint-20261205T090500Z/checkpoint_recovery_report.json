@@ -1,0 +1,14 @@
+{
+  "created_at_utc": "2026-12-05T09:05:48.181189+00:00",
+  "source": "local JSON file stream (controlled test fixture)",
+  "checkpoint_path": "data/benchmarks/m19-checkpoint-20261205T090500Z/checkpoint",
+  "sink_path": "data/benchmarks/m19-checkpoint-20261205T090500Z/parquet_output",
+  "first_run_output_rows": 3,
+  "after_restart_output_rows": 6,
+  "unique_event_ids": 6,
+  "recovery_check_passed": true,
+  "limitations": [
+    "File-source checkpoint/restart demonstration only; Kafka offsets were not tested.",
+    "Parquet sink result does not establish exactly-once delivery to SQLite or external systems."
+  ]
+}

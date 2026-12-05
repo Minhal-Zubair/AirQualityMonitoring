@@ -1,0 +1,3 @@
+'Project ['city, 'pollutant, 'value]
++- Filter (value#2 >= cast(0 as double))
+   +- LogicalRDD [city#0, pollutant#1, value#2, day#3], false

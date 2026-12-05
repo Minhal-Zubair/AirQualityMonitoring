@@ -1,0 +1,6 @@
+*(2) HashAggregate(keys=[city#0, pollutant#1], functions=[count(1), sum(value#2), max(value#2)], output=[city#0, pollutant#1, record_count#582L, value_sum#584, value_max#586])
++- *(2) HashAggregate(keys=[city#0, pollutant#1], functions=[partial_count(1), partial_sum(value#2), partial_max(value#2)], output=[city#0, pollutant#1, count#595L, sum#596, max#597])
+   +- Exchange hashpartitioning(city#0, pollutant#1, 4), REPARTITION_BY_NUM, [plan_id=521]
+      +- *(1) Project [city#0, pollutant#1, value#2]
+         +- *(1) Filter (value#2 >= 0.0)
+            +- *(1) Scan ExistingRDD[city#0,pollutant#1,value#2,day#3]

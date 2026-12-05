@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261205T085934Z",
+  "created_at_utc": "2026-12-05T09:01:00.446198+00:00",
+  "data_classification": "TEST_FIXTURE_NOT_REAL_AIR_QUALITY_OBSERVATIONS",
+  "dataset": {
+    "rows": 1000,
+    "seed": 20261205,
+    "cities": 6,
+    "pollutants": 6
+  },
+  "methodology": {
+    "trials": 2,
+    "warmup_included_in_steady_state": false,
+    "spark_startup_and_warmup_seconds": 9.170867,
+    "equivalent_operation": "filter value >= 0; group by city,pollutant; count,sum,max",
+    "spark_master": "local[2]",
+    "local_worker_count_for_efficiency": 2,
+    "partition_sweep": [
+      1,
+      2,
+      4,
+      8
+    ]
+  },
+  "environment": {
+    "python": "3.11.18",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "cpu_logical_count": 8,
+    "pyspark": "3.5.8",
+    "spark_master": "local[2]",
+    "driver_memory": "1g",
+    "default_shuffle_partitions": 2,
+    "process_max_rss_mb_at_capture": 30.04
+  },
+  "sequential": {
+    "average_seconds": 0.000871,
+    "stdev_seconds": 0.000285,
+    "throughput_rows_per_second": 1148441.85
+  },
+  "spark_dataframe_partitions": [
+    {
+      "partitions": 1,
+      "average_seconds": 3.272758,
+      "stdev_seconds": 0.917555,
+      "throughput_rows_per_second": 305.55,
+      "speedup_vs_sequential": 0.0003,
+      "parallel_efficiency_two_local_workers": 0.0001,
+      "output_matches_sequential": true
+    },
+    {
+      "partitions": 2,
+      "average_seconds": 2.681896,
+      "stdev_seconds": 0.10132,
+      "throughput_rows_per_second": 372.87,
+      "speedup_vs_sequential": 0.0003,
+      "parallel_efficiency_two_local_workers": 0.0001,
+      "output_matches_sequential": true
+    },
+    {
+      "partitions": 4,
+      "average_seconds": 2.685442,
+      "stdev_seconds": 0.007031,
+      "throughput_rows_per_second": 372.38,
+      "speedup_vs_sequential": 0.0003,
+      "parallel_efficiency_two_local_workers": 0.0001,
+      "output_matches_sequential": true
+    },
+    {
+      "partitions": 8,
+      "average_seconds": 2.734112,
+      "stdev_seconds": 0.081879,
+      "throughput_rows_per_second": 365.75,
+      "speedup_vs_sequential": 0.0003,
+      "parallel_efficiency_two_local_workers": 0.0001,
+      "output_matches_sequential": true
+    }
+  ],
+  "concept_experiments": {
+    "rdd": {
+      "elapsed_seconds": 5.525845,
+      "output_matches_sequential": true,
+      "transformations": [
+        "filter",
+        "map",
+        "reduceByKey"
+      ],
+      "action": "collect bounded aggregate"
+    },
+    "spark_sql": {
+      "elapsed_seconds": 2.830471,
+      "output_matches_sequential": true
+    },
+    "cache": {
+      "storage_level": "MEMORY_ONLY",
+      "trials": 2,
+      "no_cache_average_seconds": 2.551385,
+      "cached_average_seconds": 0.231898
+    },
+    "shuffle": {
+      "elapsed_seconds": 2.557763,
+      "output_groups": 6,
+      "result_partitions": 4,
+      "operation": "repartition(4, city) + groupBy(city)"
+    },
+    "lazy_evaluation": {
+      "logical_plan_file": "lazy_logical_plan.txt",
+      "action_used_to_trigger_execution": "count/collect"
+    },
+    "dag_stage_task_evidence": {
+      "spark_ui_url_when_enabled": "http://localhost:4040",
+      "note": "Spark UI is available only while the application is running; capture jobs/stages/tasks during execution."
+    }
+  },
+  "limitations": [
+    "Single-machine local[2] execution; not a multi-node cluster.",
+    "Fixture data is deterministic test input, not real pollution observations.",
+    "CPU/memory metrics are limited to process peak RSS and host logical CPU count; no per-task CPU profiling is claimed."
+  ]
+}
