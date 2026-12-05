@@ -1,39 +1,58 @@
-import { Activity, Bell, ChartNoAxesCombined, CircleHelp, LayoutDashboard, Map, Settings } from 'lucide-react'
+import { Activity, Bell, ChartNoAxesCombined, CircleHelp, LayoutDashboard, MapPinned, Settings, Wind } from 'lucide-react'
 import type { ReactNode } from 'react'
+import type { DashboardPage } from '../App'
 import Brand from '../components/Brand'
 import StatusPill from '../components/StatusPill'
 
+type Props = {
+  children: ReactNode
+  activePage: DashboardPage
+  onNavigate: (page: DashboardPage) => void
+}
+
 const navItems = [
-  { label: 'Overview', icon: LayoutDashboard, active: true },
-  { label: 'Live Map', icon: Map, active: false },
-  { label: 'Analytics', icon: ChartNoAxesCombined, active: false },
-  { label: 'Alerts', icon: Bell, active: false },
+  { label: 'Overview & Map', page: 'overview' as const, icon: LayoutDashboard },
+  { label: 'City Monitoring', page: 'cities' as const, icon: MapPinned },
+  { label: 'Air Quality Analytics', page: 'analytics' as const, icon: ChartNoAxesCombined },
 ]
 
-export default function DashboardLayout({ children }: { children: ReactNode }) {
+const pageTitles: Record<DashboardPage, string> = {
+  overview: 'Overview',
+  cities: 'City Monitoring',
+  analytics: 'Air Quality Analytics',
+}
+
+export default function DashboardLayout({ children, activePage, onNavigate }: Props) {
   return (
     <div className="app-shell">
       <aside className="sidebar">
         <Brand />
         <div className="workspace-label">WORKSPACE</div>
         <nav className="side-nav" aria-label="Main navigation">
-          {navItems.map(({ label, icon: Icon, active }) => (
-            <a key={label} className={`nav-link ${active ? 'active' : ''}`} href="#" aria-current={active ? 'page' : undefined} onClick={(event) => event.preventDefault()}>
-              <Icon size={18} /><span>{label}</span>{label === 'Alerts' && <span className="nav-count">—</span>}
-            </a>
+          {navItems.map(({ label, page, icon: Icon }) => (
+            <button
+              key={page}
+              type="button"
+              className={`nav-link nav-button ${activePage === page ? 'active' : ''}`}
+              aria-current={activePage === page ? 'page' : undefined}
+              onClick={() => onNavigate(page)}
+            >
+              <Icon size={18} /><span>{label}</span>
+            </button>
           ))}
         </nav>
         <div className="sidebar-bottom">
-          <a className="nav-link" href="#" onClick={(event) => event.preventDefault()}><Settings size={18} /><span>Settings</span></a>
-          <a className="nav-link" href="#" onClick={(event) => event.preventDefault()}><CircleHelp size={18} /><span>Help &amp; support</span></a>
+          <div className="nav-link nav-link-muted"><Bell size={18} /><span>Alerts · M18</span></div>
+          <div className="nav-link nav-link-muted"><Settings size={18} /><span>Settings</span></div>
+          <div className="nav-link nav-link-muted"><CircleHelp size={18} /><span>Help &amp; support</span></div>
           <div className="sidebar-footnote"><Activity size={14} /> Air quality intelligence</div>
         </div>
       </aside>
       <main className="main-area">
         <header className="topbar">
           <div className="mobile-brand"><Brand /></div>
-          <div className="breadcrumb">Pakistan <span>/</span> <strong>Overview</strong></div>
-          <div className="topbar-right"><StatusPill label="API connection not checked" /><button className="icon-button" aria-label="Notifications"><Bell size={18} /></button><div className="avatar" aria-label="User profile">AP</div></div>
+          <div className="breadcrumb">Pakistan <span>/</span> <strong>{pageTitles[activePage]}</strong></div>
+          <div className="topbar-right"><StatusPill label="API status shown per page" /><span className="topbar-project"><Wind size={15} /> AIRPULSE</span></div>
         </header>
         <div className="page-content">{children}</div>
       </main>

@@ -31,12 +31,20 @@ export type ApiRecord = Record<string, unknown> & {
   event_time?: string
   timestamp?: string
   record_id?: string
+  source_type?: string
+  data_type?: string
 }
 
 export type ListResponse<T> = {
   items: T[]
   count?: number
   pagination?: { limit: number; offset: number; returned: number; total: number }
+  note?: string
+}
+
+export type AnalyticsResponse = {
+  records_sampled: number
+  records_by_pollutant: Record<string, number>
   note?: string
 }
 
@@ -64,13 +72,18 @@ export const api = {
   health: (signal?: AbortSignal) => get<HealthResponse>('/health', signal),
   overview: (signal?: AbortSignal) => get<OverviewResponse>('/overview', signal),
   cities: (signal?: AbortSignal) => get<{ items: { name: string }[]; count: number }>('/cities', signal),
-  latest: (city: string, pollutant: string, signal?: AbortSignal) => {
-    const params = new URLSearchParams({ limit: '12', offset: '0' })
+  latest: (city: string, pollutant: string, signal?: AbortSignal, limit = 12) => {
+    const params = new URLSearchParams({ limit: String(limit), offset: '0' })
     if (city) params.set('city', city)
     if (pollutant) params.set('pollutant', pollutant)
     return get<ListResponse<ApiRecord>>(`/latest?${params.toString()}`, signal)
   },
+  cityLatest: (city: string, signal?: AbortSignal) => {
+    const params = new URLSearchParams({ limit: '1', offset: '0', city })
+    return get<ListResponse<ApiRecord>>(`/latest?${params.toString()}`, signal)
+  },
   map: (signal?: AbortSignal) => get<ListResponse<MapPoint>>('/map?limit=500', signal),
+  analytics: (signal?: AbortSignal) => get<AnalyticsResponse>('/analytics', signal),
 }
 
 export function getApiBase() {
