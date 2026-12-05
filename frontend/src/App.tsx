@@ -6,9 +6,12 @@ import AnalyticsPage from './pages/AnalyticsPage'
 import HistoryPage from './pages/HistoryPage'
 import AlertsPage from './pages/AlertsPage'
 import SourcesPage from './pages/SourcesPage'
+import PdcPerformancePage from './pages/PdcPerformancePage'
+import SystemHealthPage from './pages/SystemHealthPage'
 import './styles/m18.css'
+import './styles/m20.css'
 
-export type DashboardPage = 'overview' | 'cities' | 'analytics' | 'history' | 'alerts' | 'sources'
+export type DashboardPage = 'overview' | 'cities' | 'analytics' | 'history' | 'alerts' | 'sources' | 'pdc' | 'system'
 
 export default function App() {
   const [page, setPage] = useState<DashboardPage>('overview')
@@ -22,7 +25,11 @@ export default function App() {
           ? <AlertsPage />
           : page === 'sources'
             ? <SourcesPage />
-            : <OverviewPage />
+            : page === 'pdc'
+              ? <PdcPerformancePage />
+              : page === 'system'
+                ? <SystemHealthPage />
+                : <OverviewPage />
 
   return (
     <DashboardLayout activePage={page} onNavigate={setPage}>

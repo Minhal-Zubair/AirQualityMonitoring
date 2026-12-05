@@ -4,6 +4,7 @@ import logging
 from datetime import datetime, timezone
 from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from backend.app.services.observability import pdc_snapshot, system_snapshot
 from backend.app.services.dashboard import DashboardService
 
 logger = logging.getLogger("airpulse.api")
@@ -33,7 +34,8 @@ def overview(svc: Annotated[DashboardService, Depends(service)]):
 
 @router.get("/cities")
 def cities(svc: Annotated[DashboardService, Depends(service)]):
-    return {"items": [{"name": name} for name in svc.repository.distinct_values("city")], "count": len(svc.repository.distinct_values("city"))}
+    names = svc.repository.distinct_values("city")
+    return {"items": [{"name": name} for name in names], "count": len(names)}
 
 
 @router.get("/latest")
@@ -70,14 +72,13 @@ def sources(svc: Annotated[DashboardService, Depends(service)]):
 
 
 @router.get("/pdc")
-def pdc():
-    return {"benchmark_artifacts_available": False, "items": [], "note": "Benchmark results will appear only after measured M19 artifacts are produced."}
+def pdc(request: Request):
+    """Return actual saved M19 benchmark summaries, newest first."""
+    project_root = getattr(request.app.state, "project_root", None)
+    return pdc_snapshot(project_root)
 
 
 @router.get("/system")
 def system(request: Request):
-    repo = request.app.state.repository
-    db_ok = repo.database_available()
-    return {"components": {"api": "available", "database": "available" if db_ok else "unavailable",
-                            "kafka": "unknown", "spark": "unknown", "collector": "unknown", "websocket": "not_implemented_in_m12"},
-            "note": "Kafka, Spark and collector health are not inferred from database availability."}
+    """Return live API/database checks and explicit unknowns for unprobed services."""
+    return system_snapshot(request.app.state.repository)

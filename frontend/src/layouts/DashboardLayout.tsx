@@ -1,4 +1,4 @@
-import { Activity, Bell, ChartNoAxesCombined, CircleHelp, Database, History, LayoutDashboard, MapPinned, Settings, Wind } from 'lucide-react'
+import { Activity, Bell, ChartNoAxesCombined, CircleHelp, Database, History, LayoutDashboard, MapPinned, Settings, Wind, Gauge, HeartPulse } from 'lucide-react'
 import type { ReactNode } from 'react'
 import type { DashboardPage } from '../App'
 import Brand from '../components/Brand'
@@ -17,6 +17,8 @@ const navItems = [
   { label: 'Historical Trends', page: 'history' as const, icon: History },
   { label: 'Alerts', page: 'alerts' as const, icon: Bell },
   { label: 'Data Sources', page: 'sources' as const, icon: Database },
+  { label: 'PDC Performance', page: 'pdc' as const, icon: Gauge },
+  { label: 'System Health', page: 'system' as const, icon: HeartPulse },
 ]
 
 const pageTitles: Record<DashboardPage, string> = {
@@ -26,6 +28,8 @@ const pageTitles: Record<DashboardPage, string> = {
   history: 'Historical Trends',
   alerts: 'Alerts',
   sources: 'Data Sources',
+  pdc: 'PDC Performance',
+  system: 'System Health',
 }
 
 export default function DashboardLayout({ children, activePage, onNavigate }: Props) {

@@ -1,0 +1,12 @@
+M20 package-level verification (2026-12-05)
+
+- Python compileall: passed for backend package files.
+- pytest backend/tests/test_observability.py: 4 passed.
+- TypeScript/TSX transpile syntax check: passed for all 5 new/updated frontend TS/TSX files.
+
+Not run in this isolated package workspace:
+- Full frontend `npm run typecheck` and `npm run build` against the user's existing node_modules and complete repository.
+- Full backend test suite against the user's merged repository.
+- Manual browser/API integration against the user's running application.
+
+M20 remains IN PROGRESS until those integration checks pass after merge.

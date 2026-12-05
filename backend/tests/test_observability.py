@@ -1,0 +1,54 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from backend.app.services.observability import load_benchmark_summaries, pdc_snapshot, system_snapshot
+
+
+def test_loads_only_valid_m19_summary_artifacts(tmp_path: Path):
+    run_dir = tmp_path / "data" / "benchmarks" / "m19-run-a"
+    run_dir.mkdir(parents=True)
+    (run_dir / "summary.json").write_text(
+        json.dumps({"run_id": "run-a", "created_at_utc": "2026-12-05T09:00:00Z", "sequential": {"average_seconds": 1.2}}),
+        encoding="utf-8",
+    )
+    invalid_dir = tmp_path / "data" / "benchmarks" / "m19-bad"
+    invalid_dir.mkdir(parents=True)
+    (invalid_dir / "summary.json").write_text("{broken", encoding="utf-8")
+    (tmp_path / "data" / "benchmarks" / "m19-no-summary").mkdir()
+
+    results = load_benchmark_summaries(tmp_path)
+    assert len(results) == 1
+    assert results[0]["run_id"] == "run-a"
+    assert results[0]["artifact_file"].endswith("m19-run-a/summary.json")
+
+
+def test_pdc_snapshot_reports_empty_without_fabricating_values(tmp_path: Path):
+    result = pdc_snapshot(tmp_path)
+    assert result["benchmark_artifacts_available"] is False
+    assert result["items"] == []
+    assert result["latest_run_id"] is None
+
+
+class HealthyRepository:
+    def database_available(self) -> bool:
+        return True
+
+
+class UnhealthyRepository:
+    def database_available(self) -> bool:
+        return False
+
+
+def test_system_snapshot_keeps_unprobed_services_unknown():
+    result = system_snapshot(HealthyRepository())
+    assert result["components"]["api"] == "available"
+    assert result["components"]["database"] == "available"
+    for name in ("kafka", "spark", "collector", "websocket"):
+        assert result["components"][name] == "unknown"
+
+
+def test_system_snapshot_reports_database_failure():
+    result = system_snapshot(UnhealthyRepository())
+    assert result["components"]["database"] == "unavailable"

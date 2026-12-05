@@ -51,7 +51,9 @@ def test_alerts_filter_topic(tmp_path):
     assert data["items"][0]["record_id"] == "a-1"
 
 
-def test_pdc_does_not_invent_benchmarks(tmp_path):
+def test_pdc_does_not_invent_benchmarks(tmp_path, monkeypatch):
+    from backend.app.services import observability
+    monkeypatch.setattr(observability, "PROJECT_ROOT", tmp_path)
     data = make_client(tmp_path).get("/api/v1/pdc").json()
     assert data["benchmark_artifacts_available"] is False
     assert data["items"] == []
