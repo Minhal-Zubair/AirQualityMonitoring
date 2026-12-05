@@ -52,3 +52,8 @@
 .m20-live-metric small { line-height:1.45; }
 .m20-spark-note { margin:12px 0 0; }
 @media (max-width:560px) { .m20-spark-metrics { grid-template-columns:1fr; } .m20-spark-job { padding:12px; } }
+
+.m18-notification-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.m18-window{margin-top:5px;color:var(--muted,#8492a3);font-size:10px;line-height:1.5}
+.m18-test-notice{margin:0 0 12px;padding:9px 12px;border:1px solid var(--border,#e2e8f0);border-radius:8px;color:var(--muted,#64748b);font-size:11px}
+@media(max-width:700px){.m18-notification-actions{width:100%;justify-content:flex-start}.m18-notification-actions button{flex:1}}

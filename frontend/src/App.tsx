@@ -8,6 +8,7 @@ import AlertsPage from './pages/AlertsPage'
 import SourcesPage from './pages/SourcesPage'
 import PdcPerformancePage from './pages/PdcPerformancePage'
 import SystemHealthPage from './pages/SystemHealthPage'
+import AlertNotificationMonitor from './components/AlertNotificationMonitor'
 import './styles/m18.css'
 import './styles/m20.css'
 
@@ -32,8 +33,11 @@ export default function App() {
                 : <OverviewPage />
 
   return (
-    <DashboardLayout activePage={page} onNavigate={setPage}>
+    <>
+      <AlertNotificationMonitor />
+      <DashboardLayout activePage={page} onNavigate={setPage}>
       {content}
-    </DashboardLayout>
+      </DashboardLayout>
+    </>
   )
 }

@@ -1,11 +1,12 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { Bell, RefreshCw, ShieldAlert } from 'lucide-react'
+import { useCallback, useEffect, useState } from 'react'
+import { Bell, RefreshCw, BellRing } from 'lucide-react'
 import MetricCard from '../components/MetricCard'
 import StatusPill from '../components/StatusPill'
 import { api } from '../api/client'
 import type { ApiRecord } from '../api/client'
 
 const PAGE_SIZE = 25
+const THRESHOLD_ALERT = 'WINDOW_AVERAGE_THRESHOLD_EXCEEDED'
 
 function value(record: ApiRecord, key: string): unknown {
   const direct = record[key]
@@ -28,24 +29,38 @@ function alertId(record: ApiRecord, index: number): string {
 }
 
 function recordedAt(record: ApiRecord): string {
-  const raw = value(record, 'window_end') ?? value(record, 'stored_at_utc')
+  const raw = value(record, 'window_end') ?? value(record, 'stored_at_utc') ?? record.event_time
   if (typeof raw !== 'string') return '—'
   const date = new Date(raw)
   return Number.isNaN(date.getTime()) ? raw : date.toLocaleString()
 }
 
-function alertStatus(record: ApiRecord): string {
-  return value(record, 'alert_type') === 'WINDOW_AVERAGE_THRESHOLD_EXCEEDED'
-    ? 'Threshold exceeded'
-    : 'Other alert event'
+function severity(record: ApiRecord): { label: string; className: string } {
+  if (value(record, 'alert_type') !== THRESHOLD_ALERT) {
+    return { label: 'Event', className: '' }
+  }
+  const average = Number(value(record, 'average_value'))
+  const threshold = Number(value(record, 'configured_threshold'))
+  if (!Number.isFinite(average) || !Number.isFinite(threshold) || threshold <= 0) {
+    return { label: 'Threshold exceeded', className: 'is-moderate' }
+  }
+  const ratio = average / threshold
+  if (ratio >= 3) return { label: 'Very high · 3×+', className: 'is-high' }
+  if (ratio >= 2) return { label: 'High · 2×+', className: 'is-high' }
+  if (ratio >= 1.5) return { label: 'Elevated · 1.5×+', className: 'is-moderate' }
+  return { label: 'Above threshold', className: 'is-moderate' }
 }
 
 function alertDescription(record: ApiRecord): string {
+  if (value(record, 'alert_type') !== THRESHOLD_ALERT) {
+    return display(value(record, 'alert_type'))
+  }
   const pollutant = display(value(record, 'pollutant')).toUpperCase()
   const average = display(value(record, 'average_value'))
+  const maximum = display(value(record, 'maximum_value'))
   const threshold = display(value(record, 'configured_threshold'))
   const unit = display(value(record, 'unit'))
-  return `${pollutant} average ${average} ${unit} exceeded configured threshold ${threshold} ${unit}`
+  return `${pollutant} average ${average} ${unit} (max ${maximum} ${unit}) vs project threshold ${threshold} ${unit}`
 }
 
 export default function AlertsPage() {
@@ -55,59 +70,18 @@ export default function AlertsPage() {
   const [loading, setLoading] = useState(false)
   const [loaded, setLoaded] = useState(false)
   const [error, setError] = useState<string | null>(null)
-
   const [notificationPermission, setNotificationPermission] =
     useState<NotificationPermission | 'unsupported'>(() =>
-      typeof window !== 'undefined' && 'Notification' in window
-        ? Notification.permission
-        : 'unsupported'
+      typeof window !== 'undefined' && 'Notification' in window ? Notification.permission : 'unsupported'
     )
+  const [testNotice, setTestNotice] = useState<string | null>(null)
 
-  const seenAlertIds = useRef<Set<string> | null>(null)
-
-  const load = useCallback(async (nextOffset = 0, checkNewAlerts = false) => {
+  const load = useCallback(async (nextOffset = 0) => {
     setLoading(true)
     setError(null)
-
     try {
       const result = await api.alerts(nextOffset, PAGE_SIZE)
       const incoming = result.items || []
-
-      // First successful response establishes the baseline.
-      // Existing alerts will not trigger desktop notifications.
-      if (seenAlertIds.current === null) {
-        seenAlertIds.current = new Set(
-          incoming.map((record, index) => alertId(record, index))
-        )
-      } else {
-        const seen = seenAlertIds.current
-
-        incoming.forEach((record, index) => {
-          const id = alertId(record, index)
-
-          if (checkNewAlerts && nextOffset === 0 && !seen.has(id)) {
-            if (
-              typeof window !== 'undefined' &&
-              'Notification' in window &&
-              Notification.permission === 'granted'
-            ) {
-              const city = display(value(record, 'city'))
-              const pollutant = display(value(record, 'pollutant')).toUpperCase()
-              const average = display(value(record, 'average_value'))
-              const unit = display(value(record, 'unit'))
-              const threshold = display(value(record, 'configured_threshold'))
-
-              new Notification('New AirPulse alert', {
-                body: `${city}: ${pollutant} average ${average} ${unit}; configured threshold ${threshold} ${unit}.`,
-                tag: id,
-              })
-            }
-          }
-
-          seen.add(id)
-        })
-      }
-
       setRecords(incoming)
       setTotal(result.pagination?.total ?? result.count ?? incoming.length)
       setOffset(nextOffset)
@@ -126,43 +100,36 @@ export default function AlertsPage() {
     void load(0)
   }, [load])
 
-  // Check for new persisted alerts every 10 seconds.
-  useEffect(() => {
-    if (!loaded) return
-
-    const timer = window.setInterval(() => {
-      void load(offset, true)
-    }, 10_000)
-
-    return () => window.clearInterval(timer)
-  }, [loaded, load, offset])
-
   const enableNotifications = async () => {
     if (!('Notification' in window)) {
       setNotificationPermission('unsupported')
       return
     }
+    if (Notification.permission === 'default') {
+      const permission = await Notification.requestPermission()
+      setNotificationPermission(permission)
+    } else {
+      setNotificationPermission(Notification.permission)
+    }
+  }
 
-    if (Notification.permission === 'granted') {
-      setNotificationPermission('granted')
+  const sendTestNotification = () => {
+    if (!('Notification' in window) || Notification.permission !== 'granted') {
+      setTestNotice('Allow browser notifications first.')
       return
     }
-
-    if (Notification.permission === 'denied') {
-      setNotificationPermission('denied')
-      return
-    }
-
-    const permission = await Notification.requestPermission()
-    setNotificationPermission(permission)
+    const notification = new Notification('AirPulse notification test', {
+      body: 'Browser notifications are working while the dashboard is open.',
+      tag: 'airpulse-notification-test',
+    })
+    notification.onclick = () => window.focus()
+    setTestNotice('Test notification sent.')
   }
 
   const thresholdExceeded = records.filter(
-    (record) => value(record, 'alert_type') === 'WINDOW_AVERAGE_THRESHOLD_EXCEEDED'
+    (record) => value(record, 'alert_type') === THRESHOLD_ALERT
   ).length
-
   const otherAlerts = records.length - thresholdExceeded
-
   const notificationLabel =
     notificationPermission === 'granted'
       ? 'Notifications enabled'
@@ -175,31 +142,24 @@ export default function AlertsPage() {
   return <>
     <section className="page-heading">
       <div>
-        <div className="eyebrow">PERSISTED ALERT EVENTS</div>
+        <div className="eyebrow">LIVE-POLLED · PERSISTED EVENTS</div>
         <h1>Air quality alerts</h1>
         <p className="page-subtitle">
-          Review alert events stored in the air-quality-alerts stream. No alert is generated by this page.
+          Monitor air quality threshold events across monitored cities.
         </p>
       </div>
       <div className="heading-meta">
-        <StatusPill
-          label={error ? 'Alerts request issue' : loading ? 'Loading alerts' : loaded ? 'Alerts API queried' : 'Ready'}
-          tone={error ? 'warning' : loading ? 'neutral' : 'good'}
-        />
+        <StatusPill label={error ? 'Alerts request issue' : loading ? 'Loading alerts' : loaded ? 'Alerts API queried' : 'Ready'} tone={error ? 'warning' : loading ? 'neutral' : 'good'} />
         <span>Module 18 · Alerts</span>
       </div>
     </section>
 
-    {error && (
-      <section className="notice-panel notice-error" role="alert">
-        <div><strong>Alerts could not be loaded</strong><p>{error}</p></div>
-      </section>
-    )}
+    {error && <section className="notice-panel notice-error" role="alert"><div><strong>Alerts could not be loaded</strong><p>{error}</p></div></section>}
 
     <section className="metric-grid" aria-label="Alert summary">
-      <MetricCard label="Matching alerts" value={loaded ? total.toLocaleString() : '—'} detail="Total reported by alerts API" icon="!" />
-      <MetricCard label="Threshold alerts on page" value={loaded ? thresholdExceeded.toLocaleString() : '—'} detail="Stored threshold-exceeded events" icon="▲" />
-      <MetricCard label="Other alert events" value={loaded ? otherAlerts.toLocaleString() : '—'} detail="Other stored alert event types" icon="◈" />
+      <MetricCard label="Total stored alerts" value={loaded ? total.toLocaleString() : '—'} detail="Total reported by alerts API" icon="!" />
+      <MetricCard label="Threshold alerts on page" value={loaded ? thresholdExceeded.toLocaleString() : '—'} detail="Persisted threshold-exceeded events" icon="▲" />
+      <MetricCard label="Other alert events" value={loaded ? otherAlerts.toLocaleString() : '—'} detail="Other event types on this page" icon="◈" />
       <MetricCard label="Rows on this page" value={loaded ? records.length.toLocaleString() : '—'} detail={`Maximum ${PAGE_SIZE} records per page`} icon="▤" />
     </section>
 
@@ -207,71 +167,42 @@ export default function AlertsPage() {
       <div className="panel-heading">
         <div>
           <h2>Stored alert events</h2>
-          <p>Source topic: <code>air-quality-alerts</code> · API pagination is respected.</p>
+          <p>Source topic: <code>air-quality-alerts</code> · Sorted and paginated by the backend.</p>
         </div>
-        <button
-          type="button"
-          className="refresh-button"
-          onClick={() => void enableNotifications()}
-          aria-label={notificationLabel}
-          title={notificationLabel}
-        >
-          <Bell size={18} />
-          {notificationPermission === 'granted' ? 'Notifications enabled' : 'Enable notifications'}
-        </button>
+        <div className="m18-notification-actions">
+          <button type="button" className="refresh-button" onClick={() => void enableNotifications()} title={notificationLabel}>
+            <Bell size={16} /> {notificationPermission === 'granted' ? 'Notifications enabled' : 'Enable notifications'}
+          </button>
+          <button type="button" className="refresh-button" onClick={sendTestNotification} disabled={notificationPermission !== 'granted'}>
+            <BellRing size={16} /> Test notification
+          </button>
+        </div>
       </div>
 
-      {notificationPermission === 'denied' && (
-        <div className="table-empty">
-          Notifications are blocked by your browser. Allow them in the site settings beside the localhost address.
-        </div>
-      )}
+      {notificationPermission === 'denied' && <div className="table-empty">Notifications are blocked. Allow them in your browser site settings.</div>}
+      {notificationPermission === 'unsupported' && <div className="table-empty">Desktop notifications are not supported by this browser.</div>}
+      {testNotice && <div className="m18-test-notice" role="status">{testNotice}</div>}
 
-      {notificationPermission === 'unsupported' && (
-        <div className="table-empty">
-          This browser does not support desktop notifications.
-        </div>
-      )}
-
-      {loading ? (
-        <div className="table-empty">Loading stored alerts…</div>
-      ) : !loaded ? (
-        <div className="table-empty">Alerts have not been requested yet.</div>
-      ) : records.length === 0 ? (
-        <div className="table-empty">
-          No alert records are currently stored. This is an empty result, not confirmation that air quality is safe.
-        </div>
-      ) : (
-        <div className="table-scroll">
-          <table className="observations-table">
-            <thead>
-              <tr>
-                <th>City</th>
-                <th>Severity</th>
-                <th>Alert</th>
-                <th>Pollutant</th>
-                <th>Recorded</th>
-                <th>Record ID</th>
-              </tr>
-            </thead>
-            <tbody>
-              {records.map((record, index) => {
-                const status = alertStatus(record)
-                return (
-                  <tr key={alertId(record, index)}>
-                    <td>{display(value(record, 'city'))}</td>
-                    <td><span className="m18-severity">{status}</span></td>
-                    <td>{alertDescription(record)}</td>
-                    <td>{display(value(record, 'pollutant'))}</td>
-                    <td>{recordedAt(record)}</td>
-                    <td>{display(record.record_id ?? value(record, 'alert_id'))}</td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
-        </div>
-      )}
+      {loading ? <div className="table-empty">Loading stored alerts…</div>
+        : !loaded ? <div className="table-empty">Alerts have not been requested yet.</div>
+          : records.length === 0 ? <div className="table-empty">No alert records found.</div>
+            : <div className="table-scroll">
+              <table className="observations-table">
+                <thead><tr><th>City</th><th>Project severity</th><th>Alert details</th><th>Recorded</th><th>Source / type</th></tr></thead>
+                <tbody>
+                  {records.map((record, index) => {
+                    const level = severity(record)
+                    return <tr key={alertId(record, index)}>
+                      <td>{display(value(record, 'city'))}</td>
+                      <td><span className={`m18-severity ${level.className}`}>{level.label}</span></td>
+                      <td>{alertDescription(record)}<div className="m18-window">{display(value(record, 'window_start'))} – {display(value(record, 'window_end'))}</div></td>
+                      <td>{recordedAt(record)}</td>
+                      <td><strong>{display(value(record, 'provider'))}</strong><div className="m18-window">{display(value(record, 'data_type'))}</div></td>
+                    </tr>
+                  })}
+                </tbody>
+              </table>
+            </div>}
 
       <div className="m18-pagination">
         <span>{loaded ? `Showing ${records.length ? offset + 1 : 0}–${offset + records.length} of ${total}` : 'No query yet'}</span>
@@ -283,17 +214,6 @@ export default function AlertsPage() {
       </div>
     </section>
 
-    <section className="m18-integrity-note">
-      <ShieldAlert size={18} />
-      <div>
-        <strong>Alert interpretation</strong>
-        <p>
-          Only events returned by the backend are shown. The configured threshold is a project alert setting,
-          not an official health-risk classification. An empty alert list does not mean the monitored cities have no pollution risk.
-        </p>
-      </div>
-    </section>
 
-    <footer className="page-footer">AirPulse Pakistan <span>·</span> M18 Alerts <span>·</span> Persisted events only</footer>
   </>
 }
