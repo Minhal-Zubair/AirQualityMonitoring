@@ -34,10 +34,11 @@ export type PdcResponse = {
   latest_run_id?: string | null
   note?: string
 }
-export type ComponentStatus = 'available' | 'unavailable' | 'unknown' | string
+export type ComponentStatus = 'available' | 'unavailable' | 'degraded' | 'unknown' | string
+export type SystemDetail = { status?: ComponentStatus; basis?: string; metrics?: Record<string, unknown> }
 export type SystemResponse = {
   components: Record<string, ComponentStatus>
-  details?: Record<string, { status?: string; basis?: string }>
+  details?: Record<string, SystemDetail>
   observed_at_utc?: string
   note?: string
 }

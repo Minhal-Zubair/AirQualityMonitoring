@@ -6,6 +6,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from backend.app.services.observability import pdc_snapshot, system_snapshot
 from backend.app.services.spark_telemetry import spark_telemetry_snapshot
+from backend.app.api.websocket import websocket_snapshot
 from backend.app.services.dashboard import DashboardService
 
 logger = logging.getLogger("airpulse.api")
@@ -87,5 +88,5 @@ def spark_telemetry():
 
 @router.get("/system")
 def system(request: Request):
-    """Return live API/database checks and explicit unknowns for unprobed services."""
-    return system_snapshot(request.app.state.repository)
+    """Return measured health for API, storage, streaming and live updates."""
+    return system_snapshot(request.app.state.repository, websocket_probe=websocket_snapshot)

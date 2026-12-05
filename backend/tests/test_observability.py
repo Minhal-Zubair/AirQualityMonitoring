@@ -41,12 +41,18 @@ class UnhealthyRepository:
         return False
 
 
-def test_system_snapshot_keeps_unprobed_services_unknown():
-    result = system_snapshot(HealthyRepository())
+def test_system_snapshot_uses_injected_live_probe_evidence():
+    result = system_snapshot(
+        HealthyRepository(),
+        kafka_probe=lambda: {"status": "available", "basis": "mock broker probe"},
+        spark_probe=lambda: {"status": "degraded", "basis": "mock Spark probe"},
+        websocket_probe=lambda: {"status": "available", "basis": "mock WebSocket tracker", "metrics": {"active_connections": 0}},
+    )
     assert result["components"]["api"] == "available"
     assert result["components"]["database"] == "available"
-    for name in ("kafka", "spark", "collector", "websocket"):
-        assert result["components"][name] == "unknown"
+    assert result["components"]["kafka"] == "available"
+    assert result["components"]["spark"] == "degraded"
+    assert result["components"]["websocket"] == "available"
 
 
 def test_system_snapshot_reports_database_failure():

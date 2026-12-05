@@ -59,12 +59,16 @@ def test_pdc_does_not_invent_benchmarks(tmp_path, monkeypatch):
     assert data["items"] == []
 
 
-def test_sources_and_system_are_explicit_about_unknowns(tmp_path):
+def test_sources_and_system_are_explicit_about_unknowns(tmp_path, monkeypatch):
+    from backend.app.services import observability
+    monkeypatch.setattr(observability, '_probe_kafka', lambda: {'status': 'unknown', 'basis': 'test probe'})
+    monkeypatch.setattr(observability, '_probe_spark', lambda: {'status': 'unknown', 'basis': 'test probe'})
     client = make_client(tmp_path)
     assert client.get("/api/v1/sources").json()["available"] is False
     system = client.get("/api/v1/system").json()["components"]
     assert system["kafka"] == "unknown"
     assert system["spark"] == "unknown"
+    assert system["websocket"] == "available"
 
 
 def test_openapi_is_available(tmp_path):
