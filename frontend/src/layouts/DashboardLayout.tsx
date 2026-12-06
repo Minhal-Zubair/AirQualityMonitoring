@@ -1,11 +1,12 @@
 import {
   Activity, Bell, ChartNoAxesCombined, Database, History,
-  LayoutDashboard, MapPinned, Wind, Gauge, HeartPulse,
+  LayoutDashboard, MapPinned, Wind, Gauge, HeartPulse, Info,
 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import type { DashboardPage } from '../App'
 import Brand from '../components/Brand'
 import StatusPill from '../components/StatusPill'
+import { useLiveUpdates } from '../contexts/LiveUpdatesContext'
 
 type Props = {
   children: ReactNode
@@ -14,7 +15,8 @@ type Props = {
 }
 
 const navItems = [
-  { label: 'Overview & Map', page: 'overview' as const, icon: LayoutDashboard },
+  { label: 'Overview', page: 'overview' as const, icon: LayoutDashboard },
+  { label: 'Observation Map', page: 'map' as const, icon: MapPinned },
   { label: 'City Monitoring', page: 'cities' as const, icon: MapPinned },
   { label: 'Air Quality Analytics', page: 'analytics' as const, icon: ChartNoAxesCombined },
   { label: 'Historical Trends', page: 'history' as const, icon: History },
@@ -22,10 +24,12 @@ const navItems = [
   { label: 'Data Sources', page: 'sources' as const, icon: Database },
   { label: 'PDC Performance', page: 'pdc' as const, icon: Gauge },
   { label: 'System Health', page: 'system' as const, icon: HeartPulse },
+  { label: 'About Project', page: 'about' as const, icon: Info },
 ]
 
 const pageTitles: Record<DashboardPage, string> = {
-  overview: 'Overview & Map',
+  overview: 'Overview',
+  map: 'Observation Map',
   cities: 'City Monitoring',
   analytics: 'Air Quality Analytics',
   history: 'Historical Trends',
@@ -33,9 +37,18 @@ const pageTitles: Record<DashboardPage, string> = {
   sources: 'Data Sources',
   pdc: 'PDC Performance',
   system: 'System Health',
+  about: 'About Project',
 }
 
 export default function DashboardLayout({ children, activePage, onNavigate }: Props) {
+  const { connectionStatus, databaseStatus } = useLiveUpdates()
+  const liveLabel = connectionStatus === 'connected'
+    ? databaseStatus === 'unavailable' ? 'WebSocket · database unavailable' : 'WebSocket connected'
+    : connectionStatus === 'connecting' ? 'Connecting to WebSocket' : 'Reconnecting · REST fallback'
+  const liveTone = connectionStatus === 'connected' && databaseStatus !== 'unavailable'
+    ? 'good'
+    : connectionStatus === 'reconnecting' || databaseStatus === 'unavailable' ? 'warning' : 'neutral'
+
   return (
     <div className="app-shell">
       <aside className="sidebar">
@@ -64,7 +77,7 @@ export default function DashboardLayout({ children, activePage, onNavigate }: Pr
           <div className="mobile-brand"><Brand /></div>
           <div className="breadcrumb">AIRPULSE <span>/</span> <strong>{pageTitles[activePage]}</strong></div>
           <div className="topbar-right">
-            <StatusPill label="Data status shown on each page" />
+            <StatusPill label={liveLabel} tone={liveTone} />
             <span className="topbar-project"><Wind size={15} /> PAKISTAN AIR QUALITY</span>
           </div>
         </header>

@@ -10,10 +10,19 @@ LOG_DIR="$ROOT/logs"
 
 mkdir -p "$PID_DIR" "$LOG_DIR"
 
+if [[ -z "${SPARK_LOCAL_IP:-}" ]]; then
+  SPARK_LOCAL_IP="$(hostname -I | awk '{print $1}')"
+  SPARK_LOCAL_IP="${SPARK_LOCAL_IP:-127.0.0.1}"
+  export SPARK_LOCAL_IP
+fi
+export AIRPULSE_SPARK_UI_HOST="${AIRPULSE_SPARK_UI_HOST:-$SPARK_LOCAL_IP}"
+
 if [[ ! -x "$PYTHON" ]]; then
   echo "ERROR: Python virtual environment not found: $PYTHON"
   exit 1
 fi
+export PYSPARK_PYTHON="$PYTHON"
+export PYSPARK_DRIVER_PYTHON="$PYTHON"
 
 if [[ ! -x "$ROOT/frontend/node_modules/.bin/vite" ]]; then
   echo "ERROR: Frontend dependencies missing. Run npm install in frontend first."
@@ -88,8 +97,9 @@ start_job "backend" '[u]vicorn backend.app.main:app' \
   "$PYTHON" -m uvicorn backend.app.main:app --host 0.0.0.0 --port 8000
 
 echo "===== Starting frontend ====="
-start_job "frontend" '[v]ite --host 0.0.0.0' \
-  "$ROOT/frontend/node_modules/.bin/vite" --host 0.0.0.0
+start_job "frontend" '[v]ite.*--host 0.0.0.0' \
+  bash -c 'cd "$1" && exec "$2" --host 0.0.0.0' _ \
+  "$ROOT/frontend" "$ROOT/frontend/node_modules/.bin/vite"
 
 echo
 echo "======================================"

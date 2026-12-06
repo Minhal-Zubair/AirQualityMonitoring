@@ -64,6 +64,10 @@ class SQLiteRepository:
             columns = self._records_columns(conn)
             if not columns:
                 return [], 0
+            if topic and "topic" not in columns:
+                raise sqlite3.OperationalError(
+                    "Records table does not support topic-filtered queries"
+                )
             clauses: list[str] = []
             params: list[Any] = []
             for field, value in (("topic", topic), ("city", city), ("pollutant", pollutant)):
@@ -90,18 +94,44 @@ class SQLiteRepository:
         with self.connect() as conn:
             return conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (table,)).fetchone() is not None
 
-    def record_count(self) -> int:
-        rows, count = self.fetch_records(limit=1)
+    def record_count(self, *, topic: str | None = None) -> int:
+        _, count = self.fetch_records(topic=topic, limit=1)
         return count
 
-    def distinct_values(self, field: str) -> list[str]:
+    def latest_stored_record(self, *, topic: str) -> dict[str, Any]:
+        """Return the most recently persisted record when storage timestamps exist."""
+        if not self.database_available():
+            return {}
+        with self.connect() as conn:
+            columns = self._records_columns(conn)
+            if not {"topic", "stored_at_utc"}.issubset(columns):
+                return {}
+            row = conn.execute(
+                "SELECT * FROM records WHERE topic=? ORDER BY stored_at_utc DESC LIMIT 1",
+                (topic,),
+            ).fetchone()
+            return self._decode(row) if row is not None else {}
+
+    def distinct_values(self, field: str, *, topic: str | None = None) -> list[str]:
         if not self.database_available():
             return []
         with self.connect() as conn:
             columns = self._records_columns(conn)
             if field not in columns:
                 return []
-            rows = conn.execute(f"SELECT DISTINCT {field} FROM records WHERE {field} IS NOT NULL ORDER BY {field}").fetchall()
+            if topic and "topic" not in columns:
+                raise sqlite3.OperationalError(
+                    "Records table does not support topic-filtered queries"
+                )
+            where = f" WHERE {field} IS NOT NULL"
+            params: tuple[str, ...] = ()
+            if topic:
+                where += " AND topic = ?"
+                params = (topic,)
+            rows = conn.execute(
+                f"SELECT DISTINCT {field} FROM records{where} ORDER BY {field}",
+                params,
+            ).fetchall()
             return [str(row[0]) for row in rows]
 
     @staticmethod

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import {
   Activity, AlertCircle, ArrowRight, CheckCircle2, CloudSun, Database,
-  FileStack, RefreshCw, Server, Workflow, Zap, Clock3, AlertTriangle,
+  FileStack, RefreshCw, Server, Workflow, Zap, Clock3,
 } from 'lucide-react'
 import StatusPill from '../components/StatusPill'
 import { api } from '../api/client'
@@ -111,16 +111,13 @@ export default function SourcesPage() {
       <article className="sources-status-card"><span className="sources-status-icon violet"><Server size={19} /></span><small>Source log table</small><strong>{result ? (available ? 'Available' : 'Not initialized') : '—'}</strong><p>{apiResponded ? 'Backend API responded' : 'Awaiting backend response'}</p></article>
     </section>
 
-    {result && !available && !error && <section className="sources-limitation">
-      <div className="sources-limitation-icon"><AlertTriangle size={23} /></div>
-      <div className="sources-limitation-copy"><span className="sources-kicker">COLLECTOR HAS NOT WRITTEN A LOG YET</span><h3>Source telemetry table is not initialized.</h3><p>{result.note || 'Start the updated collector or M11 persistence process. The table is created automatically; no historical cycles can be reconstructed.'}</p></div>
-      <div className="sources-limitation-state"><AlertCircle size={17} /><span>Awaiting first log</span></div>
-    </section>}
+    {result && !available && !error && <div className="table-empty sources-empty-state">
+      Collector source logging is not initialized. Start the collector or M11 persistence process to record completed cycles.
+    </div>}
 
-    {result && available && items.length === 0 && <section className="sources-limitation">
-      <div className="sources-limitation-icon"><Clock3 size={23} /></div>
-      <div className="sources-limitation-copy"><span className="sources-kicker">READY FOR TELEMETRY</span><h3>Source logging is initialized; no collection cycles have been recorded yet.</h3><p>Keep the updated collector running. The first completed cycle will appear here automatically.</p></div>
-    </section>}
+    {result && available && items.length === 0 && <div className="table-empty sources-empty-state">
+      Source logging is ready, but no collection cycles have been recorded yet.
+    </div>}
 
     <section className="panel sources-history-panel">
       <div className="panel-heading"><div><h2>Recent collection history</h2><p>Newest 50 persisted collection cycles · refreshed every 15 seconds</p></div><Activity size={20} /></div>

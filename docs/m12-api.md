@@ -5,12 +5,12 @@ Base prefix: `/api/v1`. Interactive OpenAPI documentation: `/docs`; machine-read
 | Endpoint | Purpose |
 |---|---|
 | `GET /health` | API/database availability and UTC timestamp |
-| `GET /overview` | Stored record count, available cities and pollutants |
-| `GET /cities` | Cities present in persisted records |
-| `GET /latest` | Latest persisted records; `city`, `pollutant`, `limit`, `offset` filters |
-| `GET /history` | Stored records filtered by ISO date-time `start`/`end`, city, pollutant, pagination |
-| `GET /map` | Only records containing valid stored latitude/longitude |
-| `GET /analytics` | Stored-record counts grouped by pollutant; not a fabricated AQI calculation |
+| `GET /overview` | Processed-observation count, cities/pollutants and latest stored observation timestamp |
+| `GET /cities` | Cities present in `air-quality-processed` observations |
+| `GET /latest` | Latest persisted records; `city`, `pollutant`, `topic`, `limit`, `offset` filters |
+| `GET /history` | Processed observations by default; optional `topic`, ISO date-time `start`/`end`, city, pollutant, pagination |
+| `GET /map` | Processed observations containing stored coordinates |
+| `GET /analytics` | Counts by pollutant in a bounded sample of `air-quality-processed` observations; not an AQI calculation |
 | `GET /alerts` | Rows from `air-quality-alerts` topic |
 | `GET /sources` | Explicit source-log availability; does not infer source health |
 | `GET /pdc` | Reports benchmark artifacts unavailable until measured M19 results exist |
@@ -19,6 +19,7 @@ Base prefix: `/api/v1`. Interactive OpenAPI documentation: `/docs`; machine-read
 ## Data contract and limitations
 - The repository opens SQLite in read-only mode and reads M11's `records` table (`topic`, `record_id`, `payload_json`, plus optional indexed columns).
 - JSON payload fields are returned alongside stored metadata. No record is generated when the database is empty or missing.
+- Overview counts, city/pollutant lists, history defaults, and map points exclude `air-quality-alerts`; alerts are queried separately by `/alerts`.
 - `limit` is 1–500; `offset` must be non-negative. Invalid values receive FastAPI 422 responses.
 - `start` later than `end` returns 422 with `INVALID_DATE_RANGE`.
 - The current M11 schema does not guarantee a source-log table, so `/sources` reports its absence rather than showing a healthy source.

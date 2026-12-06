@@ -194,18 +194,17 @@ def write_parquet_batch(df: DataFrame, parquet_root: str | Path,
     return str(target)
 
 
-def persist_batch(batch_df: DataFrame, batch_id: int, sqlite_path: str,
-                  parquet_path: str, query_name: str = QUERY_NAME) -> None:
+def persist_batch(spark: SparkSession, rows: list[dict[str, Any]], batch_id: int,
+                  sqlite_path: str, parquet_path: str,
+                  query_name: str = QUERY_NAME) -> None:
     """foreachBatch sink: deterministic Parquet output followed by SQLite commit."""
-    if batch_df.rdd.isEmpty():
+    if not rows:
         logger.info("M11 batch %s is empty", batch_id)
         return
     if batch_already_processed(sqlite_path, query_name, batch_id):
         logger.info("M11 batch %s already persisted; skipping retry", batch_id)
         return
 
-    rows = [row.asDict(recursive=True) for row in batch_df.collect()]
-    spark = batch_df.sparkSession
     parquet_df = spark.createDataFrame(rows, schema=PERSIST_SCHEMA)
     write_parquet_batch(parquet_df, parquet_path, batch_id)
     inserted = persist_sqlite_batch(sqlite_path, query_name, batch_id, rows)
@@ -223,13 +222,13 @@ def main() -> None:
 
     initialize_sqlite(args.sqlite_path)
     spark = (
-        SparkSession.builder.master("local[2]")
+        SparkSession.builder.master("local[1]")
         .appName("AirPulse-M11-Persistence")
         .config("spark.ui.enabled", "true")
         .config("spark.ui.port", "4042")
         .config("spark.port.maxRetries", "0")
-        .config("spark.driver.memory", "1g")
-        .config("spark.sql.shuffle.partitions", "2")
+        .config("spark.driver.memory", "512m")
+        .config("spark.sql.shuffle.partitions", "1")
         .config("spark.jars.packages", "org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.8")
         .getOrCreate()
     )
@@ -239,6 +238,7 @@ def main() -> None:
              .option("kafka.bootstrap.servers", BOOTSTRAP_SERVERS)
              .option("subscribe", INPUT_TOPICS)
              .option("startingOffsets", args.starting_offsets)
+             .option("maxOffsetsPerTrigger", "500")
              .option("failOnDataLoss", "false").load())
 
     normalized = kafka.select(
@@ -257,8 +257,7 @@ def main() -> None:
         if not records:
             logger.info("M11 batch %s had no persistable JSON messages", batch_id)
             return
-        prepared = spark.createDataFrame(records, schema=PERSIST_SCHEMA)
-        persist_batch(prepared, batch_id, args.sqlite_path, args.parquet_path)
+        persist_batch(spark, records, batch_id, args.sqlite_path, args.parquet_path)
 
     query = (normalized.writeStream.foreachBatch(handle_batch)
              .option("checkpointLocation", args.checkpoint_path)

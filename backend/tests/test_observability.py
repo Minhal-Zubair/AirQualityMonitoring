@@ -1,9 +1,11 @@
 from __future__ import annotations
 
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 
 from backend.app.services.observability import load_benchmark_summaries, pdc_snapshot, system_snapshot
+from backend.app.services import observability
 
 
 def test_loads_only_valid_m19_summary_artifacts(tmp_path: Path):
@@ -58,3 +60,38 @@ def test_system_snapshot_uses_injected_live_probe_evidence():
 def test_system_snapshot_reports_database_failure():
     result = system_snapshot(UnhealthyRepository())
     assert result["components"]["database"] == "unavailable"
+
+
+class CollectorRepository(HealthyRepository):
+    def __init__(self, latest_status: str, completed_at: str):
+        self.latest_status = latest_status
+        self.completed_at = completed_at
+
+    def source_logs(self, *, limit: int):
+        return ([{"status": self.latest_status, "completed_at_utc": self.completed_at}], {
+            "table_available": True,
+            "total_cycles": 4,
+            "successful_cycles": 3,
+            "partial_cycles": 0,
+            "failed_cycles": 1,
+            "records_collected": 10,
+            "kafka_acknowledged": 10,
+            "last_success_at_utc": self.completed_at if self.latest_status == "success" else None,
+        })
+
+
+def test_collector_status_uses_latest_cycle_not_lifetime_failures():
+    now = datetime(2026, 12, 6, 10, 0, tzinfo=timezone.utc)
+    repository = CollectorRepository("success", "2026-12-06T09:59:00Z")
+    result = observability._probe_collector(repository, now)
+    assert result["status"] == "available"
+    assert result["metrics"]["failed_cycles"] == 1
+    assert result["metrics"]["latest_cycle_status"] == "success"
+
+
+def test_collector_status_is_degraded_when_latest_cycle_is_stale():
+    now = datetime(2026, 12, 6, 10, 0, tzinfo=timezone.utc)
+    repository = CollectorRepository("success", "2026-12-06T09:44:00Z")
+    result = observability._probe_collector(repository, now)
+    assert result["status"] == "degraded"
+    assert result["metrics"]["latest_cycle_age_seconds"] == 960

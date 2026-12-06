@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import ast
 import json
+import os
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -11,6 +12,8 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[3]
 TELEMETRY_DIR = ROOT / "data" / "telemetry"
+TELEMETRY_STALE_AFTER_SECONDS = 30
+PROGRESS_STALE_AFTER_SECONDS = 30
 APPS = (
     {"key": "m8", "name": "M8 Kafka validation", "port": 4040},
     {"key": "m10", "name": "M10 event-time windows", "port": 4041},
@@ -53,10 +56,27 @@ def _read_progress(key: str) -> dict[str, Any] | None:
         return None
 
 
-def _spark_app(port: int) -> dict[str, Any]:
-    base = f"http://127.0.0.1:{port}"
+def _parse_time(value: Any) -> datetime | None:
+    if not value:
+        return None
     try:
-        apps = _get_json(f"{base}/api/v1/applications")
+        parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        return parsed.replace(tzinfo=timezone.utc) if parsed.tzinfo is None else parsed.astimezone(timezone.utc)
+    except (TypeError, ValueError):
+        return None
+
+
+def _spark_app(port: int) -> dict[str, Any]:
+    host = (
+        os.getenv("AIRPULSE_SPARK_UI_HOST")
+        or os.getenv("SPARK_LOCAL_IP")
+        or "127.0.0.1"
+    ).strip()
+    if ":" in host and not host.startswith("["):
+        host = f"[{host}]"
+    base = f"http://{host}:{port}"
+    try:
+        apps = _get_json(f"{base}/api/v1/applications?status=running")
         if not isinstance(apps, list) or not apps:
             return {"available": True, "active": False, "note": "Spark UI is reachable; no active application is listed."}
         app = apps[0]
@@ -95,29 +115,70 @@ def _spark_app(port: int) -> dict[str, Any]:
         return {"available": False, "active": False, "note": f"Spark UI not reachable on port {port}: {type(exc).__name__}"}
 
 
-def _batch(progress: dict[str, Any] | None) -> dict[str, Any]:
+def _batch(progress: dict[str, Any] | None, now: datetime | None = None) -> dict[str, Any]:
     if not progress:
         return {"available": False, "note": "No query progress snapshot has been written yet."}
+
+    observed_at = _parse_time(progress.get("observed_at_utc"))
+    if observed_at is None:
+        return {
+            "available": False,
+            "stale": True,
+            "last_batch_id": progress.get("batchId"),
+            "last_batch_timestamp": progress.get("timestamp"),
+            "note": "Query snapshot has no valid capture time; current Spark state cannot be verified.",
+        }
+
+    observed = now or datetime.now(timezone.utc)
+    heartbeat_age = max(0, int((observed - observed_at).total_seconds()))
+    if heartbeat_age > TELEMETRY_STALE_AFTER_SECONDS:
+        return {
+            "available": False,
+            "stale": True,
+            "last_batch_id": progress.get("batchId"),
+            "last_batch_timestamp": progress.get("timestamp"),
+            "last_observed_at_utc": observed_at.isoformat(),
+            "age_seconds": heartbeat_age,
+            "note": f"Spark query snapshot is stale ({heartbeat_age} seconds old); current query state is unavailable.",
+        }
+
+    batch_at = _parse_time(progress.get("timestamp"))
+    batch_age = max(0, int((observed - batch_at).total_seconds())) if batch_at else None
+    batch_fresh = batch_age is not None and batch_age <= PROGRESS_STALE_AFTER_SECONDS
     duration = progress.get("durationMs") or {}
-    return {
+    result = {
         "available": True,
+        "stale": False,
+        "batch_fresh": batch_fresh,
         "query_id": progress.get("id"),
         "run_id": progress.get("runId"),
         "name": progress.get("name"),
         "batch_id": progress.get("batchId"),
         "timestamp": progress.get("timestamp"),
-        "input_rows_per_second": progress.get("inputRowsPerSecond"),
-        "processed_rows_per_second": progress.get("processedRowsPerSecond"),
-        "num_input_rows": progress.get("numInputRows"),
-        "trigger_execution_ms": duration.get("triggerExecution"),
-        "add_batch_ms": duration.get("addBatch"),
-        "latest_offset_ms": duration.get("latestOffset"),
+        "last_observed_at_utc": observed_at.isoformat(),
+        "age_seconds": heartbeat_age,
+        "batch_age_seconds": batch_age,
         "event_time": progress.get("eventTime"),
         "state_operators": progress.get("stateOperators"),
         "sources": progress.get("sources"),
         "sinks": progress.get("sink"),
-        "observed_at_utc": progress.get("observed_at_utc"),
     }
+    if batch_fresh:
+        result.update({
+            "input_rows_per_second": progress.get("inputRowsPerSecond"),
+            "processed_rows_per_second": progress.get("processedRowsPerSecond"),
+            "num_input_rows": progress.get("numInputRows"),
+            "trigger_execution_ms": duration.get("triggerExecution"),
+            "add_batch_ms": duration.get("addBatch"),
+            "latest_offset_ms": duration.get("latestOffset"),
+        })
+    else:
+        result["note"] = (
+            f"Query heartbeat is current; the last micro-batch is "
+            f"{batch_age if batch_age is not None else 'undated'} seconds old, "
+            "so its rates are not shown as current."
+        )
+    return result
 
 
 def spark_telemetry_snapshot() -> dict[str, Any]:
@@ -125,14 +186,18 @@ def spark_telemetry_snapshot() -> dict[str, Any]:
     for config in APPS:
         ui = _spark_app(config["port"])
         progress = _read_progress(config["key"])
+        streaming = _batch(progress)
+        query_status = (progress or {}).get("query_status", "unknown")
+        if streaming.get("stale"):
+            query_status = "stale"
         items.append({
             **config,
             "ui": ui,
-            "streaming": _batch(progress),
-            "query_status": (progress or {}).get("query_status", "unknown"),
+            "streaming": streaming,
+            "query_status": query_status,
         })
     return {
         "observed_at_utc": datetime.now(timezone.utc).isoformat(),
         "items": items,
-        "note": "Spark UI counters and Structured Streaming progress are live process telemetry; missing values are not replaced with zero.",
+        "note": "Spark query snapshots expire after 30 seconds without a poller heartbeat. Batch rates are shown only while the last batch is fresh.",
     }

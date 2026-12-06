@@ -11,6 +11,11 @@
 .overview-side>svg,.latest-heading>svg{color:#169a83}
 .plain-status{font-size:10px;color:#738196;text-align:right;max-width:58%;overflow-wrap:anywhere}
 .api-address{display:block;margin-top:12px;font-size:9px;color:#9aa5b2;overflow-wrap:anywhere}
+.overview-probe-meta{display:grid;gap:6px;margin-top:12px;color:#8492a3;font-size:9px;line-height:1.45}
+.overview-probe-meta strong{margin-right:5px;color:#65778b;font-weight:700}
+.overview-probe-meta code{font:inherit;overflow-wrap:anywhere}
+.overview-status-card .service-check-row{gap:14px}
+.overview-status-card .service-check-row .status-pill{flex:0 0 auto}
 .refresh-button{display:inline-flex;align-items:center;gap:7px;border:1px solid #dfe8ee;background:#fff;color:#287969;border-radius:8px;padding:9px 11px;font-size:10px;font-weight:600;cursor:pointer;margin-top:14px}
 .refresh-button:hover{background:#f2faf8}
 .notice-error{background:#fff7f5;border-color:#f2dfda}

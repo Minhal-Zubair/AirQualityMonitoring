@@ -89,6 +89,8 @@ export default function SystemHealthPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const refresh = useCallback(async (signal?: AbortSignal) => {
+    setLoading(true)
+    setError(null)
     try {
       const result = await observabilityApi.system(signal)
       setSnapshot(result)
@@ -102,14 +104,30 @@ export default function SystemHealthPage() {
   useEffect(() => {
     const controller = new AbortController()
     void refresh(controller.signal)
-    const timer = window.setInterval(() => void refresh(), 15000)
+    const timer = window.setInterval(() => void refresh(controller.signal), 15000)
     return () => { controller.abort(); window.clearInterval(timer) }
   }, [refresh])
+
+  const statuses = Object.values(snapshot?.components || {})
+  const hasServiceIssue = statuses.some((status) => status === 'unavailable' || status === 'degraded')
+  const hasUnknown = statuses.length === 0 || statuses.some((status) => status === 'unknown')
+  const snapshotLabel = error
+    ? 'Health API issue'
+    : loading
+      ? 'Checking services'
+      : !snapshot
+        ? 'No health evidence'
+        : hasServiceIssue
+          ? 'Service issue detected'
+          : hasUnknown
+            ? 'Some checks unknown'
+            : 'All checks available'
+  const snapshotTone = error || hasServiceIssue ? 'warning' : loading || !snapshot || hasUnknown ? 'neutral' : 'good'
 
   return <>
     <section className="page-heading">
       <div><div className="eyebrow">PLATFORM OBSERVABILITY</div><h1>System health</h1><p className="page-subtitle">Live service checks with supporting evidence.</p></div>
-      <div className="heading-meta"><StatusPill label={error ? 'Health API issue' : loading ? 'Checking services' : 'Health snapshot loaded'} tone={error ? 'warning' : snapshot ? 'good' : 'neutral'} /><span>Module 20 · System Health</span></div>
+      <div className="heading-meta"><StatusPill label={snapshotLabel} tone={snapshotTone} /><span>Module 20 · System Health</span></div>
     </section>
     {error && <section className="notice-panel notice-error" role="alert"><div><strong>System health could not be refreshed</strong><p>{error}</p></div></section>}
     <section className="m20-toolbar m20-health-toolbar">

@@ -106,14 +106,19 @@ def _probe_collector(repository: Any, now: datetime) -> dict[str, Any]:
     if not callable(method):
         return {"status": "unknown", "basis": "Repository does not expose persisted collector source logs."}
     try:
-        _items, summary = method(limit=1)
+        items, summary = method(limit=1)
     except Exception as exc:
         return {"status": "unknown", "basis": f"Collector log probe failed ({type(exc).__name__})."}
     if not summary.get("table_available"):
         return {"status": "unknown", "basis": "SQLite source_logs table is not available; collector activity cannot be verified."}
+    latest = items[0] if items else None
     last_success = summary.get("last_success_at_utc")
     last_dt = _parse_time(last_success)
     age_seconds = max(0, int((now - last_dt).total_seconds())) if last_dt else None
+    latest_completed = latest.get("completed_at_utc") if latest else None
+    latest_dt = _parse_time(latest_completed)
+    latest_age_seconds = max(0, int((now - latest_dt).total_seconds())) if latest_dt else None
+    latest_status = latest.get("status") if latest else None
     metrics = {
         "total_cycles": summary.get("total_cycles", 0),
         "successful_cycles": summary.get("successful_cycles", 0),
@@ -123,19 +128,25 @@ def _probe_collector(repository: Any, now: datetime) -> dict[str, Any]:
         "kafka_acknowledged": summary.get("kafka_acknowledged", 0),
         "last_success_at_utc": last_success,
         "last_success_age_seconds": age_seconds,
+        "latest_cycle_status": latest_status,
+        "latest_cycle_completed_at_utc": latest_completed,
+        "latest_cycle_age_seconds": latest_age_seconds,
     }
-    if last_dt is None:
-        status = "unavailable" if summary.get("failed_cycles", 0) else "unknown"
-        basis = "Collector logs exist, but no successful cycle timestamp is recorded."
-    elif age_seconds is not None and age_seconds > 900:
+    if latest_dt is None:
+        status = "unknown"
+        basis = "Collector logs exist, but the latest cycle has no valid completion timestamp."
+    elif latest_age_seconds is not None and latest_age_seconds > 900:
         status = "degraded"
-        basis = "A successful collector cycle exists, but its last success is older than 15 minutes."
-    elif summary.get("failed_cycles", 0) or summary.get("partial_cycles", 0):
+        basis = "The latest collector cycle is older than 15 minutes."
+    elif latest_status in {"failed", "partial"}:
         status = "degraded"
-        basis = "Recent collector success is recorded, but the log history also contains failed or partial cycles."
-    else:
+        basis = f"The latest collector cycle completed with status '{latest_status}'."
+    elif latest_status == "success":
         status = "available"
-        basis = "SQLite source_logs records a successful collector cycle within the last 15 minutes."
+        basis = "The latest collector cycle succeeded within the last 15 minutes."
+    else:
+        status = "unknown"
+        basis = "The latest collector cycle has an unrecognized status."
     return {"status": status, "basis": basis, "metrics": metrics}
 
 
@@ -147,11 +158,17 @@ def _probe_spark() -> dict[str, Any]:
         return {"status": "unknown", "basis": f"Spark telemetry probe failed ({type(exc).__name__})."}
     if not items:
         return {"status": "unknown", "basis": "No M8/M10/M11 Spark telemetry entries were returned."}
-    active = [item for item in items if item.get("ui", {}).get("available") and item.get("ui", {}).get("active")]
+    active = [
+        item for item in items
+        if (item.get("ui", {}).get("available") and item.get("ui", {}).get("active"))
+        or (item.get("streaming", {}).get("available") and item.get("query_status") == "active")
+    ]
     reachable = [item for item in items if item.get("ui", {}).get("available")]
+    fresh_progress = [item for item in items if item.get("streaming", {}).get("available")]
     metrics = {
         "applications_active": len(active),
         "applications_reachable": len(reachable),
+        "streaming_progress_fresh": len(fresh_progress),
         "applications_checked": len(items),
         "applications": [
             {
@@ -161,16 +178,17 @@ def _probe_spark() -> dict[str, Any]:
                 "active": bool(item.get("ui", {}).get("active")),
                 "query_status": item.get("query_status", "unknown"),
                 "streaming_progress_available": bool(item.get("streaming", {}).get("available")),
+                "streaming_progress_stale": bool(item.get("streaming", {}).get("stale")),
             }
             for item in items
         ],
     }
-    if len(active) == len(items):
+    if len(active) == len(items) and len(reachable) == len(items):
         status = "available"
-        basis = "All configured M8/M10/M11 Spark UIs report a reachable active application."
+        basis = "All configured M8/M10/M11 Spark applications are active and their UIs are reachable."
     elif active:
         status = "degraded"
-        basis = "Some configured Spark applications are active, while others are stopped or unreachable."
+        basis = "Live query or UI evidence exists, but at least one configured Spark UI or application is unavailable."
     elif reachable:
         status = "degraded"
         basis = "Spark UI endpoints respond, but no active application is reported."

@@ -5,6 +5,11 @@ export type OverviewResponse = {
   record_count: number
   cities: string[]
   pollutants: string[]
+  latest_observation_at_utc?: string | null
+  latest_fetched_at_utc?: string | null
+  latest_persisted_at_utc?: string | null
+  latest_provider?: string | null
+  latest_data_type?: string | null
   data_source?: string
   note?: string | null
 }
@@ -44,6 +49,8 @@ export type ApiRecord = Record<string, unknown> & {
   unit?: string
   event_time?: string
   timestamp?: string
+  ingested_at_utc?: string
+  stored_at_utc?: string
   record_id?: string
   source_type?: string
   data_type?: string
@@ -124,14 +131,15 @@ export const api = {
   system: (signal?: AbortSignal) => get<SystemResponse>('/system', signal),
   overview: (signal?: AbortSignal) => get<OverviewResponse>('/overview', signal),
   cities: (signal?: AbortSignal) => get<{ items: { name: string }[]; count: number }>('/cities', signal),
-  latest: (city: string, pollutant: string, signal?: AbortSignal, limit = 12) => {
+  latest: (city: string, pollutant: string, signal?: AbortSignal, limit = 12, topic?: string) => {
     const params = new URLSearchParams({ limit: String(limit), offset: '0' })
     if (city) params.set('city', city)
     if (pollutant) params.set('pollutant', pollutant)
+    if (topic) params.set('topic', topic)
     return get<ListResponse<ApiRecord>>(`/latest?${params.toString()}`, signal)
   },
   cityLatest: (city: string, signal?: AbortSignal) => {
-    const params = new URLSearchParams({ limit: '1', offset: '0', city })
+    const params = new URLSearchParams({ limit: '1', offset: '0', city, topic: 'air-quality-processed' })
     return get<ListResponse<ApiRecord>>(`/latest?${params.toString()}`, signal)
   },
   map: (signal?: AbortSignal) => get<ListResponse<MapPoint>>('/map?limit=500', signal),
@@ -142,6 +150,7 @@ export const api = {
     if (filters.pollutant) params.set('pollutant', filters.pollutant)
     if (filters.start) params.set('start', `${filters.start}T00:00:00`)
     if (filters.end) params.set('end', `${filters.end}T23:59:59`)
+    params.set('topic', 'air-quality-processed')
     return get<ListResponse<ApiRecord>>(`/history?${params.toString()}`, signal)
   },
   alerts: (offset = 0, limit = 25, signal?: AbortSignal) => {
@@ -153,4 +162,11 @@ export const api = {
 
 export function getApiBase() {
   return API_BASE
+}
+
+export function getWebSocketUrl() {
+  const apiUrl = new URL(API_BASE, window.location.origin)
+  const url = new URL('/ws/v1/stream', apiUrl)
+  url.protocol = url.protocol === 'https:' ? 'wss:' : 'ws:'
+  return url.toString()
 }

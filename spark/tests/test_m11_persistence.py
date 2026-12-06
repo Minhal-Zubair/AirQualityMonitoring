@@ -7,7 +7,7 @@ from pathlib import Path
 
 from spark.jobs.m11_persistence import (
     normalize_payload, initialize_sqlite, persist_sqlite_batch,
-    batch_already_processed, write_parquet_batch,
+    batch_already_processed, persist_batch, write_parquet_batch,
 )
 from pyspark.sql import SparkSession
 
@@ -15,10 +15,11 @@ from pyspark.sql import SparkSession
 class TestM11Persistence(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.spark = (SparkSession.builder.master("local[2]")
+        cls.spark = (SparkSession.builder.master("local[1]")
                      .appName("AirPulse-M11-Tests")
                      .config("spark.ui.enabled", "false")
-                     .config("spark.sql.shuffle.partitions", "2")
+                     .config("spark.driver.memory", "512m")
+                     .config("spark.sql.shuffle.partitions", "1")
                      .getOrCreate())
         cls.spark.sparkContext.setLogLevel("ERROR")
 
@@ -90,6 +91,24 @@ class TestM11Persistence(unittest.TestCase):
             readback = self.spark.read.parquet(str(target))
             self.assertEqual(readback.count(), 1)
             self.assertEqual(readback.first()["record_id"], "r1")
+
+    def test_persist_batch_writes_rows_once_to_sqlite_and_parquet(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            db = Path(tmp) / "airpulse.db"
+            parquet = Path(tmp) / "parquet"
+            rows = [self.sample()]
+
+            persist_batch(self.spark, rows, 9, str(db), str(parquet))
+            persist_batch(self.spark, rows, 9, str(db), str(parquet))
+
+            with sqlite3.connect(db) as conn:
+                self.assertEqual(conn.execute("SELECT COUNT(*) FROM records").fetchone()[0], 1)
+                self.assertEqual(
+                    conn.execute("SELECT row_count FROM processed_batches WHERE batch_id=9").fetchone()[0],
+                    1,
+                )
+            target = parquet / "batch_id=9"
+            self.assertTrue((target / "_SUCCESS").exists())
 
 
 if __name__ == "__main__":

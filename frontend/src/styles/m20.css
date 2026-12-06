@@ -26,9 +26,6 @@
 .m20-meta-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:17px}
 .m20-meta-grid>div{display:grid;gap:5px;min-width:0}
 .m20-meta-grid strong{font-size:11px;color:#43566b;overflow-wrap:anywhere}
-.m20-limitations{margin-top:18px;padding-top:15px;border-top:1px solid #edf1f5}
-.m20-limitations>strong{font-size:11px;color:#4c6075}
-.m20-limitations ul{margin:8px 0 0;padding-left:18px;color:#7e8c9d;font-size:10px;line-height:1.7}
 .m20-empty{display:grid;justify-items:center;text-align:center;gap:10px;padding:35px 20px;color:#8492a3}
 .m20-empty h2{font:700 15px Manrope,sans-serif;color:#30445a}
 .m20-empty p{max-width:540px;font-size:11px;line-height:1.6}
@@ -165,4 +162,44 @@
   .m20-health-card .m20-metric-records{grid-template-columns:minmax(0,1fr)}
   .m20-health-card .m20-metric-record,.m20-health-card .m20-metric-nested{grid-template-columns:repeat(2,minmax(0,1fr))}
   .m20-legend{flex-direction:column;gap:3px}
+}
+
+.live-map-page .map-panel{padding:22px}
+.side-nav{overflow-y:auto;min-height:0}
+.live-map-page .leaflet-frame,.live-map-page .map-state{height:min(68vh,620px);min-height:390px}
+.about-project-hero{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:26px;align-items:center;margin-bottom:17px;padding:27px 30px;border:1px solid #d6e9e5;border-radius:17px;background:linear-gradient(115deg,#102b40,#145d5a);color:#fff;box-shadow:var(--shadow)}
+.about-project-hero .section-kicker{color:#5ce0c0}
+.about-project-hero h2{max-width:720px;margin:12px 0;font:800 24px/1.2 Manrope,sans-serif;letter-spacing:-.6px;color:#fff}
+.about-project-hero p{max-width:760px;color:#c3d9df;font-size:12px;line-height:1.75}
+.about-project-stack{display:grid;gap:8px}
+.about-project-stack span{display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid #ffffff24;border-radius:9px;background:#ffffff0b;color:#e0f0ef;font-size:11px;font-weight:650}
+.about-project-stack svg{color:#64e0c0;flex:none}
+.about-project-section{margin-bottom:20px}
+.about-project-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:20px 0 0;padding:0;list-style:none}
+.about-project-flow li{display:flex;align-items:flex-start;gap:10px;min-width:0;padding:13px;border:1px solid #e8eef2;border-radius:10px;background:#fbfcfd}
+.about-project-flow li>span{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:8px;background:#e6f7f2;color:#138c77;font-size:11px;font-weight:800}
+.about-project-flow h3,.about-project-concept-grid h3{margin:2px 0 6px;font:750 12px Manrope,sans-serif;color:#31465a}
+.about-project-flow p,.about-project-concept-grid p{font-size:10px;line-height:1.65;color:#78889a}
+.about-project-concepts{margin:20px 0}
+.about-project-concept-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.about-project-concept-grid .panel{padding:15px 16px}
+.about-project-concept-grid .panel>strong,.about-project-concept-grid .panel>small{display:block;margin-top:10px;font-size:10px;line-height:1.55;color:#18816f}
+.about-project-concept-grid .panel>small{margin-top:4px;color:#8391a1}
+.m20-concept-section{margin:19px 0}
+.m20-concept-section .about-project-concept-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.m20-concept-section .about-project-concept-grid .panel{min-width:0}
+@media(max-width:1100px){
+  .about-project-flow{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .m20-concept-section .about-project-concept-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .about-project-hero{grid-template-columns:1fr;padding:22px}
+  .about-project-stack{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about-project-flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about-project-concept-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .live-map-page .map-panel{padding:15px}
+  .live-map-page .leaflet-frame,.live-map-page .map-state{height:52vh;min-height:300px}
+  .about-project-stack,.about-project-flow,.about-project-concept-grid,.m20-concept-section .about-project-concept-grid{grid-template-columns:1fr}
 }

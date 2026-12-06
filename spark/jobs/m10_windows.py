@@ -309,13 +309,13 @@ def main() -> None:
     thresholds = parse_thresholds(args.thresholds_json)
 
     spark = (
-        SparkSession.builder.master("local[2]")
+        SparkSession.builder.master("local[1]")
         .appName("AirPulse-M10-Event-Time-Windows")
         .config("spark.ui.enabled", "true")
         .config("spark.ui.port", "4041")
         .config("spark.port.maxRetries", "0")
-        .config("spark.driver.memory", "1g")
-        .config("spark.sql.shuffle.partitions", "2")
+        .config("spark.driver.memory", "512m")
+        .config("spark.sql.shuffle.partitions", "1")
         .config(
             "spark.jars.packages",
             "org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.8",
@@ -334,6 +334,7 @@ def main() -> None:
         .option("kafka.bootstrap.servers", BOOTSTRAP_SERVERS)
         .option("subscribe", INPUT_TOPIC)
         .option("startingOffsets", args.starting_offsets)
+        .option("maxOffsetsPerTrigger", "500")
         .option("failOnDataLoss", "false")
         .load()
     )

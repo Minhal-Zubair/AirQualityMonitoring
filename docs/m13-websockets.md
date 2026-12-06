@@ -50,3 +50,9 @@ Status changes report whether the database is available. Send `ping` to receive 
 - The stream uses SQLite `rowid` as its per-connection cursor; the M11 `records` table must remain a normal SQLite rowid table.
 - This is a single-process polling implementation suitable for the project MVP. Multi-worker fan-out/message brokers are outside M13 scope.
 - If the DB file or `records` table is unavailable, the socket reports `database: unavailable`; it does not fabricate updates.
+
+## Frontend integration
+
+The React app opens one shared WebSocket connection to `/ws/v1/stream`. The initial REST requests on each page provide the current snapshot because the socket intentionally does not replay existing rows. When a `record` message arrives, the active Overview, City Monitoring, Analytics, Historical Trends, or Live Map page refreshes its REST data; bursts are coalesced rather than issuing one request per message.
+
+The client sends the documented JSON `ping`, reconnects with bounded exponential backoff, and displays its connection state in the dashboard header. While disconnected, it refreshes the active page through REST every 30 seconds; reconnection also triggers a refresh to catch records written during the outage. WebSocket delivery therefore improves update latency, while REST remains the source of truth and fallback.

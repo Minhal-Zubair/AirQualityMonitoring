@@ -77,3 +77,24 @@ def test_websocket_reports_missing_database(monkeypatch: pytest.MonkeyPatch, tmp
             message = websocket.receive_json()
             assert message["type"] == "connected"
             assert message["database"] == "unavailable"
+
+
+def test_websocket_streams_newly_persisted_record(database: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("AIRPULSE_DB_PATH", str(database))
+    app = FastAPI()
+    app.include_router(router)
+    with TestClient(app) as client:
+        with client.websocket_connect("/ws/v1/stream") as websocket:
+            connected = websocket.receive_json()
+            assert connected["type"] == "connected"
+
+            with sqlite3.connect(database) as connection:
+                connection.execute(
+                    "INSERT INTO records VALUES (?, ?, ?, ?, ?, ?, ?)",
+                    ("air-quality-processed", "r-002", json.dumps({"value": 12}), "Karachi", "pm10", "b-2", "2026-12-06T09:00:00Z"),
+                )
+
+            message = websocket.receive_json()
+            assert message["type"] == "record"
+            assert message["record"]["record_id"] == "r-002"
+            assert message["record"]["payload"] == {"value": 12}

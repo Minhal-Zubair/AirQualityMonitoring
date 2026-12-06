@@ -43,10 +43,11 @@ class TestM10Windows(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.spark = (
-            SparkSession.builder.master("local[2]")
+            SparkSession.builder.master("local[1]")
             .appName("AirPulse-M10-Tests")
             .config("spark.ui.enabled", "false")
-            .config("spark.sql.shuffle.partitions", "2")
+            .config("spark.driver.memory", "512m")
+            .config("spark.sql.shuffle.partitions", "1")
             .getOrCreate()
         )
         cls.spark.sparkContext.setLogLevel("ERROR")

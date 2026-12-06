@@ -3,6 +3,7 @@ import { Download, History, RefreshCw } from 'lucide-react'
 import MetricCard from '../components/MetricCard'
 import StatusPill from '../components/StatusPill'
 import { api } from '../api/client'
+import { useLiveUpdates } from '../contexts/LiveUpdatesContext'
 import type { ApiRecord } from '../api/client'
 
 const PAGE_SIZE = 25
@@ -37,6 +38,7 @@ function exportCsv(records: ApiRecord[]) {
 }
 
 export default function HistoryPage() {
+  const { revision } = useLiveUpdates()
   const [cities, setCities] = useState<string[]>([])
   const [pollutants, setPollutants] = useState<string[]>([])
   const [city, setCity] = useState('')
@@ -84,6 +86,10 @@ export default function HistoryPage() {
   useEffect(() => {
     void load(0)
   }, [])
+
+  useEffect(() => {
+    if (revision > 0 && loaded) void load(offset)
+  }, [revision])
 
   // Refresh records using the interval selected by the user.
   useEffect(() => {

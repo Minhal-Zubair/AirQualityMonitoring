@@ -3,6 +3,7 @@ import { Activity, MapPin, RefreshCw, Wind } from 'lucide-react'
 import MetricCard from '../components/MetricCard'
 import StatusPill from '../components/StatusPill'
 import { api } from '../api/client'
+import { useLiveUpdates } from '../contexts/LiveUpdatesContext'
 import type { ApiRecord } from '../api/client'
 
 type CitySummary = { name: string; records: number; latest: ApiRecord | null; error?: string }
@@ -23,6 +24,7 @@ function timeOf(record: ApiRecord | null): string {
 }
 
 export default function CityMonitoringPage() {
+  const { revision } = useLiveUpdates()
   const [cities, setCities] = useState<CitySummary[]>([])
   const [selectedCity, setSelectedCity] = useState('')
   const [records, setRecords] = useState<ApiRecord[]>([])
@@ -31,6 +33,7 @@ export default function CityMonitoringPage() {
   const [detailLoading, setDetailLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [detailError, setDetailError] = useState<string | null>(null)
+  const [refreshKey, setRefreshKey] = useState(0)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -58,7 +61,7 @@ export default function CityMonitoringPage() {
       })
       .finally(() => { if (active) setLoading(false) })
     return () => { active = false; controller.abort() }
-  }, [])
+  }, [refreshKey, revision])
 
   useEffect(() => {
     if (!selectedCity) { setRecords([]); setTotal(0); return }
@@ -66,7 +69,7 @@ export default function CityMonitoringPage() {
     let active = true
     setDetailLoading(true)
     setDetailError(null)
-    api.latest(selectedCity, '', controller.signal, 12)
+    api.latest(selectedCity, '', controller.signal, 12, 'air-quality-processed')
       .then((result) => {
         if (!active) return
         setRecords(result.items || [])
@@ -79,7 +82,7 @@ export default function CityMonitoringPage() {
       })
       .finally(() => { if (active) setDetailLoading(false) })
     return () => { active = false; controller.abort() }
-  }, [selectedCity])
+  }, [selectedCity, refreshKey, revision])
 
   const selected = useMemo(() => cities.find((city) => city.name === selectedCity) || null, [cities, selectedCity])
   const pollutantCount = useMemo(() => new Set(records.map((record) => record.pollutant).filter(Boolean)).size, [records])
@@ -92,7 +95,7 @@ export default function CityMonitoringPage() {
       </section>
       {error && <section className="notice-panel notice-error" role="alert"><div><strong>Could not load cities</strong><p>{error}. Confirm that the M12 FastAPI service is running.</p></div></section>}
       <section className="metric-grid" aria-label="City monitoring summary">
-        <MetricCard label="Cities in stored records" value={loading ? '…' : String(cities.length)} detail="Distinct city names returned by API" icon="⌖" />
+        <MetricCard label="Cities with observations" value={loading ? '…' : String(cities.length)} detail="Distinct city names returned by API" icon="⌖" />
         <MetricCard label="Selected city records" value={detailLoading ? '…' : total.toLocaleString()} detail="Total reported by latest endpoint" icon="◷" />
         <MetricCard label="Pollutants in latest sample" value={detailLoading ? '…' : String(pollutantCount)} detail="Distinct labels in displayed records" icon="◈" />
         <MetricCard label="Latest observation" value={selected?.latest ? 'Available' : '—'} detail={selected ? timeOf(selected.latest) : 'Select a city with records'} icon="◎" />
@@ -105,7 +108,7 @@ export default function CityMonitoringPage() {
               {cities.map((city) => (
                 <button type="button" key={city.name} className={`m16-city-card ${selectedCity === city.name ? 'selected' : ''}`} onClick={() => setSelectedCity(city.name)}>
                   <span className="m16-city-card-top"><strong>{city.name}</strong><MapPin size={15} /></span>
-                  <span className="m16-city-count">{city.records.toLocaleString()} stored records</span>
+                  <span className="m16-city-count">{city.records.toLocaleString()} observations</span>
                   <span className="m16-city-time">{city.latest ? timeOf(city.latest) : city.error ? 'Summary unavailable' : 'No latest record'}</span>
                 </button>
               ))}
@@ -121,7 +124,7 @@ export default function CityMonitoringPage() {
             </tbody></table></div>
           )}
           <p className="m16-note"><Wind size={13} /> A blank data type means the API record did not provide that field; it is not inferred.</p>
-          <button className="refresh-button" type="button" onClick={() => window.location.reload()}><RefreshCw size={14} /> Refresh city data</button>
+          <button className="refresh-button" type="button" onClick={() => setRefreshKey((key) => key + 1)} disabled={loading || detailLoading}><RefreshCw size={14} /> Refresh city data</button>
         </div>
       </section>
       <footer className="page-footer">AirPulse Pakistan <span>·</span> M16 City Monitoring <span>·</span> Stored API records only</footer>

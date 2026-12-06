@@ -50,15 +50,17 @@ def start_telemetry_poller(query: Any, job_key: str, interval_seconds: float = 2
             try:
                 progress = query.lastProgress
                 status = query.status
+                captured_at = datetime.now(timezone.utc).isoformat()
                 payload: dict[str, Any] = {
                     "job": job_key,
                     "query_status": "active" if query.isActive else "inactive",
                     "status": status,
-                    "observed_at_utc": datetime.now(timezone.utc).isoformat(),
+                    "observed_at_utc": captured_at,
                 }
                 parsed = _progress_dict(progress) if progress is not None else None
                 if parsed is not None:
                     payload.update(parsed)
+                payload["observed_at_utc"] = captured_at
                 _atomic_write(target, payload)
                 if not query.isActive:
                     break

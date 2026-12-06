@@ -3,6 +3,7 @@ import { Bell, RefreshCw, BellRing } from 'lucide-react'
 import MetricCard from '../components/MetricCard'
 import StatusPill from '../components/StatusPill'
 import { api } from '../api/client'
+import { useLiveUpdates } from '../contexts/LiveUpdatesContext'
 import type { ApiRecord } from '../api/client'
 
 const PAGE_SIZE = 25
@@ -35,7 +36,7 @@ function recordedAt(record: ApiRecord): string {
   return Number.isNaN(date.getTime()) ? raw : date.toLocaleString()
 }
 
-function severity(record: ApiRecord): { label: string; className: string } {
+function thresholdComparison(record: ApiRecord): { label: string; className: string } {
   if (value(record, 'alert_type') !== THRESHOLD_ALERT) {
     return { label: 'Event', className: '' }
   }
@@ -45,10 +46,10 @@ function severity(record: ApiRecord): { label: string; className: string } {
     return { label: 'Threshold exceeded', className: 'is-moderate' }
   }
   const ratio = average / threshold
-  if (ratio >= 3) return { label: 'Very high · 3×+', className: 'is-high' }
-  if (ratio >= 2) return { label: 'High · 2×+', className: 'is-high' }
-  if (ratio >= 1.5) return { label: 'Elevated · 1.5×+', className: 'is-moderate' }
-  return { label: 'Above threshold', className: 'is-moderate' }
+  if (ratio >= 3) return { label: '≥ 3× configured threshold', className: 'is-high' }
+  if (ratio >= 2) return { label: '≥ 2× configured threshold', className: 'is-high' }
+  if (ratio >= 1.5) return { label: '≥ 1.5× configured threshold', className: 'is-moderate' }
+  return { label: 'Above configured threshold', className: 'is-moderate' }
 }
 
 function alertDescription(record: ApiRecord): string {
@@ -64,6 +65,7 @@ function alertDescription(record: ApiRecord): string {
 }
 
 export default function AlertsPage() {
+  const { connectionStatus, revision } = useLiveUpdates()
   const [records, setRecords] = useState<ApiRecord[]>([])
   const [total, setTotal] = useState(0)
   const [offset, setOffset] = useState(0)
@@ -98,7 +100,7 @@ export default function AlertsPage() {
 
   useEffect(() => {
     void load(0)
-  }, [load])
+  }, [load, revision])
 
   const enableNotifications = async () => {
     if (!('Notification' in window)) {
@@ -142,15 +144,15 @@ export default function AlertsPage() {
   return <>
     <section className="page-heading">
       <div>
-        <div className="eyebrow">LIVE-POLLED · PERSISTED EVENTS</div>
+        <div className="eyebrow">PERSISTED ALERTS · WEBSOCKET UPDATES</div>
         <h1>Air quality alerts</h1>
         <p className="page-subtitle">
-          Monitor air quality threshold events across monitored cities.
+          Monitor persisted, operator-configured threshold events across monitored cities.
         </p>
       </div>
       <div className="heading-meta">
-        <StatusPill label={error ? 'Alerts request issue' : loading ? 'Loading alerts' : loaded ? 'Alerts API queried' : 'Ready'} tone={error ? 'warning' : loading ? 'neutral' : 'good'} />
-        <span>Module 18 · Alerts</span>
+        <StatusPill label={error ? 'Alerts request issue' : loading ? 'Loading alerts' : connectionStatus === 'connected' ? 'WebSocket connected' : 'REST refresh mode'} tone={error ? 'warning' : loading ? 'neutral' : connectionStatus === 'connected' ? 'good' : 'neutral'} />
+        <span>Module 18 · Alerts · WebSocket event updates</span>
       </div>
     </section>
 
@@ -158,7 +160,7 @@ export default function AlertsPage() {
 
     <section className="metric-grid" aria-label="Alert summary">
       <MetricCard label="Total stored alerts" value={loaded ? total.toLocaleString() : '—'} detail="Total reported by alerts API" icon="!" />
-      <MetricCard label="Threshold alerts on page" value={loaded ? thresholdExceeded.toLocaleString() : '—'} detail="Persisted threshold-exceeded events" icon="▲" />
+      <MetricCard label="Threshold events on page" value={loaded ? thresholdExceeded.toLocaleString() : '—'} detail="Persisted M10 threshold-exceeded events" icon="▲" />
       <MetricCard label="Other alert events" value={loaded ? otherAlerts.toLocaleString() : '—'} detail="Other event types on this page" icon="◈" />
       <MetricCard label="Rows on this page" value={loaded ? records.length.toLocaleString() : '—'} detail={`Maximum ${PAGE_SIZE} records per page`} icon="▤" />
     </section>
@@ -167,7 +169,7 @@ export default function AlertsPage() {
       <div className="panel-heading">
         <div>
           <h2>Stored alert events</h2>
-          <p>Source topic: <code>air-quality-alerts</code> · Sorted and paginated by the backend.</p>
+          <p>Source topic: <code>air-quality-alerts</code> · refreshed on persisted-record updates.</p>
         </div>
         <div className="m18-notification-actions">
           <button type="button" className="refresh-button" onClick={() => void enableNotifications()} title={notificationLabel}>
@@ -188,13 +190,13 @@ export default function AlertsPage() {
           : records.length === 0 ? <div className="table-empty">No alert records found.</div>
             : <div className="table-scroll">
               <table className="observations-table">
-                <thead><tr><th>City</th><th>Project severity</th><th>Alert details</th><th>Recorded</th><th>Source / type</th></tr></thead>
+                <thead><tr><th>City</th><th>Threshold relation</th><th>Alert details</th><th>Recorded</th><th>Source / type</th></tr></thead>
                 <tbody>
                   {records.map((record, index) => {
-                    const level = severity(record)
+                    const comparison = thresholdComparison(record)
                     return <tr key={alertId(record, index)}>
                       <td>{display(value(record, 'city'))}</td>
-                      <td><span className={`m18-severity ${level.className}`}>{level.label}</span></td>
+                      <td><span className={`m18-severity ${comparison.className}`}>{comparison.label}</span></td>
                       <td>{alertDescription(record)}<div className="m18-window">{display(value(record, 'window_start'))} – {display(value(record, 'window_end'))}</div></td>
                       <td>{recordedAt(record)}</td>
                       <td><strong>{display(value(record, 'provider'))}</strong><div className="m18-window">{display(value(record, 'data_type'))}</div></td>

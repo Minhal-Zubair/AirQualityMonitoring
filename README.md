@@ -160,7 +160,7 @@ The project also includes dedicated experiments and performance demonstrations c
 
 The PDC Performance module provides a place to demonstrate actual processing metrics and experiment results.
 
-**Execution limitation:** The current laptop deployment uses Spark local mode (`local[2]`). This demonstrates local multi-core Spark execution, not a multi-machine distributed cluster.
+**Execution limitation:** The always-on M8/M10/M11 pipeline uses a constrained Spark local profile (`local[1]`, 512 MiB driver heap, one configured shuffle partition, and at most 500 Kafka records per micro-batch) for an 8 GB laptop. Existing M10/M11 checkpoint metadata restored two shuffle partitions during the latest recovery; checkpoints were preserved, so the configured value is not yet effective for those recovered queries. This demonstrates single-worker local streaming, not a multi-machine distributed cluster; benchmark runs may use separate settings.
 
 ---
 
@@ -212,7 +212,8 @@ The React dashboard provides multiple application modules.
 
 | Module | Description |
 |---|---|
-| Overview | Overall monitoring summary, pollutant information, and geographic coverage |
+| Overview | Monitoring summary, pollutant information, and geographic coverage |
+| Live Map | Observation locations with stored coordinates and explicit source caveats |
 | City Monitoring | City-level observations and pollutant details |
 | Analytics | Pollutant and data-distribution analytics |
 | Historical Trends | Historical observations, filtering, pagination, and CSV export |
@@ -220,6 +221,7 @@ The React dashboard provides multiple application modules.
 | Data Sources | Collection cycles, source status, and ingestion information |
 | PDC Performance | Spark processing and benchmark demonstrations |
 | System Health | Backend, database, Kafka, Spark, collector, and WebSocket health |
+| About Project | Architecture, data flow, Spark concepts, and project limitations |
 
 Dashboard information is retrieved through backend APIs rather than relying on hardcoded sample values.
 
