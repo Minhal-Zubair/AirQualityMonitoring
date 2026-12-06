@@ -37,10 +37,10 @@ export default function LiveMapPage() {
       <div>
         <div className="eyebrow">GEOGRAPHIC OBSERVATIONS</div>
         <h1>Observation map</h1>
-        <p className="page-subtitle">Locations returned by the API for stored observations. The map does not invent city or station coordinates.</p>
+        <p className="page-subtitle">Explore stored observation locations. Markers appear only where the API returned valid coordinates.</p>
       </div>
       <div className="heading-meta">
-        <StatusPill label={error ? 'Map data unavailable' : loading ? 'Loading locations' : `${points.length.toLocaleString()} location records`} tone={error ? 'warning' : loading || !points.length ? 'neutral' : 'good'} />
+        <StatusPill label={error ? 'Map data unavailable' : loading ? 'Loading locations' : `${points.length.toLocaleString()} location records returned`} tone={error ? 'warning' : loading || !points.length ? 'neutral' : 'good'} />
         <button className="refresh-button" type="button" onClick={() => void refresh()} disabled={loading}>
           <RefreshCw size={14} /> Refresh map
         </button>

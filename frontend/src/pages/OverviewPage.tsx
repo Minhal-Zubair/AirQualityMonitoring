@@ -1,13 +1,23 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Activity, Database, RefreshCw, Wind, MapPin, Radio, Layers3, ArrowUpRight, CircleHelp } from 'lucide-react'
-import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip, BarChart, Bar, XAxis, YAxis, CartesianGrid } from 'recharts'
-import MetricCard from '../components/MetricCard'
+import {
+  Activity, ArrowUpRight, CircleHelp, Clock3, Database, FlaskConical,
+  Layers3, MapPin, Radio, RefreshCw, TrendingUp, Wind,
+} from 'lucide-react'
+import {
+  ResponsiveContainer, PieChart, Pie, Cell, Tooltip, BarChart, Bar,
+  XAxis, YAxis, CartesianGrid, LineChart, Line, Legend,
+} from 'recharts'
 import StatusPill from '../components/StatusPill'
 import MapPanel from '../components/MapPanel'
 import { api, getApiBase } from '../api/client'
 import { useLiveUpdates } from '../contexts/LiveUpdatesContext'
 import type { ApiRecord, HealthResponse, MapPoint, OverviewResponse, SystemResponse } from '../api/client'
-import { aggregateCityAverages } from '../utils/cityAverages'
+import { aggregateCityAverages, type CityAverage } from '../utils/cityAverages'
+
+type TrendRow = Record<string, string | number | null> & {
+  dateKey: string
+  dateLabel: string
+}
 
 function serviceLabel(status?: string): string {
   if (!status) return 'Checking'
@@ -38,6 +48,82 @@ function formattedTime(value?: string | null): string {
   return Number.isNaN(parsed.getTime()) ? value : parsed.toLocaleString()
 }
 
+function observationAge(value?: string | null): string {
+  if (!value) return 'Age unavailable'
+  const timestamp = Date.parse(value)
+  if (!Number.isFinite(timestamp)) return 'Age unavailable'
+
+  const elapsedMinutes = Math.floor((Date.now() - timestamp) / 60_000)
+  if (elapsedMinutes < 0) return 'Timestamp is in the future'
+  if (elapsedMinutes < 1) return 'Less than one minute ago'
+  if (elapsedMinutes < 60) return `${elapsedMinutes} min ago`
+
+  const elapsedHours = Math.floor(elapsedMinutes / 60)
+  if (elapsedHours < 24) return `${elapsedHours} hr ago`
+  const elapsedDays = Math.floor(elapsedHours / 24)
+  return `${elapsedDays} day${elapsedDays === 1 ? '' : 's'} ago`
+}
+
+function recordGroupKey(record: ApiRecord): string {
+  const text = (value: unknown, fallback: string) =>
+    typeof value === 'string' && value.trim() ? value.trim() : fallback
+
+  return JSON.stringify([
+    text(record.pollutant, '').toUpperCase(),
+    text(record.unit, 'unit not provided'),
+    text(record.data_type, 'unknown').toUpperCase(),
+    text(record.provider, 'unknown'),
+  ])
+}
+
+function numericValue(value: unknown): number | null {
+  if (typeof value !== 'number' && typeof value !== 'string') return null
+  if (typeof value === 'string' && !value.trim()) return null
+  const parsed = Number(value)
+  return Number.isFinite(parsed) ? parsed : null
+}
+
+function aggregateDailyCityTrend(records: ApiRecord[], groupKey: string): { rows: TrendRow[]; cities: string[] } {
+  const days = new Map<string, Map<string, { total: number; count: number }>>()
+  const cityNames = new Set<string>()
+
+  records.forEach((record) => {
+    if (recordGroupKey(record) !== groupKey) return
+
+    const city = typeof record.city === 'string' ? record.city.trim() : ''
+    const value = numericValue(record.value)
+    const timestamp = record.event_time || record.timestamp
+    if (!city || value === null || typeof timestamp !== 'string') return
+
+    const parsedTime = new Date(timestamp)
+    if (Number.isNaN(parsedTime.getTime())) return
+
+    const dateKey = parsedTime.toISOString().slice(0, 10)
+    const cityValues = days.get(dateKey) || new Map<string, { total: number; count: number }>()
+    const current = cityValues.get(city) || { total: 0, count: 0 }
+    current.total += value
+    current.count += 1
+    cityValues.set(city, current)
+    days.set(dateKey, cityValues)
+    cityNames.add(city)
+  })
+
+  const rows = [...days.entries()]
+    .sort(([left], [right]) => left.localeCompare(right))
+    .map(([dateKey, cityValues]) => {
+      const dateLabel = new Date(`${dateKey}T00:00:00Z`).toLocaleDateString(undefined, {
+        month: 'short',
+        day: 'numeric',
+        timeZone: 'UTC',
+      })
+      const row: TrendRow = { dateKey, dateLabel }
+      cityValues.forEach(({ total, count }, city) => { row[city] = total / count })
+      return row
+    })
+
+  return { rows, cities: [...cityNames].sort((left, right) => left.localeCompare(right)) }
+}
+
 export default function OverviewPage() {
   const { revision } = useLiveUpdates()
   const [overview, setOverview] = useState<OverviewResponse | null>(null)
@@ -47,15 +133,17 @@ export default function OverviewPage() {
   const [mapPoints, setMapPoints] = useState<MapPoint[]>([])
   const [latest, setLatest] = useState<ApiRecord[]>([])
   const [pieRecords, setPieRecords] = useState<ApiRecord[]>([])
-  const [pm25Records, setPm25Records] = useState<ApiRecord[]>([])
-  const [pm25Loading, setPm25Loading] = useState(true)
+  const [trendRecords, setTrendRecords] = useState<ApiRecord[]>([])
+  const [trendLoading, setTrendLoading] = useState(true)
   const [pieLoading, setPieLoading] = useState(true)
-  const [pm25Error, setPm25Error] = useState<string | null>(null)
+  const [trendError, setTrendError] = useState<string | null>(null)
   const [pieError, setPieError] = useState<string | null>(null)
   const [latestTotal, setLatestTotal] = useState(0)
   const [latestError, setLatestError] = useState<string | null>(null)
   const [city, setCity] = useState('')
   const [pollutant, setPollutant] = useState('')
+  const [trendPollutant, setTrendPollutant] = useState('pm25')
+  const [comparisonGroupKey, setComparisonGroupKey] = useState('')
   const [loading, setLoading] = useState(true)
   const [mapLoading, setMapLoading] = useState(true)
   const [apiError, setApiError] = useState<string | null>(null)
@@ -121,27 +209,27 @@ export default function OverviewPage() {
   useEffect(() => {
     const controller = new AbortController()
     let active = true
-    setPm25Loading(true)
-    setPm25Error(null)
+    setTrendLoading(true)
+    setTrendError(null)
 
-    api.latest('', 'pm25', controller.signal, 500, 'air-quality-processed')
+    api.latest('', trendPollutant, controller.signal, 500, 'air-quality-processed')
       .then((result) => {
-        if (active) setPm25Records(result.items || [])
+        if (active) setTrendRecords(result.items || [])
       })
       .catch((error: unknown) => {
         if (!active || (error instanceof DOMException && error.name === 'AbortError')) return
-        setPm25Records([])
-        setPm25Error(error instanceof Error ? error.message : 'Unable to load PM2.5 sample')
+        setTrendRecords([])
+        setTrendError(error instanceof Error ? error.message : `Unable to load ${trendPollutant.toUpperCase()} sample`)
       })
       .finally(() => {
-        if (active) setPm25Loading(false)
+        if (active) setTrendLoading(false)
       })
 
     return () => {
       active = false
       controller.abort()
     }
-  }, [refreshKey, revision])
+  }, [refreshKey, revision, trendPollutant])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -204,9 +292,28 @@ export default function OverviewPage() {
 
   const cities = useMemo(() => overview?.cities || [], [overview])
   const pollutants = useMemo(() => overview?.pollutants || [], [overview])
+  const trendPollutants = useMemo(
+    () => pollutants.length ? pollutants : ['pm25'],
+    [pollutants],
+  )
+  useEffect(() => {
+    if (!pollutants.length) return
+    const availablePollutant = pollutants.find((name) => name.toLowerCase() === trendPollutant.toLowerCase())
+      || pollutants[0]
+    if (availablePollutant !== trendPollutant) setTrendPollutant(availablePollutant)
+  }, [pollutants, trendPollutant])
+  const validMapPoints = useMemo(
+    () => mapPoints.filter((point) =>
+      Number.isFinite(point.latitude) &&
+      Number.isFinite(point.longitude) &&
+      point.latitude >= -90 && point.latitude <= 90 &&
+      point.longitude >= -180 && point.longitude <= 180
+    ),
+    [mapPoints],
+  )
   const filteredMapPoints = useMemo(
-    () => city ? mapPoints.filter((point) => point.city === city) : mapPoints,
-    [mapPoints, city],
+    () => city ? validMapPoints.filter((point) => point.city === city) : validMapPoints,
+    [validMapPoints, city],
   )
   const pollutantSample = useMemo(() => {
     const counts = new Map<string, number>()
@@ -216,8 +323,25 @@ export default function OverviewPage() {
     })
     return [...counts.entries()].sort((a, b) => b[1] - a[1])
   }, [pieRecords])
+  const cityAverages = useMemo(() => aggregateCityAverages(trendRecords), [trendRecords])
+  const comparisonGroups = useMemo(() => {
+    const groups = new Map<string, CityAverage>()
+    cityAverages.forEach((average) => {
+      if (!groups.has(average.groupKey)) groups.set(average.groupKey, average)
+    })
+    return [...groups.values()]
+  }, [cityAverages])
+  const selectedComparisonGroup = comparisonGroups.find((group) => group.groupKey === comparisonGroupKey)
+    || comparisonGroups[0]
+  const selectedGroupKey = selectedComparisonGroup?.groupKey || ''
+  const comparableCityAverages = cityAverages
+    .filter((average) => average.groupKey === selectedGroupKey)
+    .sort((left, right) => right.average - left.average)
+  const dailyTrend = useMemo(
+    () => aggregateDailyCityTrend(trendRecords, selectedGroupKey),
+    [trendRecords, selectedGroupKey],
+  )
 
-  const cityPm25Averages = useMemo(() => aggregateCityAverages(pm25Records), [pm25Records])
   const chartColors = ['#13a58b', '#438bd0', '#9b78cf', '#e5a34c', '#45aab2', '#d87587']
 
   return (
@@ -228,11 +352,27 @@ export default function OverviewPage() {
           <h1>Pakistan air quality overview</h1>
           <p className="page-subtitle">Understand what is stored, where observations are available, and whether the data service is responding.</p>
         </div>
-        <div className="heading-meta">
-          <StatusPill label={health?.status === 'ok' ? 'API connected' : health ? 'Database degraded' : 'API not verified'} tone={health?.status === 'ok' ? 'good' : 'warning'} />
-          <span>{lastUpdated ? `Overview loaded ${lastUpdated.toLocaleTimeString()}` : 'Waiting for API response'}</span>
-          <span>Source observation: {formattedTime(overview?.latest_observation_at_utc)}</span>
-          <span>Fetched: {formattedTime(overview?.latest_fetched_at_utc)} · stored: {formattedTime(overview?.latest_persisted_at_utc)}</span>
+        <div className="heading-meta overview-heading-meta">
+          <div className="overview-api-status">
+            <StatusPill label={health?.status === 'ok' ? 'API connected' : health ? 'Database degraded' : 'API not verified'} tone={health?.status === 'ok' ? 'good' : 'warning'} />
+            <span>{lastUpdated ? `Page refreshed ${lastUpdated.toLocaleTimeString()}` : 'Waiting for API response'}</span>
+          </div>
+          <section className="overview-freshness-card" aria-label="Data freshness">
+            <div className="overview-freshness-title"><Clock3 size={15} /><span>DATA FRESHNESS</span></div>
+            <div className="overview-freshness-observation">
+              <span>Latest source observation</span>
+              <strong>{formattedTime(overview?.latest_observation_at_utc)}</strong>
+              <small>Observation age · {observationAge(overview?.latest_observation_at_utc)}</small>
+            </div>
+            <div className="overview-freshness-times">
+              <span><small>Fetched</small><strong>{formattedTime(overview?.latest_fetched_at_utc)}</strong></span>
+              <span><small>Persisted</small><strong>{formattedTime(overview?.latest_persisted_at_utc)}</strong></span>
+            </div>
+            <div className="overview-freshness-source">
+              {overview?.latest_provider || overview?.data_source || 'Source not reported'}
+              {overview?.latest_data_type ? ` · ${overview.latest_data_type}` : ''}
+            </div>
+          </section>
         </div>
       </section>
 
@@ -248,11 +388,6 @@ export default function OverviewPage() {
           </div>
         </div>
         <div className="hero-orbit" aria-hidden="true"><div className="orbit-ring orbit-ring-one"/><div className="orbit-ring orbit-ring-two"/><div className="orbit-core"><Wind size={42}/><span>AIR<br/>PULSE</span></div><i className="orbit-dot orbit-dot-one"/><i className="orbit-dot orbit-dot-two"/></div>
-        <div className="hero-stats">
-          <div><strong>{loading ? '—' : displayValue(cities.length)}</strong><span>cities</span></div>
-          <div><strong>{loading ? '—' : displayValue(overview?.record_count)}</strong><span>observations</span></div>
-          <div><strong>{mapLoading ? '—' : displayValue(mapPoints.length)}</strong><span>map points</span></div>
-        </div>
       </section>
 
       {apiError && (
@@ -270,14 +405,104 @@ export default function OverviewPage() {
 
       <section className="overview-section-title">
         <div><span className="section-kicker">LATEST STORED OBSERVATIONS</span><h2>What is in your dataset?</h2><p>Counts summarize processed observations currently stored by the API.</p></div>
-        <button className="refresh-button overview-refresh" onClick={() => setRefreshKey((key) => key + 1)} disabled={loading || mapLoading || pm25Loading || pieLoading} type="button"><RefreshCw size={14}/> Refresh overview</button>
+        <button className="refresh-button overview-refresh" onClick={() => setRefreshKey((key) => key + 1)} disabled={loading || mapLoading || trendLoading || pieLoading} type="button"><RefreshCw size={14}/> Refresh overview</button>
       </section>
 
-      <section className="metric-grid overview-metrics" aria-label="National air quality metrics">
-        <MetricCard label="Monitored cities" value={loading ? '…' : displayValue(cities.length)} detail="Distinct cities with processed observations" icon="⌖" />
-        <MetricCard label="Stored observations" value={loading ? '…' : displayValue(overview?.record_count)} detail="Processed observations persisted in the database" icon="◷" />
-        <MetricCard label="Pollutant types" value={loading ? '…' : displayValue(pollutants.length)} detail="Distinct pollutant labels returned" icon="◈" />
-        <MetricCard label="Mapped records" value={mapLoading ? '…' : displayValue(mapPoints.length)} detail="Observations with valid coordinates" icon="◎" />
+      <section className="overview-kpi-grid" aria-label="National air quality metrics">
+        {[
+          { label: 'Monitored cities', value: loading ? '—' : displayValue(cities.length), detail: 'Distinct cities in stored observations', Icon: MapPin },
+          { label: 'Stored observations', value: loading ? '—' : displayValue(overview?.record_count), detail: 'Records currently reported by the API', Icon: Database },
+          { label: 'Pollutant types', value: loading ? '—' : displayValue(pollutants.length), detail: 'Distinct pollutant labels returned', Icon: FlaskConical },
+          { label: 'Mapped records', value: mapLoading ? '—' : displayValue(validMapPoints.length), detail: 'Records with valid API-provided coordinates', Icon: Layers3 },
+        ].map(({ label, value, detail, Icon }) => (
+          <article className="overview-kpi-card" key={label}>
+            <div className="overview-kpi-heading">
+              <span>{label}</span>
+              <span className="overview-kpi-icon"><Icon size={18} aria-hidden="true" /></span>
+            </div>
+            <strong className="overview-kpi-value">{value}</strong>
+            <span className="overview-kpi-detail">{detail}</span>
+          </article>
+        ))}
+      </section>
+
+      <section className="panel overview-trend-panel" aria-labelledby="overview-trend-title">
+        <div className="overview-trend-heading">
+          <div className="overview-trend-title">
+            <span className="overview-trend-icon"><TrendingUp size={19} aria-hidden="true" /></span>
+            <div>
+              <span className="section-kicker">OBSERVATION HISTORY</span>
+              <h2 id="overview-trend-title">Daily pollutant trend</h2>
+              <p>Daily means from the latest processed observations returned by the API.</p>
+              {selectedComparisonGroup && (
+                <span className="overview-trend-group">{selectedComparisonGroup.groupLabel}</span>
+              )}
+            </div>
+          </div>
+          <div className="overview-chart-controls">
+            <label>
+              Pollutant
+              <select value={trendPollutant} onChange={(event) => setTrendPollutant(event.target.value)}>
+                {trendPollutants.map((name) => <option value={name} key={name}>{name.toUpperCase()}</option>)}
+              </select>
+            </label>
+            {comparisonGroups.length > 1 && (
+              <label>
+                Comparable source group
+                <select
+                  aria-label="Comparable source group"
+                  value={selectedGroupKey}
+                  onChange={(event) => setComparisonGroupKey(event.target.value)}
+                >
+                  {comparisonGroups.map((group) => (
+                    <option value={group.groupKey} key={group.groupKey}>{group.groupLabel}</option>
+                  ))}
+                </select>
+              </label>
+            )}
+          </div>
+        </div>
+
+        {trendLoading ? (
+          <div className="overview-chart-state" role="status">Loading {trendPollutant.toUpperCase()} observations…</div>
+        ) : trendError ? (
+          <div className="overview-chart-state is-error" role="alert">Could not load {trendPollutant.toUpperCase()} observations: {trendError}</div>
+        ) : dailyTrend.rows.length === 0 ? (
+          <div className="overview-chart-state">No dated {trendPollutant.toUpperCase()} observations are available in this sample.</div>
+        ) : (
+          <div className="overview-trend-chart">
+            <ResponsiveContainer width="100%" height={280}>
+              <LineChart data={dailyTrend.rows} margin={{ top: 10, right: 18, left: 0, bottom: 4 }}>
+                <CartesianGrid vertical={false} stroke="var(--color-border)" strokeDasharray="3 5" />
+                <XAxis dataKey="dateLabel" minTickGap={24} tick={{ fontSize: 10, fill: 'var(--color-text-muted)' }} tickLine={false} axisLine={{ stroke: 'var(--color-border)' }} />
+                <YAxis width={48} tick={{ fontSize: 10, fill: 'var(--color-text-muted)' }} tickLine={false} axisLine={false} />
+                <Tooltip
+                  labelFormatter={(_label, items) => items[0]?.payload?.dateKey ?? String(_label)}
+                  formatter={(value, name) => [`${Number(value).toFixed(2)} ${selectedComparisonGroup?.unit || ''}`, String(name)]}
+                  contentStyle={{ backgroundColor: 'var(--color-surface)', borderColor: 'var(--color-border)', borderRadius: 10, color: 'var(--color-text)' }}
+                />
+                <Legend verticalAlign="bottom" height={28} wrapperStyle={{ fontSize: 10, color: 'var(--color-text-muted)' }} />
+                {dailyTrend.cities.map((name, index) => (
+                  <Line
+                    key={name}
+                    type="monotone"
+                    dataKey={name}
+                    name={name}
+                    stroke={chartColors[index % chartColors.length]}
+                    strokeWidth={2.2}
+                    dot={{ r: 2, strokeWidth: 0 }}
+                    activeDot={{ r: 4 }}
+                    connectNulls={false}
+                  />
+                ))}
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+        )}
+        <div className="chart-footnote">
+          <CircleHelp size={13} />
+          {`Sample: ${trendRecords.length} latest ${trendPollutant.toUpperCase()} records. Dates are grouped in UTC; daily means are kept separate by city, provider, data type and unit.`}
+        </div>
       </section>
 
       <section className="overview-visual-grid">
@@ -329,39 +554,38 @@ export default function OverviewPage() {
             </div>
 
             <div className="overview-chart-card">
-              <div className="mini-chart-title">Average PM2.5 by City</div>
-              {pm25Loading ? (
-                <div className="chart-empty">Loading PM2.5 data...</div>
-              ) : pm25Error ? (
-                <div className="chart-empty">Could not load PM2.5 sample: {pm25Error}</div>
-              ) : cityPm25Averages.length === 0 ? (
-                <div className="chart-empty">No valid PM2.5 values available.</div>
+              <div className="mini-chart-title">City comparison</div>
+              {trendLoading ? (
+                <div className="chart-empty">Loading {trendPollutant.toUpperCase()} comparison…</div>
+              ) : trendError ? (
+                <div className="chart-empty">Could not load comparison: {trendError}</div>
+              ) : comparableCityAverages.length === 0 ? (
+                <div className="chart-empty">No comparable city values are available.</div>
               ) : (
-                <ResponsiveContainer width="100%" height={190}>
+                <ResponsiveContainer width="100%" height={210}>
                   <BarChart
                     layout="vertical"
-                    data={cityPm25Averages}
-                    margin={{ top: 2, right: 16, left: 8, bottom: 2 }}
+                    data={comparableCityAverages}
+                    margin={{ top: 2, right: 14, left: 4, bottom: 2 }}
                   >
-                    <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#edf1f4" />
-                    <XAxis type="number" domain={[0, 'auto']} tick={{ fontSize: 9, fill: '#77889a' }} />
-                    <YAxis type="category" dataKey="chartLabel" width={82} tick={{ fontSize: 9, fill: '#77889a' }} />
-                    <Tooltip formatter={(value, _name, item) => {
-                      const payload = item?.payload
-                      if (typeof payload !== 'object' || payload === null) return [String(value), 'Mean PM2.5']
-                      const unit = 'unit' in payload && typeof payload.unit === 'string' ? payload.unit : ''
-                      const provider = 'provider' in payload && typeof payload.provider === 'string' ? payload.provider : 'source unknown'
-                      const observations = 'observations' in payload && typeof payload.observations === 'number' ? payload.observations : 0
-                      const dataType = 'dataType' in payload && typeof payload.dataType === 'string' ? payload.dataType : 'unknown'
-                      return [`${Number(value).toFixed(2)} ${unit} · n=${observations}`, `${provider} · ${dataType}`]
-                    }} />
-                    <Bar dataKey="average" name="Average PM2.5" fill="#438bd0" radius={[0, 5, 5, 0]} maxBarSize={18} />
+                    <CartesianGrid strokeDasharray="3 4" horizontal={false} stroke="var(--color-border)" />
+                    <XAxis type="number" domain={[0, 'auto']} tick={{ fontSize: 9, fill: 'var(--color-text-muted)' }} tickLine={false} axisLine={{ stroke: 'var(--color-border)' }} />
+                    <YAxis type="category" dataKey="city" width={80} tick={{ fontSize: 9, fill: 'var(--color-text-muted)' }} tickLine={false} axisLine={false} />
+                    <Tooltip
+                      formatter={(value, _name, item) => {
+                        const payload = item?.payload
+                        const observations = typeof payload?.observations === 'number' ? payload.observations : 0
+                        return [`${Number(value).toFixed(2)} ${selectedComparisonGroup?.unit || ''} · n=${observations}`, 'Sample mean']
+                      }}
+                      contentStyle={{ backgroundColor: 'var(--color-surface)', borderColor: 'var(--color-border)', borderRadius: 10, color: 'var(--color-text)' }}
+                    />
+                    <Bar dataKey="average" name={`Mean ${trendPollutant.toUpperCase()}`} fill="var(--color-accent)" radius={[0, 5, 5, 0]} maxBarSize={18} />
                   </BarChart>
                 </ResponsiveContainer>
               )}
               <div className="chart-footnote">
                 <CircleHelp size={13} />
-                Mean of up to {pm25Records.length} latest processed PM2.5 observations, grouped by city, source type, provider, and unit. This is a bounded sample, not all stored history.
+                {`Means use ${comparableCityAverages.reduce((total, item) => total + item.observations, 0)} sampled records. Only cities with the same provider, data type and unit are compared.`}
               </div>
             </div>
           </div>

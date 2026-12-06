@@ -1,10 +1,42 @@
-import { useMemo } from 'react'
-import { CircleMarker, MapContainer, Popup, TileLayer, ZoomControl } from 'react-leaflet'
+import { useEffect, useMemo } from 'react'
+import { CircleMarker, MapContainer, Popup, TileLayer, ZoomControl, useMap } from 'react-leaflet'
 import type { MapPoint } from '../api/client'
 
 type Props = { points: MapPoint[]; loading: boolean; error: string | null }
 
+type MapLocation = {
+  key: string
+  city: string
+  latitude: number
+  longitude: number
+  records: MapPoint[]
+}
+
 const PAKISTAN_CENTER: [number, number] = [30.3753, 69.3451]
+
+function MapBounds({ locations }: { locations: MapLocation[] }) {
+  const map = useMap()
+
+  useEffect(() => {
+    if (locations.length === 1) {
+      const location = locations[0]
+      map.setView([location.latitude, location.longitude], 8, { animate: false })
+    } else if (locations.length > 1) {
+      map.fitBounds(
+        locations.map((location) => [location.latitude, location.longitude]),
+        { padding: [36, 36], maxZoom: 8, animate: false },
+      )
+    }
+  }, [locations, map])
+
+  return null
+}
+
+function formattedTimestamp(value?: string | null): string | null {
+  if (!value) return null
+  const parsed = new Date(value)
+  return Number.isNaN(parsed.getTime()) ? value : parsed.toLocaleString()
+}
 
 export default function MapPanel({ points, loading, error }: Props) {
   const validPoints = useMemo(
@@ -16,15 +48,36 @@ export default function MapPanel({ points, loading, error }: Props) {
     ),
     [points],
   )
+  const locations = useMemo(() => {
+    const grouped = new Map<string, MapLocation>()
+    validPoints.forEach((point) => {
+      const city = typeof point.city === 'string' ? point.city.trim() : ''
+      const key = JSON.stringify([city, point.latitude, point.longitude])
+      const location = grouped.get(key)
+      if (location) {
+        location.records.push(point)
+      } else {
+        grouped.set(key, {
+          key,
+          city,
+          latitude: point.latitude,
+          longitude: point.longitude,
+          records: [point],
+        })
+      }
+    })
+    return [...grouped.values()]
+  }, [validPoints])
 
   return (
-    <section className="panel map-panel">
+    <section className="panel map-panel airpulse-map-panel">
       <div className="panel-heading">
         <div>
+          <span className="section-kicker">OBSERVATION LOCATIONS</span>
           <h2>Geographic coverage</h2>
-          <p>Stored observations with valid coordinates only</p>
+          <p>City locations from valid coordinates in stored API records</p>
         </div>
-        <span className="map-label">{validPoints.length} MAP POINTS</span>
+        <span className="map-label">{locations.length.toLocaleString()} LOCATIONS</span>
       </div>
       {error ? (
         <div className="map-state map-state-error" role="alert">
@@ -39,32 +92,69 @@ export default function MapPanel({ points, loading, error }: Props) {
         </div>
       ) : (
         <div className="leaflet-frame">
-          <MapContainer center={PAKISTAN_CENTER} zoom={5} minZoom={3} maxZoom={13} scrollWheelZoom zoomControl={false}>
+          <MapContainer
+            className="airpulse-leaflet"
+            center={PAKISTAN_CENTER}
+            zoom={5}
+            minZoom={3}
+            maxZoom={13}
+            scrollWheelZoom
+            zoomControl={false}
+          >
+            <MapBounds locations={locations} />
             <ZoomControl position="bottomright" />
             <TileLayer
               attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
               url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
             />
-            {validPoints.map((point, index) => (
-              <CircleMarker
-                key={point.record_id || `${point.latitude}-${point.longitude}-${index}`}
-                center={[point.latitude, point.longitude]}
-                radius={7}
-                pathOptions={{ color: '#087f70', weight: 2, fillColor: '#16b89a', fillOpacity: 0.82 }}
-              >
-                <Popup>
-                  <strong>{point.city || 'Unknown city'}</strong>
-                  <br />
-                  <span>{point.latitude.toFixed(4)}, {point.longitude.toFixed(4)}</span>
-                  {point.timestamp && <><br /><span>{point.timestamp}</span></>}
-                  {point.record_id && <><br /><small>Record: {point.record_id}</small></>}
-                </Popup>
-              </CircleMarker>
-            ))}
+            {locations.map((location) => {
+              const latestRecord = location.records.reduce((latest, current) => {
+                const latestTime = Date.parse(latest.timestamp || '')
+                const currentTime = Date.parse(current.timestamp || '')
+                return Number.isFinite(currentTime) && (!Number.isFinite(latestTime) || currentTime > latestTime)
+                  ? current
+                  : latest
+              }, location.records[0])
+              return (
+                <CircleMarker
+                  key={location.key}
+                  center={[location.latitude, location.longitude]}
+                  radius={8}
+                  pathOptions={{ color: '#e8fff9', weight: 2, fillColor: '#16b89a', fillOpacity: 0.92 }}
+                >
+                  <Popup className="airpulse-map-popup">
+                    <div className="map-popup-content">
+                      <span className="map-popup-kicker">STORED LOCATION</span>
+                      <strong>{location.city || 'Unnamed location'}</strong>
+                      <span className="map-popup-coordinates">
+                        {location.latitude.toFixed(5)}, {location.longitude.toFixed(5)}
+                      </span>
+                      <span className="map-popup-record-count">
+                        {location.records.length.toLocaleString()} returned record{location.records.length === 1 ? '' : 's'} at these coordinates
+                      </span>
+                      {formattedTimestamp(latestRecord?.timestamp) && (
+                        <time dateTime={latestRecord.timestamp || undefined}>
+                          Most recent record · {formattedTimestamp(latestRecord.timestamp)}
+                        </time>
+                      )}
+                      {latestRecord?.record_id && (
+                        <small>{location.records.length === 1 ? 'Record ID' : 'Example record ID'} · {latestRecord.record_id}</small>
+                      )}
+                    </div>
+                  </Popup>
+                </CircleMarker>
+              )
+            })}
           </MapContainer>
         </div>
       )}
-      <div className="map-footnote">Map tiles require an internet connection. Marker locations come from stored API records.</div>
+      <div className="map-legend" aria-label="Map legend">
+        <span className="map-legend-key"><i aria-hidden="true" /> API-provided location</span>
+        <span>{locations.length.toLocaleString()} locations · {validPoints.length.toLocaleString()} returned records</span>
+      </div>
+      <div className="map-footnote">
+        Markers combine records only when city and coordinates match exactly. Coordinates come from stored API records; map tiles require an internet connection.
+      </div>
     </section>
   )
 }
