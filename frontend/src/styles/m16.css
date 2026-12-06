@@ -13,6 +13,7 @@
 .m16-city-card.selected{border-color:#19a88d;background:#f0faf7;box-shadow:0 0 0 2px #19a88d12}
 .m16-city-card-top{display:flex;align-items:center;justify-content:space-between;color:#2b4057;font-size:12px}
 .m16-city-card-top svg{color:#15957e}
+.m16-city-reading{font-size:11px;font-weight:700;color:#2c4057}
 .m16-city-count{font-size:10px;font-weight:700;color:#168873}
 .m16-city-time{font-size:9px;color:#8b98a8;line-height:1.45}
 .m16-city-detail .table-scroll{margin-top:16px}

@@ -37,8 +37,8 @@ def cities(svc: Annotated[DashboardService, Depends(service)]):
 
 
 @router.get("/latest")
-def latest(svc: Annotated[DashboardService, Depends(service)], limit: int = Query(50, ge=1, le=500), offset: int = Query(0, ge=0), city: str | None = None, pollutant: str | None = None):
-    return svc.records(limit=limit, offset=offset, city=city, pollutant=pollutant)
+def latest(svc: Annotated[DashboardService, Depends(service)], limit: int = Query(50, ge=1, le=500), offset: int = Query(0, ge=0), city: str | None = None, pollutant: str | None = None, topic: str | None = None):
+    return svc.records(limit=limit, offset=offset, city=city, pollutant=pollutant, topic=topic)
 
 
 @router.get("/history")

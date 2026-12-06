@@ -32,6 +32,13 @@ def test_latest_pagination_and_city_filter(tmp_path):
     assert response.json()["pagination"]["total"] == 2
 
 
+def test_latest_filters_by_topic(tmp_path):
+    response = make_client(tmp_path).get("/api/v1/latest?city=Lahore&topic=air-quality-processed")
+    assert response.status_code == 200
+    assert response.json()["pagination"]["total"] == 1
+    assert response.json()["items"][0]["record_id"] == "r-1"
+
+
 def test_history_rejects_reversed_dates(tmp_path):
     client = make_client(tmp_path)
     response = client.get("/api/v1/history?start=2026-12-05T00:00:00Z&end=2026-12-04T00:00:00Z")
