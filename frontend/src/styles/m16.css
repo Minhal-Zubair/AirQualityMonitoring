@@ -14,9 +14,17 @@
 .m16-city-card-top{display:flex;align-items:center;justify-content:space-between;color:#2b4057;font-size:12px}
 .m16-city-card-top svg{color:#15957e}
 .m16-city-reading{font-size:11px;font-weight:700;color:#2c4057}
+.m16-freshness{font-size:10px;font-weight:700}
+.m16-freshness.fresh{color:#168873}
+.m16-freshness.stale{color:#b35445}
+.m16-freshness.unknown{color:#8996a7}
 .m16-city-count{font-size:10px;font-weight:700;color:#168873}
 .m16-city-time{font-size:9px;color:#8b98a8;line-height:1.45}
 .m16-city-detail .table-scroll{margin-top:16px}
+.m16-chart-toolbar{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:14px}
+.m16-chart-toolbar label{display:grid;gap:5px;color:#66768a;font-size:10px;font-weight:700}
+.m16-chart-toolbar select{min-width:120px;padding:8px 10px;border:1px solid #dfe7ed;border-radius:7px;background:#fff;color:#2b4057;font:inherit}
+.m16-city-chart{width:100%;height:300px;margin-top:16px}
 .m16-note{display:flex;align-items:flex-start;gap:7px;font-size:10px;line-height:1.5;color:#8a97a8;margin-top:13px}
 .m16-note svg{flex:0 0 auto;color:#15957e}
 .m16-error{color:#a45c50}
