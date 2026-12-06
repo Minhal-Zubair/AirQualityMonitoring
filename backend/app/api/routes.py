@@ -17,6 +17,14 @@ def service(request: Request) -> DashboardService:
     return request.app.state.dashboard_service
 
 
+def _as_utc(value: datetime | None) -> datetime | None:
+    if value is None:
+        return None
+    if value.tzinfo is None:
+        value = value.replace(tzinfo=timezone.utc)
+    return value.astimezone(timezone.utc)
+
+
 def _validate_dates(start: datetime | None, end: datetime | None) -> None:
     if start and end and start > end:
         raise HTTPException(status_code=422, detail={"code": "INVALID_DATE_RANGE", "message": "start must be earlier than or equal to end"})
@@ -56,6 +64,8 @@ def latest(
 def history(svc: Annotated[DashboardService, Depends(service)], start: datetime | None = None, end: datetime | None = None,
             city: str | None = None, pollutant: str | None = None, topic: str | None = "air-quality-processed",
             limit: int = Query(100, ge=1, le=500), offset: int = Query(0, ge=0)):
+    start = _as_utc(start)
+    end = _as_utc(end)
     _validate_dates(start, end)
     return svc.records(start=start, end=end, city=city, pollutant=pollutant, topic=topic, limit=limit, offset=offset)
 

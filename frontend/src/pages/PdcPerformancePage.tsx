@@ -70,15 +70,17 @@ const CANONICAL_SCHEMA = [
 ]
 
 const CONCEPTS: Array<{ index: string; title: string; status: ImplementationStatus }> = [
-  { index: '01', title: 'RDD · distributed transformations', status: 'Implemented' },
-  { index: '02', title: 'DataFrame · Spark SQL', status: 'Implemented' },
+  { index: '01', title: 'RDD', status: 'Implemented' },
+  { index: '02', title: 'DataFrame', status: 'Implemented' },
   { index: '03', title: 'Structured Streaming', status: 'Implemented' },
-  { index: '04', title: 'Event-time windows', status: 'Implemented' },
+  { index: '04', title: 'Event-Time Windows', status: 'Implemented' },
   { index: '05', title: 'Watermarking', status: 'Implemented' },
-  { index: '06', title: 'Caching & persistence', status: 'Implemented' },
-  { index: '07', title: 'Parallel processing', status: 'Implemented' },
-  { index: '08', title: 'Performance benchmark', status: 'Implemented' },
+  { index: '06', title: 'Caching & Persistence', status: 'Implemented' },
+  { index: '07', title: 'Parallel Processing', status: 'Implemented' },
+  { index: '08', title: 'Benchmarking', status: 'Implemented' },
 ]
+
+const CONCEPT_VISUALS = [Layers3, Table2, Workflow, Clock3, Timer, Database, Network, BarChart3]
 
 function finite(value: unknown): number | null {
   return typeof value === 'number' && Number.isFinite(value) ? value : null
@@ -210,41 +212,45 @@ function ConceptCard({
   children: ReactNode
 }) {
   const [playing, setPlaying] = useState(true)
+  const Visual = CONCEPT_VISUALS[Number(index) - 1] || Sparkles
 
   return (
     <article className={`pdc-lab-concept${playing ? '' : ' pdc-lab-motion-paused'}`}>
       <header className="pdc-lab-concept-head">
-        <span className="pdc-lab-concept-index">{index}</span>
-        <div>
-          <span className="pdc-lab-kicker">SPARK CONCEPT</span>
-          <h3>{title}</h3>
-        </div>
+        <span className="pdc-lab-concept-visual" aria-hidden="true"><Visual size={23} strokeWidth={1.7} /></span>
+        <h3>{title}</h3>
         <ImplementationStatusBadge status={status} />
       </header>
-      <div className="pdc-lab-explanation">
-        <div><span>What it does</span><p>{what}</p></div>
-        <div><span>How AirPulse uses it</span><p>{how}</p></div>
-      </div>
-      <div className="pdc-lab-evidence">
-        <span>Implementation evidence</span>
-        <div>{evidence}</div>
-      </div>
-      <div className="pdc-lab-demo">
-        <div className="pdc-lab-demo-head">
-          <span><Sparkles size={13} /> Conceptual demonstration · not live Spark execution</span>
-          <button
-            type="button"
-            className="pdc-lab-motion-toggle"
-            aria-pressed={!playing}
-            aria-label={`${playing ? 'Pause' : 'Play'} ${title} conceptual animation`}
-            onClick={() => setPlaying((current) => !current)}
-          >
-            {playing ? <Pause size={13} /> : <Play size={13} />}
-            {playing ? 'Pause motion' : 'Play motion'}
-          </button>
+      <p className="pdc-lab-concept-blurb">{what}</p>
+      <details className="pdc-lab-concept-more">
+        <summary>Learn more <ArrowRight size={13} /></summary>
+        <div className="pdc-lab-concept-details">
+          <div className="pdc-lab-explanation">
+            <div><span>What it does</span><p>{what}</p></div>
+            <div><span>How AirPulse uses it</span><p>{how}</p></div>
+          </div>
+          <div className="pdc-lab-evidence">
+            <span>Implementation evidence</span>
+            <div>{evidence}</div>
+          </div>
+          <div className="pdc-lab-demo">
+            <div className="pdc-lab-demo-head">
+              <span><Sparkles size={13} /> Conceptual demonstration · not live execution</span>
+              <button
+                type="button"
+                className="pdc-lab-motion-toggle"
+                aria-pressed={!playing}
+                aria-label={`${playing ? 'Pause' : 'Play'} ${title} conceptual animation`}
+                onClick={() => setPlaying((current) => !current)}
+              >
+                {playing ? <Pause size={13} /> : <Play size={13} />}
+                {playing ? 'Pause' : 'Play'}
+              </button>
+            </div>
+            {children}
+          </div>
         </div>
-        {children}
-      </div>
+      </details>
     </article>
   )
 }
@@ -274,7 +280,7 @@ function ArchitectureNode({
       </span>
       <span className="pdc-lab-node-title">{stage.title}</span>
       <span className="pdc-lab-node-subtitle">{stage.subtitle}</span>
-      <span className="pdc-lab-node-config">{stage.activeQuery ? 'ACTIVE QUERY' : 'CODE CONFIGURED'}</span>
+      <span className="pdc-lab-node-config">{stage.activeQuery ? 'ACTIVE QUERY' : stage.key === 'source' || stage.key === 'kafka' ? 'SERVICE PROBE' : 'CONFIGURED'}</span>
     </button>
   )
 }
@@ -295,21 +301,21 @@ function ArchitectureDetail({
   const triggerMs = configuredTriggerMs(item)
   const details = stage.key === 'source'
     ? [
-      ['Collector probe', stage.status.label],
-      ['Probe basis', collectorDetail || 'Not reported by the health API'],
-      ['Incoming rows', 'Not exposed by this status probe'],
+      ['Collector', stage.status.label],
+      ['Probe', collectorDetail || 'Not reported'],
+      ['Incoming rows', 'Not exposed'],
     ]
     : stage.key === 'kafka'
       ? [
-        ['Kafka probe', stage.status.label],
-        ['Probe basis', kafkaDetail || 'Not reported by the health API'],
-        ['Configured flow', 'Raw → processed / dead-letter topics'],
+        ['Kafka', stage.status.label],
+        ['Probe', kafkaDetail || 'Not reported'],
+        ['Topic flow', 'Raw → processed / dead-letter'],
       ]
       : stage.key === 'storage'
         ? [
           ['M11 query', queryState(item).label],
-          ['Database probe', databaseStatus],
-          ['SQLite / Parquet writes', 'Per-sink write results are not exposed by telemetry'],
+          ['Database', databaseStatus],
+          ['Sink writes', 'Per-sink outcomes not exposed'],
         ]
         : [
           ['Spark query', queryState(item).label],
@@ -323,19 +329,21 @@ function ArchitectureDetail({
         ]
 
   return (
-    <div className="pdc-lab-stage-detail" aria-live="polite">
-      <div className="pdc-lab-stage-copy">
-        <span className="pdc-lab-kicker">SELECTED STAGE · {stage.activeQuery ? 'ACTIVE QUERY' : 'CONFIGURATION / PROBE'}</span>
-        <h3>{stage.title}</h3>
-        <p>{stage.explanation}</p>
-        <span className="pdc-lab-config-note">Configured path: {stage.configured}</span>
+    <details className="pdc-lab-stage-details">
+      <summary><span>Selected stage</span><strong>{stage.title}</strong><span>{stage.activeQuery ? 'Active query' : 'Probe / configuration'} · Details</span></summary>
+      <div className="pdc-lab-stage-detail" aria-live="polite">
+        <div className="pdc-lab-stage-copy">
+          <span className="pdc-lab-kicker">{stage.activeQuery ? 'ACTIVE QUERY' : 'SERVICE / CONFIGURATION EVIDENCE'}</span>
+          <p>{stage.explanation}</p>
+          <span className="pdc-lab-config-note">Configured path: {stage.configured}</span>
+        </div>
+        <div className="pdc-lab-stage-metrics">
+          {details.map(([label, value]) => (
+            <div key={label}><span>{label}</span><strong>{value}</strong></div>
+          ))}
+        </div>
       </div>
-      <div className="pdc-lab-stage-metrics">
-        {details.map(([label, value]) => (
-          <div key={label}><span>{label}</span><strong>{value}</strong></div>
-        ))}
-      </div>
-    </div>
+    </details>
   )
 }
 
@@ -367,7 +375,6 @@ export default function PdcPerformancePage() {
   const [selectedPartitionCount, setSelectedPartitionCount] = useState<number | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const [refreshedAt, setRefreshedAt] = useState<string | null>(null)
   const [telemetry, setTelemetry] = useState<SparkTelemetryItem[]>([])
   const [telemetryAt, setTelemetryAt] = useState<string | null>(null)
   const [telemetryError, setTelemetryError] = useState<string | null>(null)
@@ -390,7 +397,6 @@ export default function PdcPerformancePage() {
         : result.latest_run_id && items.some((item) => item.run_id === result.latest_run_id)
           ? result.latest_run_id
           : items[0]?.run_id || '')
-      setRefreshedAt(new Date().toISOString())
     } catch (reason) {
       if (!signal?.aborted) setError(reason instanceof Error ? reason.message : 'Unable to load PDC benchmark artifacts.')
     } finally {
@@ -535,6 +541,7 @@ export default function PdcPerformancePage() {
     processedRate: sample.values[currentRuntimeKey]?.processedRate ?? null,
     durationMs: sample.values[currentRuntimeKey]?.durationMs ?? null,
   }))
+  const selectedRuntimeMetric = batchMetric(selectedRuntimeItem)
   const hasRateHistory = runtimeChartData.some((sample) => sample.inputRate !== null || sample.processedRate !== null)
   const hasDurationHistory = runtimeChartData.some((sample) => sample.durationMs !== null)
   const triggerIntervalMs = configuredTriggerMs(selectedRuntimeItem)
@@ -575,58 +582,42 @@ export default function PdcPerformancePage() {
     })
   }, [runs, runSort])
 
-  const artifactStatus: Tone = error ? 'warning' : loading ? 'neutral' : runs.length ? 'good' : 'neutral'
-  const artifactLabel = error ? 'Benchmark API issue' : loading ? 'Loading artifacts' : `${runs.length} saved benchmark runs`
-  const refreshedLabel = refreshedAt ? timestamp(refreshedAt) : 'Waiting for first response'
-
   return (
     <div className="pdc-page pdc-lab">
       <section className="pdc-lab-hero">
-        <div className="pdc-lab-hero-top">
-          <div className="pdc-lab-hero-copy">
-            <span className="pdc-lab-eyebrow"><Network size={13} /> PARALLEL &amp; DISTRIBUTED COMPUTING</span>
-            <h1>Apache Spark <span>Performance Lab</span></h1>
-            <p>Explore the streaming architecture, Spark concepts and measured performance behind AirPulse—with live runtime evidence clearly separated from saved benchmarks.</p>
-          </div>
-          <div className="pdc-lab-hero-actions">
-            <StatusPill label={artifactLabel} tone={artifactStatus} />
-            <button
-              type="button"
-              className="pdc-lab-refresh"
-              onClick={() => {
-                void load()
-                void loadTelemetry()
-                void loadSystem()
-              }}
-              disabled={loading}
-            >
-              <RefreshCw size={15} /> Refresh lab
-            </button>
-          </div>
+        <div className="pdc-lab-hero-copy">
+          <span className="pdc-lab-eyebrow"><Network size={13} /> PDC · AIRPULSE PAKISTAN</span>
+          <h1>Apache Spark <span>Performance Lab</span></h1>
+          <p>Explore how Spark processes AirPulse observations.</p>
         </div>
-        <div className="pdc-lab-hero-stats" aria-label="Live Spark summary">
-          <div><span><Activity size={14} /> Active queries</span><strong>{telemetry.length ? `${activeApps} / ${telemetry.length}` : 'N/A'}</strong><small>Live Spark telemetry</small></div>
-          <div><span><Gauge size={14} /> Spark UIs reachable</span><strong>{telemetry.length ? `${reachableApps} / ${telemetry.length}` : 'N/A'}</strong><small>Last snapshot · {timestamp(telemetryAt)}</small></div>
-          <div><span><Zap size={14} /> Fresh query progress</span><strong>{telemetry.length ? `${freshProgressApps} / ${telemetry.length}` : 'N/A'}</strong><small>Freshness is distinct from query activity</small></div>
-          <div><span><BarChart3 size={14} /> Selected benchmark</span><strong>{selectedRun?.run_id || 'N/A'}</strong><small>{selectedRun ? `${number(selectedRun.dataset?.rows, 0)} rows · saved artifact` : 'No artifact selected'}</small></div>
+        <div className="pdc-lab-hero-status" aria-label="Live Spark summary">
+          <div><span><Activity size={14} /> Active queries</span><strong>{telemetry.length ? `${activeApps} / ${telemetry.length}` : 'N/A'}</strong></div>
+          <div><span><Gauge size={14} /> Spark UIs</span><strong>{telemetry.length ? `${reachableApps} / ${telemetry.length}` : 'N/A'}</strong></div>
+          <div><span><Clock3 size={14} /> Last updated</span><strong>{timestamp(telemetryAt)}</strong></div>
         </div>
-        <div className="pdc-lab-hero-foot">
-          <span><i className="pdc-lab-key-live" /> Live API / Spark UI</span>
-          <span><i className="pdc-lab-key-artifact" /> Saved benchmark artifact</span>
-          <span><i className="pdc-lab-key-concept" /> Conceptual animation</span>
-          <small>Benchmark API refreshed {refreshedLabel}</small>
-        </div>
+        <button
+          type="button"
+          className="pdc-lab-refresh"
+          onClick={() => {
+            void load()
+            void loadTelemetry()
+            void loadSystem()
+          }}
+          disabled={loading}
+          aria-label="Refresh PDC lab data"
+        >
+          <RefreshCw size={15} />
+        </button>
         {error && <p className="pdc-lab-error" role="alert">Benchmark data could not be loaded: {error}</p>}
       </section>
 
       <section className="pdc-lab-panel pdc-lab-architecture" aria-labelledby="pdc-architecture-title">
         <header className="pdc-lab-section-head">
           <div>
-            <span className="pdc-lab-kicker">LIVE ARCHITECTURE · SELECT A STAGE</span>
-            <h2 id="pdc-architecture-title">From observation to persistent output</h2>
-            <p>Stage badges use current service probes or Spark query telemetry. Moving particles illustrate the flow; they are not live Kafka messages.</p>
+            <span className="pdc-lab-kicker">ARCHITECTURE</span>
+            <h2 id="pdc-architecture-title">Spark data pipeline</h2>
           </div>
-          <span className="pdc-lab-snapshot">Observed · {timestamp(telemetryAt)}</span>
+          <span className="pdc-lab-snapshot">Live service status · conceptual flow</span>
         </header>
         {systemError && <p className="pdc-lab-inline-error" role="alert">System-health probe failed: {systemError}</p>}
         <div className="pdc-lab-architecture-flow" aria-label="AirPulse Spark pipeline">
@@ -648,27 +639,26 @@ export default function PdcPerformancePage() {
           kafkaDetail={system?.details?.kafka?.basis}
         />
         <div className="pdc-lab-architecture-legend">
-          <span><i className="pdc-lab-state-dot pdc-lab-state-dot--active" /> Active query from telemetry</span>
-          <span><i className="pdc-lab-state-dot pdc-lab-state-dot--probe" /> Service availability probe</span>
-          <span><i className="pdc-lab-state-dot pdc-lab-state-dot--configured" /> Configured path; not proof of a write</span>
+          <span><i className="pdc-lab-state-dot pdc-lab-state-dot--active" /> Active query</span>
+          <span><i className="pdc-lab-state-dot pdc-lab-state-dot--probe" /> Service probe</span>
+          <span><i className="pdc-lab-state-dot pdc-lab-state-dot--configured" /> Configured stage · not a write confirmation</span>
         </div>
       </section>
 
       <section className="pdc-lab-section" aria-labelledby="pdc-concepts-title">
         <header className="pdc-lab-section-head">
           <div>
-            <span className="pdc-lab-kicker">INTERACTIVE CONCEPT LAB</span>
-            <h2 id="pdc-concepts-title">How Spark ideas map to AirPulse</h2>
-            <p>Each animation is an educational illustration. Implementation status is code-based; live status is shown separately.</p>
+            <span className="pdc-lab-kicker">SPARK CONCEPTS</span>
+            <h2 id="pdc-concepts-title">Learn the essentials</h2>
           </div>
-          <span className="pdc-lab-section-count">08 CONCEPTS</span>
+          <span className="pdc-lab-section-count">Select “Learn more” for details</span>
         </header>
         <div className="pdc-lab-concept-grid">
           <ConceptCard
             index="01"
-            title="RDD · distributed transformations"
+            title="RDD"
             status="Implemented"
-            what="An RDD is a fault-tolerant collection split across partitions. Transformations describe work; an action such as collect triggers it."
+            what="A distributed collection processed through transformations."
             how="The saved benchmark parallelizes fixture rows into two configured RDD partitions, then applies filter → map → reduceByKey. M8 also validates Kafka records with mapPartitions."
             evidence={<div className="pdc-lab-evidence-pills"><span>{number(selectedRun?.dataset?.rows, 0)} selected artifact rows</span><span>{rdd ? `${number(rdd.elapsed_seconds)} s measured RDD run` : 'RDD timing · N/A'}</span><span>Output match · {rdd?.output_matches_sequential === true ? 'yes' : rdd?.output_matches_sequential === false ? 'no' : 'N/A'}</span></div>}
           >
@@ -688,9 +678,9 @@ export default function PdcPerformancePage() {
 
           <ConceptCard
             index="02"
-            title="DataFrame · Spark SQL"
+            title="DataFrame"
             status="Implemented"
-            what="DataFrames organize data into named, typed columns so Spark can build and optimize a structured query plan."
+            what="Structured rows and columns optimized by Spark SQL."
             how="M10 parses Kafka payloads into a schema, derives event_time and groups observations for windowed aggregation. The saved benchmark includes DataFrame and Spark SQL measurements."
             evidence={<div className="pdc-lab-evidence-pills"><span>Spark SQL · {selectedRun?.concept_experiments?.spark_sql?.elapsed_seconds != null ? `${number(selectedRun.concept_experiments.spark_sql.elapsed_seconds)} s` : 'N/A'}</span><span>Matches sequential · {selectedRun?.concept_experiments?.spark_sql?.output_matches_sequential === true ? 'yes' : selectedRun?.concept_experiments?.spark_sql?.output_matches_sequential === false ? 'no' : 'N/A'}</span></div>}
           >
@@ -709,7 +699,7 @@ export default function PdcPerformancePage() {
             index="03"
             title="Structured Streaming"
             status="Implemented"
-            what="Structured Streaming treats an unbounded source as an incremental query executed in micro-batches."
+            what="Continuously process incoming records in small batches."
             how="M8 validates raw Kafka data, M10 computes event-time aggregates and M11 consumes processed and alert topics for persistence. The jobs configure streaming checkpoints."
             evidence={<div className="pdc-lab-evidence-pills"><span>{activeApps} active queries</span><span>{freshProgressApps} fresh progress snapshots</span><span>Snapshot · {timestamp(telemetryAt)}</span></div>}
           >
@@ -735,9 +725,9 @@ export default function PdcPerformancePage() {
 
           <ConceptCard
             index="04"
-            title="Event-time windows"
+            title="Event-Time Windows"
             status="Implemented"
-            what="Event-time windows group records by the timestamp inside each observation, not by the time the machine processed it."
+            what="Group observations by when they occurred."
             how="M10 groups event_time into five-minute tumbling windows and aggregates by city, pollutant, unit, provider and data type."
             evidence={<div className="pdc-lab-evidence-pills"><span>M10 query · {queryState(m10).label}</span><span>Window default · 5 minutes</span><span>Window output counts · not exposed</span></div>}
           >
@@ -749,9 +739,9 @@ export default function PdcPerformancePage() {
 
           <ConceptCard
             index="05"
-            title="Watermarking · late events"
+            title="Watermarking"
             status="Implemented"
-            what="A watermark bounds how long Spark retains window state while allowing some events to arrive after their event time."
+            what="Bound window state while allowing late events."
             how="M10 applies withWatermark to event_time. The code default allows ten minutes of lateness; events behind the current watermark may be dropped from window results."
             evidence={<div className="pdc-lab-evidence-pills"><span>Code default · 10 minutes</span><span>Late-event counts · not exposed</span><span>Runtime override · not reported</span></div>}
           >
@@ -763,9 +753,9 @@ export default function PdcPerformancePage() {
 
           <ConceptCard
             index="06"
-            title="Caching & persistence"
+            title="Caching & Persistence"
             status="Implemented"
-            what="Caching reuses an intermediate DataFrame in memory; durable persistence writes results so they remain available beyond that computation."
+            what="Reuse computed data and persist pipeline output."
             how="The benchmark materializes a MEMORY_ONLY cached DataFrame for repeated actions. M11 writes processed and alert records to SQLite and Parquet using foreachBatch."
             evidence={<div className="pdc-lab-evidence-pills"><span>Storage level · {cache?.storage_level || 'N/A'}</span><span>M11 · {queryState(m11).label}</span><span>Sink write success · not exposed</span></div>}
           >
@@ -786,9 +776,9 @@ export default function PdcPerformancePage() {
 
           <ConceptCard
             index="07"
-            title="Parallel processing · partitions"
+            title="Parallel Processing"
             status="Implemented"
-            what="Spark schedules tasks over partitions, allowing partition work to run concurrently within available execution slots."
+            what="Run partition work concurrently across tasks."
             how="The selected saved benchmark contains a DataFrame partition sweep. Runtime task counts and saved local-worker configuration are displayed as separate evidence."
             evidence={<div className="pdc-lab-evidence-pills"><span>Master · {selectedRun?.methodology?.spark_master || 'N/A'}</span><span>Configured local workers · {number(selectedRun?.methodology?.local_worker_count_for_efficiency, 0)}</span><span>Live executors · {telemetry.filter((item) => typeof item.ui.executors === 'number').length ? number(telemetry.reduce((total, item) => total + (item.ui.executors || 0), 0), 0) : 'N/A'}</span></div>}
           >
@@ -820,9 +810,9 @@ export default function PdcPerformancePage() {
 
           <ConceptCard
             index="08"
-            title="Performance benchmarking"
+            title="Benchmarking"
             status="Implemented"
-            what="A benchmark compares equivalent sequential and Spark computations, records timings and checks whether their outputs match."
+            what="Compare equivalent work, execution time, and results."
             how="AirPulse stores the sequential baseline, DataFrame partition sweep, throughput and correctness flags in saved benchmark artifacts."
             evidence={<div className="pdc-lab-evidence-pills"><span>Run · {selectedRun?.run_id || 'N/A'}</span><span>{number(selectedRun?.methodology?.trials, 0)} trials reported</span><span>All Spark outputs match · {allOutputsMatch ? 'yes' : 'not fully reported'}</span></div>}
           >
@@ -843,9 +833,8 @@ export default function PdcPerformancePage() {
       <section className="pdc-lab-section" aria-labelledby="pdc-benchmark-title">
         <header className="pdc-lab-section-head pdc-lab-section-head--controls">
           <div>
-            <span className="pdc-lab-kicker">SAVED ARTIFACT · BENCHMARK COMPARISON</span>
-            <h2 id="pdc-benchmark-title">Sequential versus Spark</h2>
-            <p>Measured values from the selected run. Fixture benchmarks are not real air-quality observations or cluster-speed claims.</p>
+            <span className="pdc-lab-kicker">SAVED BENCHMARK</span>
+            <h2 id="pdc-benchmark-title">Sequential vs Spark</h2>
           </div>
           <label className="pdc-lab-select">
             Benchmark run
@@ -864,41 +853,63 @@ export default function PdcPerformancePage() {
         </header>
         {selectedRun && (
           <div className={`pdc-lab-artifact-banner${isFixture ? ' is-fixture' : ''}`}>
-            <div className="pdc-lab-artifact-icon"><BarChart3 size={17} /></div>
-            <div><strong>{isFixture ? 'Test fixture · not real air-quality data' : 'Benchmark provenance'}</strong><p>{isFixture ? `This artifact is classified ${selectedRun.data_classification}. Its ${number(selectedRun.dataset?.rows, 0)} rows are deterministic benchmark input.` : `Classification · ${selectedRun.data_classification || 'not reported'}.`} Saved timings and live telemetry are separate evidence.</p></div>
-            <span>{selectedRun.run_id}</span>
+            <div className="pdc-lab-artifact-icon"><BarChart3 size={15} /></div>
+            <div><strong>{isFixture ? 'Deterministic test fixture · not air-quality observations' : selectedRun.data_classification || 'Classification not reported'}</strong><p>{number(selectedRun.dataset?.rows, 0)} benchmark rows · saved measurements, separate from live telemetry.</p></div>
           </div>
         )}
         {isSparkSlower && (
-          <div className="pdc-lab-result-note"><Zap size={15} /><span>For this selected run, every measured Spark partition configuration was slower than the sequential baseline.</span></div>
+          <div className="pdc-lab-result-note"><Zap size={15} /><span>Spark was slower than the sequential baseline in every measured partition configuration.</span></div>
         )}
         {selectedRun ? (
           <>
             <div className="pdc-lab-benchmark-kpis">
-              <LabMetric label="Input rows" value={number(selectedRun.dataset?.rows, 0)} detail={isFixture ? 'Saved test fixture' : selectedRun.data_classification || 'Classification not reported'} />
-              <LabMetric label="Sequential baseline" value={selectedRun.sequential?.average_seconds == null ? 'N/A' : `${number(selectedRun.sequential.average_seconds)} s`} detail="Saved average execution time" />
-              <LabMetric label="Fastest Spark partition" value={bestSparkPartition ? `${number(bestSparkPartition.average_seconds)} s` : 'N/A'} detail={bestSparkPartition ? `${number(bestSparkPartition.partitions, 0)} partitions · ${number(bestSparkPartition.speedup_vs_sequential, 4)}× speedup` : 'No partition timing reported'} />
-              <LabMetric label="Output correctness" value={allOutputsMatch ? 'All match' : 'N/A'} detail="Recorded Spark outputs versus sequential result" />
+              <LabMetric label="Rows" value={number(selectedRun.dataset?.rows, 0)} detail="Benchmark input" />
+              <LabMetric label="Sequential" value={selectedRun.sequential?.average_seconds == null ? 'N/A' : `${number(selectedRun.sequential.average_seconds)} s`} detail="Average time" />
+              <LabMetric label="Fastest Spark" value={bestSparkPartition ? `${number(bestSparkPartition.average_seconds)} s` : 'N/A'} detail={bestSparkPartition ? `${number(bestSparkPartition.partitions, 0)} partitions` : 'No timing reported'} />
+              <LabMetric label="Output" value={allOutputsMatch ? 'Matches' : 'N/A'} detail="Compared with baseline" />
             </div>
-            <div className="pdc-lab-chart-grid">
-              <article className="pdc-lab-chart-card">
-                <header><div><h3>Execution time</h3><span>Seconds · lower is faster</span></div><Clock3 size={16} /></header>
-                {benchmarkChartData.length ? (
-                  <div className="pdc-lab-chart">
-                    <ResponsiveContainer width="100%" height={280}>
-                      <BarChart data={benchmarkChartData} layout="vertical" margin={{ top: 8, right: 24, bottom: 8, left: 16 }}>
-                        <CartesianGrid stroke="var(--color-border)" strokeDasharray="3 5" horizontal={false} />
-                        <XAxis type="number" domain={[0, maxExecutionSeconds || 'auto']} tick={{ fill: 'var(--color-text-muted)', fontSize: 10 }} tickFormatter={(value) => `${number(value, 1)}s`} />
-                        <YAxis type="category" dataKey="name" width={94} tick={{ fill: 'var(--color-text-muted)', fontSize: 10 }} />
-                        <Tooltip contentStyle={chartTooltipStyle()} formatter={(value) => [`${number(value)} s`, 'Execution time']} />
-                        <Bar dataKey="executionSeconds" name="Execution time" radius={[0, 6, 6, 0]} maxBarSize={24}>
-                          {benchmarkChartData.map((entry) => <Cell key={entry.name} fill={entry.fill} />)}
-                        </Bar>
-                      </BarChart>
-                    </ResponsiveContainer>
-                  </div>
-                ) : <ChartEmpty>No measured execution times reported.</ChartEmpty>}
-              </article>
+            <article className="pdc-lab-chart-card pdc-lab-benchmark-chart">
+              <header><div><h3>Execution time by partition count</h3><span>Seconds · lower is faster · saved artifact</span></div><Clock3 size={16} /></header>
+              {benchmarkChartData.length ? (
+                <div className="pdc-lab-chart">
+                  <ResponsiveContainer width="100%" height={220}>
+                    <BarChart data={benchmarkChartData} layout="vertical" margin={{ top: 5, right: 22, bottom: 5, left: 12 }}>
+                      <CartesianGrid stroke="var(--color-border)" strokeDasharray="3 5" horizontal={false} />
+                      <XAxis type="number" domain={[0, maxExecutionSeconds || 'auto']} tick={{ fill: 'var(--color-text-muted)', fontSize: 10 }} tickFormatter={(value) => `${number(value, 1)}s`} />
+                      <YAxis type="category" dataKey="name" width={88} tick={{ fill: 'var(--color-text-muted)', fontSize: 10 }} />
+                      <Tooltip contentStyle={chartTooltipStyle()} formatter={(value) => [`${number(value)} s`, 'Execution time']} />
+                      <Bar dataKey="executionSeconds" name="Execution time" radius={[0, 6, 6, 0]} maxBarSize={22}>
+                        {benchmarkChartData.map((entry) => <Cell key={entry.name} fill={entry.fill} />)}
+                      </Bar>
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+              ) : <ChartEmpty>No measured execution times reported.</ChartEmpty>}
+            </article>
+            <div className="pdc-lab-partition-overview">
+              <div className="pdc-lab-partition-overview-head">
+                <span>Partition comparison</span>
+                <span>{selectedPartition?.output_matches_sequential === true ? 'Output matches baseline' : selectedPartition?.output_matches_sequential === false ? 'Output mismatch' : 'Output comparison N/A'}</span>
+              </div>
+              <div className="pdc-lab-partition-controls" role="group" aria-label="Select benchmark partition count">
+                {partitions.map((item) => (
+                  <button
+                    type="button"
+                    key={item.partitions}
+                    aria-pressed={selectedPartition?.partitions === item.partitions}
+                    onClick={() => setSelectedPartitionCount(item.partitions)}
+                  >{item.partitions}</button>
+                ))}
+                {!partitions.length && <span>No partition measurements reported.</span>}
+              </div>
+              <div className="pdc-lab-partition-selection">
+                <strong>{selectedPartition ? `${number(selectedPartition.partitions, 0)} partitions · ${number(selectedPartition.average_seconds)} s` : 'N/A'}</strong>
+                <span>{selectedPartition?.speedup_vs_sequential == null ? 'Speedup N/A' : `${number(selectedPartition.speedup_vs_sequential, 4)}× speedup`}</span>
+              </div>
+            </div>
+            <details className="pdc-lab-more pdc-lab-benchmark-details">
+              <summary>View benchmark details <ArrowRight size={14} /></summary>
+              <div className="pdc-lab-more-content">
               <article className="pdc-lab-chart-card">
                 <header><div><h3>Throughput</h3><span>Rows per second · measured artifact</span></div><Activity size={16} /></header>
                 {benchmarkChartData.some((item) => item.throughput !== null) ? (
@@ -917,7 +928,6 @@ export default function PdcPerformancePage() {
                   </div>
                 ) : <ChartEmpty>Throughput was not reported for this run.</ChartEmpty>}
               </article>
-            </div>
             <div className="pdc-lab-table-wrap">
               <table className="pdc-lab-table">
                 <caption>Partition-wise benchmark measurements for {selectedRun.run_id}</caption>
@@ -930,6 +940,8 @@ export default function PdcPerformancePage() {
               </table>
             </div>
             <p className="pdc-lab-footnote">Spark startup / warmup · {selectedRun.methodology?.spark_startup_and_warmup_seconds == null ? 'N/A' : `${number(selectedRun.methodology.spark_startup_and_warmup_seconds)} s`}. Configured master · {selectedRun.methodology?.spark_master || 'N/A'}. A speedup below 1× means Spark took longer in this run.</p>
+              </div>
+            </details>
           </>
         ) : <ChartEmpty>{error ? 'Benchmark artifacts are unavailable because the API request failed.' : 'No saved benchmark artifact is available. Charts remain empty rather than generating example values.'}</ChartEmpty>}
       </section>
@@ -937,9 +949,8 @@ export default function PdcPerformancePage() {
       <section className="pdc-lab-section" aria-labelledby="pdc-stream-analytics-title">
         <header className="pdc-lab-section-head pdc-lab-section-head--controls">
           <div>
-            <span className="pdc-lab-kicker">RUNTIME ANALYTICS · PAGE-SESSION SAMPLES</span>
-            <h2 id="pdc-stream-analytics-title">Streaming rates and batch timing</h2>
-            <p>Trends use snapshots captured from the telemetry API while this page is open; no backend history endpoint is available.</p>
+            <span className="pdc-lab-kicker">LIVE SPARK RUNTIME · 5-SECOND REFRESH</span>
+            <h2 id="pdc-stream-analytics-title">Streaming status</h2>
           </div>
           <label className="pdc-lab-select">
             Spark query
@@ -952,11 +963,22 @@ export default function PdcPerformancePage() {
         <div className="pdc-lab-runtime-summary">
           <span>{selectedRuntimeItem?.name || 'No Spark query selected'}</span>
           <StatusPill label={queryState(selectedRuntimeItem).label} tone={queryState(selectedRuntimeItem).tone} />
-          <small>{runtimeHistory.length} observed snapshots retained · latest {timestamp(telemetryAt)}</small>
+          <small>Updated {timestamp(telemetryAt)}</small>
         </div>
+        <div className="pdc-lab-runtime-metrics">
+          <LabMetric label="Latest batch" value={selectedRuntimeMetric?.batch == null ? 'N/A' : `#${number(selectedRuntimeMetric.batch, 0)}`} detail="Fresh Spark progress" />
+          <LabMetric label="Input rows" value={selectedRuntimeMetric?.rows == null ? 'N/A' : number(selectedRuntimeMetric.rows, 0)} detail="Latest micro-batch" />
+          <LabMetric label="Input / processed" value={selectedRuntimeMetric?.inputRate == null ? 'N/A' : `${number(selectedRuntimeMetric.inputRate, 2)} / ${number(selectedRuntimeMetric.processedRate, 2)}`} detail="Rows per second" />
+          <LabMetric label="Batch duration" value={selectedRuntimeMetric?.durationMs == null ? 'N/A' : `${number(selectedRuntimeMetric.durationMs, 0)} ms`} detail="Latest micro-batch" />
+          <LabMetric label="Trigger interval" value={triggerIntervalMs == null ? 'N/A' : `${number(triggerIntervalMs / 1000, 0)} s`} detail="Job-code configuration" />
+        </div>
+        <details className="pdc-lab-more pdc-lab-runtime-details">
+          <summary>View observed runtime trends <ArrowRight size={14} /></summary>
+          <div className="pdc-lab-more-content">
+        <p className="pdc-lab-runtime-history-note">Charts use real telemetry snapshots captured during this page session; they are not historical backend data.</p>
         <div className="pdc-lab-chart-grid">
           <article className="pdc-lab-chart-card">
-            <header><div><h3>Input versus processed rate</h3><span>Rows per second · fresh batch progress only</span></div><Activity size={16} /></header>
+            <header><div><h3>Input vs processed rate</h3><span>Rows per second · fresh batch progress</span></div><Activity size={16} /></header>
             {hasRateHistory ? (
               <div className="pdc-lab-chart">
                 <ResponsiveContainer width="100%" height={280}>
@@ -989,15 +1011,19 @@ export default function PdcPerformancePage() {
                 </ResponsiveContainer>
               </div>
             ) : <ChartEmpty>{triggerIntervalMs === null ? 'Trigger interval is not reported for this query.' : `Collecting actual batch durations; configured code trigger is ${triggerLabel}.`}</ChartEmpty>}
-            <p className="pdc-lab-chart-note">The reference line comes from the Spark job’s processingTime configuration, not from runtime telemetry.</p>
+            <p className="pdc-lab-chart-note">Trigger interval is configured in the Spark job, not measured by this API.</p>
           </article>
         </div>
-        <div className="pdc-lab-runtime-note"><span>Snapshot window · last {RUNTIME_HISTORY_LIMIT} API observations</span><span>Non-fresh, stale or unavailable batch values are omitted—not converted to zero.</span></div>
+          </div>
+        </details>
       </section>
 
       <section className="pdc-lab-section" aria-labelledby="pdc-evidence-title">
+        <details className="pdc-lab-more pdc-lab-technical">
+          <summary><Layers3 size={15} /> Technical evidence · queries, schemas and benchmark runs <ArrowRight size={14} /></summary>
+          <div className="pdc-lab-technical-content">
         <header className="pdc-lab-section-head">
-          <div><span className="pdc-lab-kicker">IMPLEMENTATION EVIDENCE</span><h2 id="pdc-evidence-title">What is implemented—and what is observable</h2><p>Code status does not imply a healthy runtime or prove an individual sink write.</p></div>
+          <div><span className="pdc-lab-kicker">IMPLEMENTATION EVIDENCE</span><h2 id="pdc-evidence-title">Code and live API evidence</h2><p>Code status does not confirm sink write success.</p></div>
           <span className="pdc-lab-section-count">CODE + LIVE API</span>
         </header>
 
@@ -1116,6 +1142,8 @@ export default function PdcPerformancePage() {
             </article>
           </>
         )}
+          </div>
+        </details>
       </section>
 
       <footer className="pdc-lab-footer">AirPulse Pakistan <span>·</span> PDC Performance Laboratory <span>·</span> Live telemetry + saved benchmark evidence</footer>

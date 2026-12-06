@@ -1611,7 +1611,7 @@
 
 @media (max-width: 900px) {
   .app-shell .pdc-lab-chart-grid { grid-template-columns: 1fr; }
-  .app-shell .pdc-lab-concept-grid { grid-template-columns: 1fr; }
+  .app-shell .pdc-lab .pdc-lab-concept-grid { grid-template-columns: 1fr; }
   .app-shell .pdc-lab-stage-detail { grid-template-columns: 1fr; }
 }
 
@@ -1685,5 +1685,685 @@
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: .01ms !important;
+  }
+}
+
+/* Compact learning dashboard: detail remains available without filling the page. */
+.app-shell .pdc-lab {
+  gap: 14px;
+}
+
+.app-shell .pdc-lab-hero {
+  grid-template-columns: minmax(0, 1fr) auto 36px;
+  align-items: center;
+  gap: 18px;
+  border-radius: 16px;
+  padding: 14px 18px;
+  background:
+    radial-gradient(ellipse at 86% 5%, rgba(53, 216, 255, .16), transparent 34%),
+    linear-gradient(118deg, #071522 0%, #0b2031 56%, #12253e 100%);
+}
+
+.app-shell .pdc-lab-hero::before,
+.app-shell .pdc-lab-hero::after {
+  display: none;
+}
+
+.app-shell .pdc-lab-hero-copy {
+  max-width: 520px;
+}
+
+.app-shell .pdc-lab-hero h1 {
+  margin: 5px 0 3px;
+  font-size: clamp(20px, 2.4vw, 28px);
+  letter-spacing: -.8px;
+}
+
+.app-shell .pdc-lab-hero-copy p {
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.app-shell .pdc-lab-hero-status {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(85px, 1fr));
+  gap: 8px;
+}
+
+.app-shell .pdc-lab-hero-status > div {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  border-left: 1px solid rgba(148, 185, 206, .2);
+  padding-left: 10px;
+}
+
+.app-shell .pdc-lab-hero-status > div > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #a9bfce;
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.app-shell .pdc-lab-hero-status svg {
+  flex: none;
+  color: var(--pdc-cyan);
+}
+
+.app-shell .pdc-lab-hero-status strong {
+  overflow: hidden;
+  color: #effaff;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-shell .pdc-lab-hero-status > div:last-child strong {
+  font-size: 9px;
+}
+
+.app-shell .pdc-lab-refresh {
+  width: 34px;
+  min-height: 34px;
+  padding: 0;
+}
+
+.app-shell .pdc-lab-hero .pdc-lab-error {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.app-shell .pdc-lab-panel,
+.app-shell .pdc-lab-section {
+  gap: 11px;
+}
+
+.app-shell .pdc-lab-panel,
+.app-shell .pdc-lab-evidence-panel,
+.app-shell .pdc-lab-schema-panel,
+.app-shell .pdc-lab-provenance {
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.app-shell .pdc-lab-section-head h2 {
+  margin: 3px 0 0;
+  font-size: 17px;
+}
+
+.app-shell .pdc-lab-section-head p {
+  display: none;
+}
+
+.app-shell .pdc-lab-snapshot,
+.app-shell .pdc-lab-section-count {
+  padding: 6px 9px;
+  font-size: 8px;
+}
+
+.app-shell .pdc-lab-architecture-flow {
+  gap: 4px;
+  overflow-x: auto;
+  padding: 2px 2px 8px;
+  scrollbar-color: var(--pdc-cyan) transparent;
+  scrollbar-width: thin;
+}
+
+.app-shell .pdc-lab-architecture-step {
+  display: flex;
+  flex: 1 0 0;
+  align-items: center;
+  min-width: 0;
+  gap: 4px;
+}
+
+.app-shell .pdc-lab-architecture-node {
+  flex: 1 1 0;
+  gap: 6px;
+  min-width: 112px;
+  min-height: 100px;
+  border-radius: 11px;
+  padding: 9px;
+  transform: none;
+}
+
+.app-shell .pdc-lab-node-icon {
+  width: 29px;
+  height: 29px;
+  border-radius: 8px;
+}
+
+.app-shell .pdc-lab-live-state {
+  max-width: 82px;
+  overflow: hidden;
+  padding: 4px 5px;
+  font-size: 7px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-shell .pdc-lab-node-title {
+  font-size: 11px;
+}
+
+.app-shell .pdc-lab-node-subtitle {
+  min-height: 25px;
+  font-size: 8px;
+  line-height: 1.35;
+}
+
+.app-shell .pdc-lab-node-config {
+  font-size: 7px;
+  letter-spacing: .45px;
+}
+
+.app-shell .pdc-lab-connector {
+  flex: 0 0 13px;
+}
+
+.app-shell .pdc-lab-architecture-step:last-child .pdc-lab-connector {
+  display: none;
+}
+
+.app-shell .pdc-lab-stage-details {
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface-raised);
+}
+
+.app-shell .pdc-lab-stage-details > summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 36px;
+  padding: 7px 10px;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font-size: 9px;
+  list-style: none;
+}
+
+.app-shell .pdc-lab-stage-details > summary::-webkit-details-marker,
+.app-shell .pdc-lab-more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.app-shell .pdc-lab-stage-details > summary > strong {
+  color: var(--color-text);
+}
+
+.app-shell .pdc-lab-stage-details > summary > span:last-child {
+  margin-left: auto;
+  color: var(--pdc-cyan);
+  font-weight: 700;
+}
+
+.app-shell .pdc-lab-stage-detail {
+  grid-template-columns: minmax(180px, .7fr) minmax(0, 1.3fr);
+  gap: 10px;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  border-radius: 0;
+  padding: 10px;
+  box-shadow: none;
+}
+
+.app-shell .pdc-lab-stage-copy p,
+.app-shell .pdc-lab-config-note {
+  font-size: 9px;
+}
+
+.app-shell .pdc-lab-stage-metrics {
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+}
+
+.app-shell .pdc-lab-architecture-legend {
+  gap: 6px 13px;
+  font-size: 8px;
+}
+
+.app-shell .pdc-lab .pdc-lab-concept-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.app-shell .pdc-lab-concept {
+  gap: 8px;
+  min-height: 145px;
+  border-radius: 13px;
+  padding: 11px;
+}
+
+.app-shell .pdc-lab-concept-head {
+  grid-template-columns: 31px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.app-shell .pdc-lab-concept-visual {
+  position: relative;
+  display: grid;
+  grid-row: span 2;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--pdc-cyan) 36%, var(--color-border));
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--pdc-cyan) 10%, var(--color-surface-raised));
+  color: var(--pdc-cyan);
+}
+
+.app-shell .pdc-lab-concept-visual::after {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--pdc-teal);
+  box-shadow: 0 0 8px var(--pdc-teal);
+  content: '';
+  animation: pdc-lab-event-in 2.6s ease-in-out infinite;
+}
+
+.app-shell .pdc-lab-concept-head h3 {
+  align-self: center;
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+.app-shell .pdc-lab-concept-head > .pdc-lab-status {
+  grid-column: 2;
+  justify-self: start;
+  padding: 3px 6px;
+  font-size: 7px;
+}
+
+.app-shell .pdc-lab-concept-blurb {
+  min-height: 27px;
+  color: var(--color-text-muted);
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+.app-shell .pdc-lab-concept-more {
+  border-top: 1px solid var(--color-border);
+  padding-top: 7px;
+}
+
+.app-shell .pdc-lab-concept-more > summary,
+.app-shell .pdc-lab-more > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--pdc-cyan);
+  cursor: pointer;
+  font-size: 9px;
+  font-weight: 800;
+  list-style: none;
+}
+
+.app-shell .pdc-lab-concept-more > summary svg,
+.app-shell .pdc-lab-more > summary svg {
+  margin-left: auto;
+  transition: transform .18s ease;
+}
+
+.app-shell .pdc-lab-concept-more[open] > summary svg,
+.app-shell .pdc-lab-more[open] > summary svg {
+  transform: rotate(90deg);
+}
+
+.app-shell .pdc-lab-concept-details {
+  display: grid;
+  gap: 9px;
+  margin-top: 10px;
+}
+
+.app-shell .pdc-lab-explanation {
+  grid-template-columns: 1fr;
+  gap: 7px;
+}
+
+.app-shell .pdc-lab-explanation p {
+  font-size: 9px;
+}
+
+.app-shell .pdc-lab-evidence {
+  padding: 8px;
+}
+
+.app-shell .pdc-lab-demo {
+  padding: 8px;
+}
+
+.app-shell .pdc-lab-section-head--controls {
+  align-items: center;
+}
+
+.app-shell .pdc-lab-select {
+  min-width: 0;
+}
+
+.app-shell .pdc-lab-artifact-banner {
+  grid-template-columns: 30px minmax(0, 1fr);
+  padding: 9px 11px;
+}
+
+.app-shell .pdc-lab-artifact-banner p {
+  font-size: 9px;
+}
+
+.app-shell .pdc-lab-benchmark-kpis {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.app-shell .pdc-lab-metric {
+  gap: 4px;
+  min-height: 72px;
+  border-radius: 10px;
+  padding: 9px 10px;
+}
+
+.app-shell .pdc-lab-metric > span,
+.app-shell .pdc-lab-metric small {
+  font-size: 8px;
+}
+
+.app-shell .pdc-lab-metric strong {
+  font-size: 14px;
+}
+
+.app-shell .pdc-lab-benchmark-chart {
+  width: 100%;
+}
+
+.app-shell .pdc-lab-benchmark-chart .pdc-lab-chart {
+  height: 220px;
+  min-height: 220px;
+}
+
+.app-shell .pdc-lab-partition-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(145px, auto);
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 11px;
+  padding: 10px 12px;
+  background: var(--color-surface-raised);
+}
+
+.app-shell .pdc-lab-partition-overview-head {
+  display: grid;
+  gap: 3px;
+  color: var(--color-text);
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.app-shell .pdc-lab-partition-overview-head span:last-child {
+  color: var(--aqi-good);
+  font-size: 8px;
+  font-weight: 650;
+}
+
+.app-shell .pdc-lab-partition-overview .pdc-lab-partition-controls {
+  flex-wrap: nowrap;
+}
+
+.app-shell .pdc-lab-partition-overview .pdc-lab-partition-controls button {
+  min-width: 30px;
+  min-height: 28px;
+  padding: 0 7px;
+}
+
+.app-shell .pdc-lab-partition-selection {
+  display: grid;
+  gap: 3px;
+  text-align: right;
+}
+
+.app-shell .pdc-lab-partition-selection strong {
+  color: var(--color-text);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.app-shell .pdc-lab-partition-selection span {
+  color: var(--color-text-muted);
+  font-size: 8px;
+}
+
+.app-shell .pdc-lab-more {
+  border-radius: 11px;
+  padding: 10px 12px;
+}
+
+.app-shell .pdc-lab-more > summary {
+  justify-content: space-between;
+}
+
+.app-shell .pdc-lab-more-content {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.app-shell .pdc-lab-more-content > .pdc-lab-chart-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.app-shell .pdc-lab-more-content .pdc-lab-chart {
+  height: 230px;
+  min-height: 230px;
+}
+
+.app-shell .pdc-lab-runtime-summary {
+  gap: 8px;
+  padding: 8px 10px;
+}
+
+.app-shell .pdc-lab-runtime-summary > small {
+  margin-left: auto;
+}
+
+.app-shell .pdc-lab-runtime-metrics {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.app-shell .pdc-lab-runtime-metrics .pdc-lab-metric {
+  min-height: 69px;
+}
+
+.app-shell .pdc-lab-runtime-metrics .pdc-lab-metric strong {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.app-shell .pdc-lab-runtime-details {
+  box-shadow: none;
+}
+
+.app-shell .pdc-lab-runtime-history-note {
+  color: var(--color-text-muted);
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.app-shell .pdc-lab-technical > summary {
+  justify-content: flex-start;
+  color: var(--color-text);
+  font-size: 10px;
+}
+
+.app-shell .pdc-lab-technical > summary svg:first-child {
+  color: var(--pdc-violet);
+}
+
+.app-shell .pdc-lab-technical-content {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+@media (max-width: 1120px) {
+  .app-shell .pdc-lab-hero {
+    grid-template-columns: minmax(0, 1fr) 36px;
+  }
+
+  .app-shell .pdc-lab-hero-status {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .app-shell .pdc-lab-concept-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .app-shell .pdc-lab-runtime-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .app-shell .pdc-lab-hero {
+    grid-template-columns: minmax(0, 1fr) 34px;
+    gap: 10px;
+    padding: 13px;
+  }
+
+  .app-shell .pdc-lab-hero-copy {
+    grid-column: 1;
+  }
+
+  .app-shell .pdc-lab-hero h1 {
+    font-size: 20px;
+  }
+
+  .app-shell .pdc-lab-hero-status {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .app-shell .pdc-lab-hero-status > div {
+    padding-left: 7px;
+  }
+
+  .app-shell .pdc-lab-hero-status > div > span {
+    font-size: 7px;
+  }
+
+  .app-shell .pdc-lab-hero-status strong {
+    font-size: 10px;
+  }
+
+  .app-shell .pdc-lab-hero-status > div:last-child strong {
+    font-size: 8px;
+  }
+
+  .app-shell .pdc-lab-snapshot {
+    max-width: 130px;
+    text-align: right;
+  }
+
+  .app-shell .pdc-lab-architecture-step {
+    flex: 0 0 122px;
+  }
+
+  .app-shell .pdc-lab-architecture-node {
+    min-width: 105px;
+  }
+
+  .app-shell .pdc-lab-stage-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .app-shell .pdc-lab .pdc-lab-concept-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+
+  .app-shell .pdc-lab-concept {
+    min-height: 142px;
+    padding: 9px;
+  }
+
+  .app-shell .pdc-lab-concept-head {
+    grid-template-columns: 27px minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .app-shell .pdc-lab-concept-visual {
+    width: 27px;
+    height: 27px;
+  }
+
+  .app-shell .pdc-lab-concept-head h3 {
+    font-size: 10px;
+  }
+
+  .app-shell .pdc-lab-concept-head > .pdc-lab-status {
+    font-size: 6px;
+  }
+
+  .app-shell .pdc-lab-concept-blurb {
+    font-size: 8px;
+  }
+
+  .app-shell .pdc-lab-section-head--controls {
+    align-items: stretch;
+  }
+
+  .app-shell .pdc-lab-section-head--controls > .pdc-lab-select {
+    width: 100%;
+  }
+
+  .app-shell .pdc-lab-benchmark-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .app-shell .pdc-lab-benchmark-chart .pdc-lab-chart {
+    height: 205px;
+    min-height: 205px;
+  }
+
+  .app-shell .pdc-lab-partition-overview {
+    grid-template-columns: 1fr auto;
+  }
+
+  .app-shell .pdc-lab-partition-overview-head {
+    grid-column: 1 / -1;
+  }
+
+  .app-shell .pdc-lab-partition-selection {
+    text-align: right;
+  }
+
+  .app-shell .pdc-lab-runtime-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .app-shell .pdc-lab-runtime-summary > small {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+
+  .app-shell .pdc-lab-more-content > .pdc-lab-chart-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .app-shell .pdc-lab-technical > summary {
+    align-items: flex-start;
+    line-height: 1.45;
   }
 }

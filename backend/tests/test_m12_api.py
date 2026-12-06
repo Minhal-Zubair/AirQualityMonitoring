@@ -77,6 +77,26 @@ def test_history_rejects_reversed_dates(tmp_path):
     assert response.json()["detail"]["code"] == "INVALID_DATE_RANGE"
 
 
+def test_history_normalizes_mixed_timezone_boundaries(tmp_path):
+    client = make_client(tmp_path)
+    response = client.get("/api/v1/history", params={
+        "start": "2026-12-04T15:00:00+05:00",
+        "end": "2026-12-04T10:00:00",
+    })
+    assert response.status_code == 200
+    assert response.json()["pagination"]["total"] == 1
+
+
+def test_history_rejects_reversed_mixed_timezone_boundaries(tmp_path):
+    client = make_client(tmp_path)
+    response = client.get("/api/v1/history", params={
+        "start": "2026-12-04T10:00:00Z",
+        "end": "2026-12-04T09:00:00",
+    })
+    assert response.status_code == 422
+    assert response.json()["detail"]["code"] == "INVALID_DATE_RANGE"
+
+
 def test_map_only_returns_rows_with_coordinates(tmp_path):
     data = make_client(tmp_path).get("/api/v1/map").json()
     assert data["count"] == 1

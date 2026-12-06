@@ -116,7 +116,7 @@ export default function HistoryPage() {
       <MetricCard label="Export scope" value="Current page" detail="CSV contains only rows currently loaded" icon="⇩" />
     </section>
     <section className="panel m17-filter-panel">
-      <div className="panel-heading"><div><h2>History filters</h2><p>Dates are sent as calendar dates; the API validates the range.</p></div><History size={20} /></div>
+      <div className="panel-heading"><div><h2>History filters</h2><p>Date filters use your browser's local timezone and are sent to the API as UTC boundaries.</p></div><History size={20} /></div>
       <form className="m17-filters" onSubmit={(event) => { event.preventDefault(); load(0) }}>
         <label>Start date<input type="date" value={start} onChange={(event) => setStart(event.target.value)} /></label>
         <label>End date<input type="date" value={end} onChange={(event) => setEnd(event.target.value)} /></label>

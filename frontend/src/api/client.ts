@@ -107,6 +107,15 @@ export type SourcesResponse = {
   note?: string | null
 }
 
+function localDateBoundaryToUtc(date: string, endOfDay: boolean): string {
+  const time = endOfDay ? '23:59:59.999' : '00:00:00.000'
+  const boundary = new Date(`${date}T${time}`)
+  if (Number.isNaN(boundary.getTime())) {
+    throw new Error(`Invalid calendar date: ${date}`)
+  }
+  return boundary.toISOString()
+}
+
 async function get<T>(path: string, signal?: AbortSignal): Promise<T> {
   const response = await fetch(`${API_BASE}${path}`, {
     method: 'GET',
@@ -149,8 +158,8 @@ export const api = {
     const params = new URLSearchParams({ limit: String(limit), offset: String(offset) })
     if (filters.city) params.set('city', filters.city)
     if (filters.pollutant) params.set('pollutant', filters.pollutant)
-    if (filters.start) params.set('start', `${filters.start}T00:00:00`)
-    if (filters.end) params.set('end', `${filters.end}T23:59:59`)
+    if (filters.start) params.set('start', localDateBoundaryToUtc(filters.start, false))
+    if (filters.end) params.set('end', localDateBoundaryToUtc(filters.end, true))
     params.set('topic', 'air-quality-processed')
     return get<ListResponse<ApiRecord>>(`/history?${params.toString()}`, signal)
   },

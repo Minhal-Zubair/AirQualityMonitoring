@@ -76,10 +76,10 @@ class SQLiteRepository:
                     params.append(value)
             time_column = "event_time" if "event_time" in columns else ("timestamp" if "timestamp" in columns else None)
             if time_column and start:
-                clauses.append(f"{time_column} >= ?")
+                clauses.append(f"julianday({time_column}) >= julianday(?)")
                 params.append(start.isoformat())
             if time_column and end:
-                clauses.append(f"{time_column} <= ?")
+                clauses.append(f"julianday({time_column}) <= julianday(?)")
                 params.append(end.isoformat())
             where = " WHERE " + " AND ".join(clauses) if clauses else ""
             total = conn.execute(f"SELECT COUNT(*) FROM records{where}", params).fetchone()[0]
