@@ -15,6 +15,7 @@ import AlertNotificationMonitor from './components/AlertNotificationMonitor'
 import { LiveUpdatesProvider } from './contexts/LiveUpdatesContext'
 import './styles/m18.css'
 import './styles/m20.css'
+import './styles/theme.css'
 
 export type DashboardPage = 'overview' | 'map' | 'cities' | 'analytics' | 'history' | 'alerts' | 'sources' | 'pdc' | 'system' | 'about'
 
